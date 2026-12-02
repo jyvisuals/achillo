@@ -32,6 +32,9 @@ for (const f of ['icon.png', 'icon-512.png']) {
   if (fs.existsSync(p)) fs.copyFileSync(p, path.join(OUT, f));
 }
 
+// illustrated start/end stills for the "?" help sheets
+{ const H = path.join(__dirname, 'src', 'help'); if (fs.existsSync(H)) { fs.mkdirSync(path.join(OUT, 'help'), { recursive: true }); for (const f of fs.readdirSync(H)) fs.copyFileSync(path.join(H, f), path.join(OUT, 'help', f)); } }
+
 esbuild.buildSync({
   entryPoints: [path.join(__dirname, 'src', 'native.js')],
   bundle: true,

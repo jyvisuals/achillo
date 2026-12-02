@@ -272,6 +272,10 @@ html.tabs .wrap:not(.focus) #audRow{display:none}
 #helpSheet .shead{font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:6px}
 #helpSheet .helpfig{display:block;position:relative;width:100%;max-width:320px;margin:4px auto 8px}
 #helpSheet .helpfig .glow{opacity:.6}
+#helpSheet .helpfig.pics{max-width:none;height:min(40vh,340px);aspect-ratio:540/731;width:auto;border-radius:16px;overflow:hidden;background:#fbf8f3}
+#helpSheet .helpfig.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#helpSheet .helpfig.pics .pb{animation:helpfade 4.4s ease-in-out infinite}
+@keyframes helpfade{0%,30%{opacity:0}45%,80%{opacity:1}95%,100%{opacity:0}}
 .hipfig polyline,.hipfig rect,.hipfig ellipse{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #helpSheet .helpfig .acc{stroke:var(--accent)}
 #helpSheet .helpfig .hand{fill:var(--accent);stroke:none;opacity:.5}
@@ -1216,7 +1220,11 @@ const HELP=(()=>{const L=(a)=>a.map(([x1,y1,x2,y2,c])=>'<line x1="'+x1+'" y1="'+
 let helpKey=null;
 function helpBase(){try{if(!sess)return null;const st=sess.steps[sess.i];const e=st&&EX[st.ex];const b=e&&(e.base||st.ex);return b&&HELP[b]?b:null;}catch(e){return null;}}
 function renderHelp(b){const h=HELP[b];if(!h)return;helpKey=b;const dn=ANK_DEF.find(x=>x[0]===b);$('helpT').textContent=dn?dn[2]:(HIP_NAMES[b]||'');
-  const fig=h.fig||HIP_FIG[b]||'';$('helpFig').innerHTML=fig?'<svg viewBox="0 0 250 118">'+fig+'</svg>':'';$('helpFig').hidden=!fig;
+  const fig=h.fig||HIP_FIG[b]||'';const el=$('helpFig');const svg=fig?'<svg viewBox="0 0 250 118">'+fig+'</svg>':'';
+  /* illustrated stills, start fading to end; the line animation is the fallback if they are missing */
+  if(window.__nativeApp||window.__helpImgs){el.classList.add('pics');el.innerHTML='<img class="pa" alt="" src="help/'+b+'_a.jpg"><img class="pb" alt="" src="help/'+b+'_b.jpg">';
+    el.querySelector('.pa').onerror=()=>{el.classList.remove('pics');el.innerHTML=svg;el.hidden=!svg;};el.hidden=false;}
+  else{el.classList.remove('pics');el.innerHTML=svg;el.hidden=!svg;}
   $('helpHow').innerHTML='';h.how.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('helpHow').appendChild(li);});
   $('helpFeel').textContent=h.feel?'You should feel: '+h.feel:'';$('helpNote').textContent=h.note||'';$('helpNote').hidden=!h.note;}
 function closeHelp(){$('helpSheet').hidden=true;$('helpBack').hidden=true;helpKey=null;}
