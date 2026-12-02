@@ -272,6 +272,13 @@ html.tabs .wrap:not(.focus) #audRow{display:none}
 #helpSheet .shead{font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:6px}
 #helpSheet .helpfig{display:block;position:relative;width:100%;max-width:320px;margin:4px auto 8px}
 #helpSheet .helpfig .glow{opacity:.6}
+.hipfig polyline,.hipfig rect,.hipfig ellipse{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#helpSheet .helpfig .acc{stroke:var(--accent)}
+#helpSheet .helpfig .hand{fill:var(--accent);stroke:none;opacity:.5}
+#helpSheet .helpfig .handl{stroke:var(--accent);stroke-width:7;opacity:.55}
+#helpSheet .helpfig .toe{fill:none;stroke:var(--ink);stroke-width:4}
+#helpSheet .helpfig .scar{stroke:var(--accent);stroke-width:3;stroke-dasharray:3 5}
+#helpSheet .helpfig .bandl{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:5 4}
 #helpSheet .helpfig .lb{fill:var(--muted);font-size:10px;font-weight:700;letter-spacing:.04em}
 #helpSheet .helpfig .ar{stroke:var(--accent);stroke-width:3;stroke-dasharray:none}
 #helpSheet ol{margin:6px 0 10px;padding-left:22px;font-size:16px;line-height:1.45}
@@ -1129,25 +1136,87 @@ const HELP=(()=>{const L=(a)=>a.map(([x1,y1,x2,y2,c])=>'<line x1="'+x1+'" y1="'+
   const lunge=L([[98,22,92,58],[92,58,140,72],[140,72,124,100],[124,100,146,100],[92,58,66,82],[66,82,52,100],[52,100,64,100]])+H(99,13);
   const typ='Typical version of this one. If Chris\'s video shows it differently, go by the video.';
   return {
-   scar:{fig:foot+G(52,40,9)+G(52,62,9)+T(2,34,'SCAR')+A(30,46,30,68),how:['Foot on a pillow or in your lap, skin dry or with a little lotion.','Two fingertips on the scar. Small circles, then short strokes along it and across it.','Press firmly enough that the skin moves over what\'s underneath, not just your fingers over the skin.','Work the whole length, plus the small puncture spots on the outside of the ankle.'],feel:'Pulling and pressure are fine. Sharp pain is not; ease off.'},
-   pump:{fig:floor+G(110,62)+L([[34,92,100,92],[100,92,118,30],[118,30,134,26],[100,92,162,96]])+L([[120,36,72,80,'band']])+H(24,90)+A(142,20,148,34),how:['Lie on your back, left leg up, knee straight. Strap behind the heel or lower calf, never around the ball of the foot.','Ease the leg toward you until you feel the back of the thigh.','Hold that stretch and pump the ankle: point the foot slowly, then bring it back.','No bouncing.'],feel:'Stretch in the back of the thigh, easy movement at the ankle.'},
-   dance:{fig:floor.replace(/102/g,'97')+foot+G(64,92,8)+G(140,90,8)+A(70,76,96,70)+A(132,74,108,70)+T(100,30,'ROLL AROUND'),how:['Sit with the left foot flat on the floor.','Roll slowly around the foot: heel lifts, weight onto the outside edge, toes lift, weight onto the inside edge.','Keep the circles small and smooth. Thirty times around.'],feel:'A light stretch, 2 to 3 out of 10, moving around the ankle.'},
-   subtalar:{fig:foot+G(70,36)+G(60,84,13)+T(104,34,'HOLD THE SHIN')+A(40,78,26,78)+A(40,92,26,92)+T(4,70,'ROCK'),how:['Sit and cross the left ankle over the right knee.','One hand holds the leg just above the ankle bones and keeps it still.','The other hand cups the heel bone.','Rock the heel gently side to side, tilting it in and out. Small and easy; the shin does not move.'],feel:'Movement under the ankle, at the heel. No pain.'},
-   midfoot:{fig:foot+G(62,80,13)+G(116,80,13)+T(6,84,'HOLD')+A(110,58,124,58)+A(124,104,110,104)+T(132,62,'TWIST'),how:['Sit and cross the left ankle over the right knee.','One hand wraps the heel and ankle and holds them still.','The other hand wraps the middle of the foot, just in front of the ankle.','Gently twist the front of the foot in and out, like wringing a towel, then glide it up and down. Small, slow movements.'],feel:'Looseness through the arch and the top of the foot. No pain.',note:typ},
-   cuboid:{fig:foot+G(92,92,10)+A(92,114,92,100)+T(104,112,'PRESS UP')+T(98,50,'OUTER EDGE'),how:['Same position, ankle across the knee, so you can see the outer edge of the foot.','Find the cuboid: on the outer edge, about a thumb-width in front of the heel bone, just behind the bony bump halfway along that edge.','Thumb underneath on the sole, fingers on top.','Press the thumb up into the bone while you gently point and relax the foot. Easy, repeated pulses.'],feel:'Firm pressure under the outer edge of the foot. No sharp pain.',note:typ},
-   kneewall:{fig:floor+'<line class="gr" x1="162" y1="6" x2="162" y2="102"/>'+G(130,90)+lunge+L([[98,30,160,34]])+A(132,60,150,62),how:['Face a wall, left foot forward a few inches from it, hands on the wall.','Keep the left heel flat on the floor.','Bend the left knee forward toward the wall, over the middle of the foot. Hold five seconds, ease back.','If the heel wants to lift, move the foot closer to the wall.'],feel:'A gentle stretch low in the calf, 2 to 3 out of 10. Never sharp at the repair.'},
-   dfglide:{fig:floor+G(124,92,10)+lunge+A(132,60,150,62)+L([[124,92,170,92,'band']])+T(150,86,'GLIDE'),how:['Short lunge or half-kneel, left foot forward, heel flat.','The glide is a sideways pressure at the ankle, from a band or your hand, set up the way Chris showed.','Holding that pressure, ease the knee forward over the second toe. Hold five seconds, ease back.','Twelve reps. The heel stays down the whole time.'],feel:'The ankle bending more freely, with less pinch at the front. Gentle, 2 to 3 out of 10.',note:typ},
-   pfpa:{fig:foot+G(72,34)+G(56,84,12)+T(104,32,'HOLD THE SHIN')+A(30,84,44,84)+T(2,74,'PUSH')+A(150,58,160,74),how:['Sit with the left ankle across the right knee.','One hand holds the shin just above the ankle and keeps it still.','The other hand cups the back of the heel bone, below the tendon. Do not press on the tendon or the scar.','As you gently point the foot, ease the heel bone forward, from the back of the ankle toward the front. Small, slow pulses.'],feel:'The foot pointing a little more easily. No pain.',note:typ},
+   scar:{how:['Foot on a pillow or in your lap, skin dry or with a little lotion.','Two fingertips on the scar. Small circles, then short strokes along it and across it.','Press firmly enough that the skin moves over what\'s underneath, not just your fingers over the skin.','Work the whole length, plus the small puncture spots on the outside of the ankle.'],feel:'Pulling and pressure are fine. Sharp pain is not; ease off.'},
+   pump:{how:['Lie on your back, left leg up, knee straight. Strap behind the heel or lower calf, never around the ball of the foot.','Ease the leg toward you until you feel the back of the thigh.','Hold that stretch and pump the ankle: point the foot slowly, then bring it back.','No bouncing.'],feel:'Stretch in the back of the thigh, easy movement at the ankle.'},
+   dance:{how:['Sit with the left foot flat on the floor.','Roll slowly around the foot: heel lifts, weight onto the outside edge, toes lift, weight onto the inside edge.','Keep the circles small and smooth. Thirty times around.'],feel:'A light stretch, 2 to 3 out of 10, moving around the ankle.'},
+   subtalar:{how:['Sit and cross the left ankle over the right knee.','One hand holds the leg just above the ankle bones and keeps it still.','The other hand cups the heel bone.','Rock the heel gently side to side, tilting it in and out. Small and easy; the shin does not move.'],feel:'Movement under the ankle, at the heel. No pain.'},
+   midfoot:{how:['Sit and cross the left ankle over the right knee.','One hand wraps the heel and ankle and holds them still.','The other hand wraps the middle of the foot, just in front of the ankle.','Gently twist the front of the foot in and out, like wringing a towel, then glide it up and down. Small, slow movements.'],feel:'Looseness through the arch and the top of the foot. No pain.',note:typ},
+   cuboid:{how:['Same position, ankle across the knee, so you can see the outer edge of the foot.','Find the cuboid: on the outer edge, about a thumb-width in front of the heel bone, just behind the bony bump halfway along that edge.','Thumb underneath on the sole, fingers on top.','Press the thumb up into the bone while you gently point and relax the foot. Easy, repeated pulses.'],feel:'Firm pressure under the outer edge of the foot. No sharp pain.',note:typ},
+   kneewall:{how:['Face a wall, left foot forward a few inches from it, hands on the wall.','Keep the left heel flat on the floor.','Bend the left knee forward toward the wall, over the middle of the foot. Hold five seconds, ease back.','If the heel wants to lift, move the foot closer to the wall.'],feel:'A gentle stretch low in the calf, 2 to 3 out of 10. Never sharp at the repair.'},
+   dfglide:{how:['Short lunge or half-kneel, left foot forward, heel flat.','The glide is a sideways pressure at the ankle, from a band or your hand, set up the way Chris showed.','Holding that pressure, ease the knee forward over the second toe. Hold five seconds, ease back.','Twelve reps. The heel stays down the whole time.'],feel:'The ankle bending more freely, with less pinch at the front. Gentle, 2 to 3 out of 10.',note:typ},
+   pfpa:{how:['Sit with the left ankle across the right knee.','One hand holds the shin just above the ankle and keeps it still.','The other hand cups the back of the heel bone, below the tendon. Do not press on the tendon or the scar.','As you gently point the foot, ease the heel bone forward, from the back of the ankle toward the front. Small, slow pulses.'],feel:'The foot pointing a little more easily. No pain.',note:typ},
    hip_9090:{how:['On your back, feet up on a wall or chair, hips and knees bent to ninety degrees.','Flatten the low back into the floor and hold six seconds, breathing out.','Relax, then repeat. Ten reps.'],feel:'Low belly working, low back flat.'},
    hip_glute:{how:['Sit tall, ankle crossed over the other knee.','Keep the back long and lean forward from the hips.','Hold twenty seconds or more, four times.'],feel:'A stretch deep in the glute of the crossed leg.'},
    hip_rock:{how:['Hands and knees, one leg straight out to the side, foot flat.','Rock the hips back toward the heel, hold six seconds, come forward.','Ten reps, back flat throughout.'],feel:'A stretch along the inner thigh of the straight leg.'},
    hip_kneel:{how:['Half-kneel on a pillow, the band around the back leg as Chris set it.','Tuck the tailbone under and squeeze the glute on the kneeling side.','Shift the hips forward a little. Hold ten seconds, six times.'],feel:'A stretch across the front of the hip on the kneeling side.'},
    hip_stand:{how:['Stand with one leg stepped back, back heel free to lift.','Tuck the tailbone under and ease the hips forward.','Hold twenty seconds or more, four times each side.'],feel:'A stretch at the front of the back hip. Not in the low back.'},
-   hip_itb:{how:['Stand side-on to a wall, a hand on it for support.','Cross the leg nearest the wall behind the other.','Lean the hip toward the wall. Hold ten seconds, six times each side.'],feel:'A stretch down the outside of the hip and thigh.'}};})();
+   hip_itb:{how:['Stand side-on to a wall, a hand on it for support.','Cross the leg farthest from the wall behind the other.','Lean that hip out to the side, away from the wall. Hold ten seconds, six times each side.'],feel:'A stretch down the outside of the hip and thigh, on the side away from the wall.'}};})();
+// Animated drawings for the "?" sheets: each one moves between the start and end position.
+(()=>{const ease='.4 0 .6 1';
+  const an=(attr,v)=>{if(v.every(x=>String(x)===String(v[0])))return '';const s=v.length===2?[v[0],v[1],v[1],v[0],v[0]]:v.concat([v[0]]);const n=s.length-1;
+    return '<animate attributeName="'+attr+'" values="'+s.join(';')+'" keyTimes="'+s.map((_,i)=>(i/n).toFixed(3)).join(';')+'" calcMode="spline" keySplines="'+Array(n).fill(ease).join(';')+'" dur="'+(v.length===2?3.6:n*1.1)+'s" repeatCount="indefinite"/>';};
+  /* a limb that moves: each pose is [x1,y1,x2,y2] */
+  const M=(cls,...P)=>'<line'+(cls?' class="'+cls+'"':'')+' x1="'+P[0][0]+'" y1="'+P[0][1]+'" x2="'+P[0][2]+'" y2="'+P[0][3]+'">'+['x1','y1','x2','y2'].map((a,i)=>an(a,P.map(p=>p[i]))).join('')+'</line>';
+  const C=(cls,r,...P)=>'<circle class="'+cls+'" r="'+r+'" cx="'+P[0][0]+'" cy="'+P[0][1]+'">'+an('cx',P.map(p=>p[0]))+an('cy',P.map(p=>p[1]))+'</circle>';
+  const PL=(cls,...P)=>{const f=p=>p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');return '<polyline'+(cls?' class="'+cls+'"':'')+' points="'+f(P[0])+'">'+an('points',P.map(f))+'</polyline>';};
+  const S=(a)=>a.map(([x1,y1,x2,y2,c])=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"'+(c?' class="'+c+'"':'')+'/>').join('');
+  const T=(x,y,t,anchor)=>'<text class="lb" x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+'>'+t+'</text>';
+  const A=(x1,y1,x2,y2)=>{const g=Math.atan2(y2-y1,x2-x1),h=7,p=d=>[(x2-h*Math.cos(g+d)).toFixed(1),(y2-h*Math.sin(g+d)).toFixed(1)];const a=p(.5),b=p(-.5);return S([[x1,y1,x2,y2,'ar'],[x2,y2,a[0],a[1],'ar'],[x2,y2,b[0],b[1],'ar']]);};
+  const floor='<line class="gr" x1="4" y1="104" x2="196" y2="104"/>';
+  /* side view of the left lower leg and foot, toes to the right: calf top, heel back, heel bottom, ball, toe tip, toe top, front of ankle, shin top */
+  const F=[[56,6],[54,76],[61,92],[140,92],[158,88],[150,80],[92,60],[86,6]];
+  const rot=(pts,idx,cx,cy,deg)=>{const r=deg*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return pts.map((p,i)=>idx.includes(i)?[cx+(p[0]-cx)*c-(p[1]-cy)*s,cy+(p[0]-cx)*s+(p[1]-cy)*c]:p);};
+  const mv=(pts,idx,dx,dy)=>pts.map((p,i)=>idx.includes(i)?[p[0]+dx,p[1]+dy]:p);
+  const lift=(pts,dy)=>pts.map(p=>[p[0],p[1]+dy]);
+  const fig={};
+  /* ankle pumps, lying with the leg up in a strap */
+  fig.pump=floor+S([[36,96,100,96],[100,96,160,98],[160,98,166,88],[36,94,60,80],[60,80,80,66]])+'<circle class="hd" cx="22" cy="93" r="7"/>'+S([[80,66,117,33,'band']])
+    +'<line class="acc" x1="100" y1="96" x2="118" y2="30"/>'+M('acc',[118,30,127,14],[118,30,101,25])+T(134,40,'POINT, THEN BACK')+'<circle class="glow" cx="108" cy="66" r="10"/>';
+  /* scar massage: fingertips working along the back of the ankle */
+  fig.scar=PL('',lift(F,8))+S([[55,30,54,80,'scar']])+'<g><circle class="hand" r="7" cx="50" cy="40"><animate attributeName="cy" values="38;78;38" dur="5s" repeatCount="indefinite"/><animate attributeName="cx" values="46;52;46" dur=".7s" repeatCount="indefinite"/></circle></g>'
+    +T(100,30,'SMALL CIRCLES')+T(100,44,'ALONG THE SCAR')+T(8,112,'BACK OF THE ANKLE');
+  /* seated ankle dance: heel up, flat, toes up */
+  {const base=lift(F,12),heel=rot(base,[0,1,2,6,7],140,104,14),toes=rot(base,[3,4,5],61,104,-14);
+   fig.dance=floor+PL('acc',base,heel,base,toes)+T(160,22,'HEEL · OUTER')+T(160,36,'TOES · INNER');}
+  /* subtalar: seen from behind, top hand holds the shin, bottom hand rocks the heel */
+  fig.subtalar=S([[88,4,88,60],[112,4,112,60]])+'<rect class="hand" x="80" y="30" width="40" height="20" rx="9"/>'
+    +'<g><animateTransform attributeName="transform" type="rotate" values="-13 100 60;13 100 60;-13 100 60" keyTimes="0;.5;1" calcMode="spline" keySplines="'+ease+';'+ease+'" dur="3s" repeatCount="indefinite"/><rect class="acc" x="84" y="60" width="32" height="40" rx="13"/><path class="handl" d="M80 84 Q100 112 120 84"/></g>'
+    +T(126,44,'HOLD THE SHIN')+T(126,88,'ROCK THE HEEL')+T(4,16,'FROM BEHIND');
+  /* midfoot: back hand holds the heel, front hand moves the forefoot */
+  {const b=lift(F,6),dn=mv(b,[3,4,5],0,7),up=mv(b,[3,4,5],0,-8);
+   fig.midfoot=PL('',b,dn,b,up)+'<circle class="hand" cx="62" cy="88" r="13"/>'+C('hand',13,[122,88],[122,95],[122,88],[122,80])+T(8,60,'HOLD')+T(130,56,'MOVE THE FRONT')+T(130,70,'UP · DOWN · TWIST');}
+  /* cuboid: the sole of the left foot */
+  fig.cuboid='<path d="M34 58 C34 36 66 34 98 40 C124 44 146 30 164 40 C176 48 174 78 160 84 C140 92 120 86 100 86 C68 88 34 84 34 58Z"/>'
+    +[[181,44,8],[186,59,5],[184,70,5],[179,80,5],[171,88,4.5]].map(t=>'<circle class="toe" cx="'+t[0]+'" cy="'+t[1]+'" r="'+t[2]+'"/>').join('')
+    +'<circle class="hand" cx="88" cy="76" r="9"><animate attributeName="r" values="7;11;7" dur="1.6s" repeatCount="indefinite"/></circle>'+A(88,112,88,92)
+    +T(98,112,'CUBOID · OUTER EDGE')+T(4,14,'SOLE OF THE LEFT FOOT')+T(6,62,'HEEL')+T(150,22,'BIG TOE');
+  /* knee to wall */
+  const lunge=(wall)=>{const a={h:[100,13],s:[100,26],p:[94,60],k:[136,72]},b={h:[114,15],s:[114,28],p:[106,61],k:[158,74]};
+    return S([[58,100,70,102],[136,100,154,102]])+M('',[a.s[0],a.s[1],a.p[0],a.p[1]],[b.s[0],b.s[1],b.p[0],b.p[1]])+M('',[a.p[0],a.p[1],80,84],[b.p[0],b.p[1],88,84])+M('',[80,84,58,100],[88,84,58,100])
+      +M('acc',[a.p[0],a.p[1],a.k[0],a.k[1]],[b.p[0],b.p[1],b.k[0],b.k[1]])+M('acc',[a.k[0],a.k[1],136,100],[b.k[0],b.k[1],136,100])+'<line class="acc" x1="136" y1="100" x2="154" y2="102"/>'
+      +(wall?M('',[a.s[0],a.s[1]+4,160,36],[b.s[0],b.s[1]+4,160,38]):M('',[a.s[0],a.s[1]+4,a.p[0]+8,a.p[1]-6],[b.s[0],b.s[1]+4,b.p[0]+8,b.p[1]-6]))+C('hd',7,a.h,b.h);};
+  fig.kneewall=floor+'<line class="gr" x1="163" y1="4" x2="163" y2="104"/>'+lunge(true)+'<circle class="glow" cx="134" cy="88" r="9"/>'+T(4,116,'HEEL STAYS DOWN')+T(172,60,'KNEE TO')+T(172,72,'THE WALL');
+  fig.dfglide=floor+lunge(false)+'<ellipse class="bandl" cx="136" cy="94" rx="11" ry="5"/>'+T(4,116,'HEEL STAYS DOWN')+T(166,84,'BAND PULLS')+T(166,96,'SIDEWAYS');
+  /* plantarflexion P>A: point the foot while the hand eases the heel forward */
+  {const b=rot(F,[1,2,3,4,5,6],74,66,-6),pt=rot(F,[1,2,3,4,5,6],74,66,15);
+   fig.pfpa=PL('acc',b,pt)+'<rect class="hand" x="46" y="26" width="50" height="18" rx="9"/>'+C('hand',11,[56,84],[62,86])+A(18,84,38,84)+T(104,38,'HOLD THE SHIN')+T(4,104,'HEEL')+T(4,115,'FORWARD')+T(150,58,'POINT THE FOOT');}
+  /* ---- stretches ---- */
+  fig.hip_9090=floor+'<line class="gr" x1="156" y1="18" x2="156" y2="104"/>'+S([[38,94,95,94],[95,94,95,58],[95,58,152,58],[152,58,152,48],[50,94,76,100]])+'<circle class="hd" cx="28" cy="92" r="7"/>'
+    +'<circle class="glow" cx="80" cy="90" r="11"><animate attributeName="r" values="8;14;14;8;8" keyTimes="0;.3;.7;.9;1" dur="4s" repeatCount="indefinite"/></circle>'+A(80,70,80,84)+T(4,14,'FLATTEN THE LOW BACK');
+  fig.hip_glute=floor+'<path class="gr" d="M58 64H100M62 64V104M98 64V104M58 64V28"/>'+'<circle class="glow" cx="76" cy="58" r="11"/>'+S([[78,60,120,64],[120,64,120,102],[120,102,132,102],[78,58,104,44],[104,44,122,60]])
+    +M('',[78,60,84,24],[78,60,104,28])+M('',[84,30,102,48],[102,34,116,50])+C('hd',7,[85,13],[110,19])+T(130,20,'LEAN FROM')+T(130,32,'THE HIPS');
+  fig.hip_rock=floor+'<circle class="glow" cx="64" cy="88" r="11"/>'+S([[100,102,70,102]])+M('',[96,72,146,68],[80,82,132,76])+M('',[146,68,150,102],[132,76,150,102])+M('',[96,72,100,102],[80,82,100,102])+M('dim',[96,72,46,100],[80,82,46,100])+C('hd',7,[158,60],[144,68])+T(4,14,'ROCK BACK, COME FORWARD');
+  fig.hip_kneel=floor+'<line class="gr" x1="12" y1="54" x2="12" y2="104"/>'+M('band',[80,66,14,66],[90,64,14,66])+S([[70,102,36,102],[126,102,139,102]])+M('',[70,102,80,64],[70,102,90,62])+M('',[80,64,83,24],[90,62,93,22])
+    +M('',[80,64,122,66],[90,62,130,68])+M('',[122,66,126,102],[130,68,126,102])+C('glow',11,[82,68],[92,66])+C('hd',7,[84,15],[94,13])+T(104,14,'TUCK, THEN SHIFT')+T(104,26,'FORWARD');
+  fig.hip_stand=floor+S([[125,102,138,102],[46,100,38,96]])+M('',[90,55,94,16],[99,57,102,18])+M('',[90,55,122,78],[99,57,130,80])+M('',[122,78,125,102],[130,80,125,102])+M('',[90,55,64,80],[99,57,70,80])+M('',[64,80,46,100],[70,80,46,100])
+    +M('',[93,26,86,50],[101,28,95,52])+C('glow',11,[90,58],[99,60])+C('hd',7,[95,8],[103,10])+T(4,116,'TAIL TUCKED, HIPS FORWARD');
+  fig.hip_itb=floor+'<line class="gr" x1="166" y1="10" x2="166" y2="104"/>'+M('',[120,22,114,56],[122,22,103,57])+M('',[120,28,164,32],[122,28,164,34])+M('',[114,56,118,102],[103,57,118,102])+M('dim',[114,56,138,102],[103,57,138,102])
+    +C('glow',11,[106,58],[94,58])+C('hd',7,[122,13],[125,13])+A(84,36,70,36)+T(4,26,'HIP OUT TO')+T(4,38,'THE SIDE');
+  Object.keys(fig).forEach(k=>{if(HELP[k])HELP[k].fig=fig[k];});})();
 let helpKey=null;
 function helpBase(){try{if(!sess)return null;const st=sess.steps[sess.i];const e=st&&EX[st.ex];const b=e&&(e.base||st.ex);return b&&HELP[b]?b:null;}catch(e){return null;}}
 function renderHelp(b){const h=HELP[b];if(!h)return;helpKey=b;const dn=ANK_DEF.find(x=>x[0]===b);$('helpT').textContent=dn?dn[2]:(HIP_NAMES[b]||'');
-  const fig=h.fig||HIP_FIG[b]||'';$('helpFig').innerHTML=fig?'<svg viewBox="0 0 200 118">'+fig+'</svg>':'';$('helpFig').hidden=!fig;
+  const fig=h.fig||HIP_FIG[b]||'';$('helpFig').innerHTML=fig?'<svg viewBox="0 0 250 118">'+fig+'</svg>':'';$('helpFig').hidden=!fig;
   $('helpHow').innerHTML='';h.how.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('helpHow').appendChild(li);});
   $('helpFeel').textContent=h.feel?'You should feel: '+h.feel:'';$('helpNote').textContent=h.note||'';$('helpNote').hidden=!h.note;}
 function closeHelp(){$('helpSheet').hidden=true;$('helpBack').hidden=true;helpKey=null;}
