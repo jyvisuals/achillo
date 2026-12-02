@@ -973,7 +973,7 @@ function renderTasks(){
   row('Hips','Chris · daily. 90/90, glute, adductor, hip flexors, ITB. About 16 min.',d.hips||0,'hips',1,true);
   if((d.homeN||0)>=2||d.fin)row('Finisher','Optional, after the evening round: eyes-closed balance, a walk around the house, bridges, clamshells. About 12 min.',d.fin||0,'fin',1,false);
   row('Imagery','5 min guided, first-person. One after a session, one at bedtime.',d.imagery||0,'imagery',2,true);
-  if(bfrDay(today))row('BFR',(verdictKind(TODAY)&&verdictKind(TODAY)!=='go'?'Skipped today: morning wasn\'t quiet. ':'First thing after the morning check: ')+'seated calf raise 30/15/15/15, cuff off 2 min, knee-bent isometric 30/15/15/15 × 3 s squeezes.',d.bfr||0,'bfr',1,true);
+  if(bfrDay(today))row('BFR',(verdictKind(TODAY)==='back'?'Skipped today: back-off morning. ':'First thing after the morning check: ')+'seated calf raise 30/15/15/15, cuff off 2 min, knee-bent isometric 30/15/15/15 × 3 s squeezes.',d.bfr||0,'bfr',1,true);
 
 }
 // ---------- guided session ----------
@@ -1136,7 +1136,7 @@ const BFR_QUAD=['bfrq30','srest','bfrq15a','srest','bfrq15b','srest','bfrq15c','
 const BFR_START=new Date(2026,9,5);
 const BFR_DAILY=new Date(2026,9,15); // daily, first thing after a quiet morning check
 function bfrDay(d){return d>=BFR_DAILY?true:(d>=BFR_START&&[1,3,5].includes(d.getDay()));}
-function bfrPlanned(){const v=verdictKind(TODAY);return bfrDay(today)&&(!v||v==='go')&&!day().bfrSkip;}
+function bfrPlanned(){const v=verdictKind(TODAY);return bfrDay(today)&&v!=='back'&&!day().bfrSkip;}
 // Home block (boot off, cuff woven in) and gym block (boot on, pick between sets).
 const isHome=k=>{const d=ANK_DEF.find(x=>x[0]===k);return d&&!d[7]&&k!=='bootback';};
 const isGym=k=>false; // Boot-on PT retired Oct 30
@@ -1155,7 +1155,7 @@ function snackBtn(btn){const sn=snackNext();if(sn&&snackDue())btn('Quick one · 
 function homeLeft(d){return ankBases().filter(k=>isHome(k)&&!(d.ankleDone||[]).includes(k));}
 function gymLeft(d){return ankBases().filter(k=>isGym(k)&&!(d.ankleDone||[]).includes(k));}
 let preAssume=false; // while pre-rendering audio before the morning check, assume it will be quiet
-function bfrPending(){const d=day();const v=verdictKind(TODAY);return bfrPlanned()&&(!v||v==='go')&&!(d.bfr>0);}
+function bfrPending(){const d=day();const v=verdictKind(TODAY);return bfrPlanned()&&v!=='back'&&!(d.bfr>0);}
 // Chris's pattern: calf raises under the cuff → cuff off 1–3 min (scar massage fills it) → band isometric under the cuff → deflate → the rest of the no-cuff work.
 // Supersets: a set of A straight into a set of B, one rest per pair. Doming + toe yoga; weight shift + march.
 function pairSuperset(L,A,B){const ra=new RegExp('^'+A+'(_\\d)?$'),rb=new RegExp('^'+B+'(_\\d)?$'),both=k=>ra.test(k)||rb.test(k);

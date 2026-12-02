@@ -1,1 +1,1 @@
-Scar massage is evening-only now, and ankle pumps moved to the start of the morning round.
+A "Hold" morning check no longer drops BFR; only a back-off morning does. Scar massage is evening-only and ankle pumps open the morning round.
