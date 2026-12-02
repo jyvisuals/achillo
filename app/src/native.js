@@ -225,7 +225,7 @@ async function reschedule(reason) {
 
     // Morning: check-in then Barefoot PT
     if (rounds === 0 && !(isToday && st.checked))
-      note(L, at(dk, mH, mM), 'Morning check', 'All good? Then Barefoot PT' + (dk <= '2026-11-12' ? ' with BFR first.' : '.'), 'round');
+      note(L, at(dk, mH, mM), 'Morning check', 'All good? Then morning mobility.', 'round');
 
     // Hinge day
     const h = LADDER.find((x) => x[0] === dk);
@@ -250,9 +250,9 @@ async function reschedule(reason) {
     }
 
     // Evening round
-    if (rounds < 2) {
-      note(L, at(dk, eH, eM), 'Evening round', 'Barefoot PT, no cuff.', 'round');
-      { const n2 = new Date(at(dk, eH, eM).getTime() + 90 * 60000); if (n2.getHours() < 23) note(L, n2, 'Evening round', 'Still time for round two.', 'round'); }
+    if (rounds < 2 && !(isToday && st.eveDone)) {
+      { const str = Math.abs(Math.round((new Date(dk + 'T12:00:00') - new Date('2026-12-02T12:00:00')) / 864e5)) % 2 === 0; note(L, at(dk, eH, eM), str ? 'Strength night' : 'Evening stretch', str ? 'Strength round, then BFR calf raises.' : 'Hip stretching, about 16 minutes.', 'round'); }
+      { const n2 = new Date(at(dk, eH, eM).getTime() + 90 * 60000); if (n2.getHours() < 23) note(L, n2, 'Evening round', 'Still time for tonight\'s round.', 'round'); }
     }
     // Imagery
     if (imagery < 2) note(L, at(dk, iH, iM), 'Evening imagery', 'Five minutes, eyes closed, voice-led.', 'imagery');
