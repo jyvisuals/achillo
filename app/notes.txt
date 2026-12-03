@@ -1,1 +1,1 @@
-New plan from Chris (Dec 2): mobility every morning; strength with BFR every other evening; hip stretching on the nights between. Tap the ? during mobility or stretching for an animated drawing and how-to. A "Hold" morning no longer drops BFR.
+Strength nights no longer wait on the morning round: in the evening the app offers the strength round and BFR even if morning mobility was not logged. Off nights offer stretching the same way.

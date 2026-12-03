@@ -2091,6 +2091,13 @@ function _renderNow(){
   if(isoTarget()===0){
     const img=()=>{if((d.imagery||0)<2)btn('Imagery',()=>startSession(false,false,'imagery'));};
     const rounds=d.ankle||0, partial=(d.ankleDone||[]).length, L=ankLeft(d).length;
+    /* Evening, and the morning round never got credited: don't hold the night's work hostage to it. */
+    const eveH=Math.min(16,parseInt(prefs.evening)||16);
+    if(rounds===0&&(d.homeN||0)===0&&h>=eveH&&h<23&&v!=='back'){const str=strengthDay(today);const skipAM=()=>{d.homeN=1;d.ankleDone=(d.ankleDone||[]).filter(k=>!isHome(k));queueSave(TODAY);};
+      if(str){txt.textContent='Strength night: '+ROUND_STR.filter(k=>!((bfrPlanned()||d.bfr>0)&&k==='standcalf')).length+' exercises'+(bfrPlanned()&&!(d.bfr>0)?', then BFR calf raises under the cuff. About 40 minutes.':'.')+' Morning mobility wasn\'t logged today.';
+        hint('home',false,false);btn('Start strength round',()=>{skipAM();startSession(false,false,'home');},true);btn('Morning mobility instead',()=>startSession(false,false,'home'));img();return;}
+      if(!d.hips){txt.textContent='Off night: hip stretching, about 16 minutes. Morning mobility wasn\'t logged today.';
+        hint('hips',false,false);btn('Start stretching',()=>startSession(false,false,'hips'),true);btn('Morning mobility instead',()=>startSession(false,false,'home'));img();return;}}
     if(rounds===0&&homeLeft(d).length&&h<23){const started=partial;
       txt.textContent='Morning mobility: '+homeLeft(d).length+' exercises'+(started?' left':', about 17 minutes')+'.'+(bfrPlanned()?' Strength and BFR tonight.':'')+(started?' Picks up where you stopped.':'');
       hint('home',false,false);btn(started?'Resume morning mobility':'Start morning mobility',()=>startSession(false,false,'home'),true);img();return;}
@@ -2101,10 +2108,10 @@ function _renderNow(){
       btn(partial?'Resume Chris’s program':'Start Chris’s program',()=>startSession(false,false,'ankle'),true);img();return;}
     if(rounds>=1&&!strengthDay(today)&&!d.hips&&h>=Math.min(16,parseInt(prefs.evening)||16)&&h<23){txt.textContent='Off night: hip stretching. 90/90, glute, hip flexors, ITB, adductor. About 16 minutes.';
       hint('hips',false,false);btn('Start stretching',()=>startSession(false,false,'hips'),true);snackBtn(btn);img();return;}
-    if(rounds===1&&h>=Math.min(16,parseInt(prefs.evening)||16)&&h<23&&v!=='back'&&(homeLeft(d).length||bfrPending())){const HL=homeLeft(d).length,str=strengthDay(today),bp=bfrPending();
+    if((d.homeN||0)===1&&h>=eveH&&h<23&&v!=='back'&&(homeLeft(d).length||bfrPending())){const HL=homeLeft(d).length,str=strengthDay(today),bp=bfrPending();
       txt.textContent=(str?'Strength night: '+HL+' exercises'+(bp?', then BFR calf raises under the cuff. About 40 minutes.':'.'):'Evening round: '+HL+' exercises.')+(partial?' Picks up where you stopped.':'');
       hint('home',false,false);btn(partial?'Resume evening round':(str?'Start strength round':'Start stretching'),()=>startSession(false,false,'home'),true);if(bp)btn('Skip BFR tonight',()=>{d.bfrSkip=1;queueSave(TODAY);renderAnkle();renderNow();});snackBtn(btn);img();return;}
-    if(rounds>=2&&bfrPending()&&h<23){txt.textContent='Strength round done; the BFR calf raises are still to do, under the cuff.';
+    if((d.homeN||0)>=2&&bfrPending()&&h<23){txt.textContent='Strength round done; the BFR calf raises are still to do, under the cuff.';
       hint('home',false,false);btn('Finish BFR',()=>startSession(false,false,'home'),true);btn('Skip BFR tonight',()=>{d.bfrSkip=1;queueSave(TODAY);renderAnkle();renderNow();});img();return;}
     // between rounds: one quick exercise an hour, rotating
     if(rounds>=1&&h>=7&&h<23){const sn=snackNext();if(sn){const due=snackDue();const nm=ANK_DEF.find(x=>x[0]===sn)[2].split(' · ')[0];
