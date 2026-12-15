@@ -12,7 +12,7 @@ await p.close();
 p=await open('2026-12-02T22:00:00',()=>{const d=__t.day();d.morning={swell:'same',inc:'clean',pain:'mild'};d.homeN=2;d.ankle=1;d.bfr=1;});
 c=await card(p);console.log(c.slice(0,160));ok(!/Start strength round|Strength night/.test(c),'not offered again once done');await p.close();
 p=await open('2026-12-03T21:00:00',()=>{const d=__t.day();d.morning={swell:'same',inc:'clean',pain:'none'};});
-c=await card(p);console.log(c.slice(0,160));ok(/hip stretching/.test(c),'off night offers stretching without the morning');await p.close();
+c=await card(p);console.log(c.slice(0,160));ok(/Off night/.test(c)&&/Start evening round/.test(c),'off night offers the evening round without the morning');await p.close();
 p=await open('2026-12-02T09:00:00',()=>{const d=__t.day();d.morning={swell:'same',inc:'clean',pain:'none'};});
 c=await card(p);ok(/Morning mobility/.test(c)&&!/Start strength round/.test(c),'morning still offers mobility');await p.close();
 await b.close();process.exit(fail);})();

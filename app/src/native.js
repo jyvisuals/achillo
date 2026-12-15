@@ -251,7 +251,7 @@ async function reschedule(reason) {
 
     // Evening round
     if (rounds < 2 && !(isToday && st.eveDone)) {
-      { const str = Math.abs(Math.round((new Date(dk + 'T12:00:00') - new Date('2026-12-02T12:00:00')) / 864e5)) % 2 === 0; note(L, at(dk, eH, eM), str ? 'Strength night' : 'Evening stretch', str ? 'Strength round, then BFR calf raises.' : 'Hip stretching, about 16 minutes.', 'round'); }
+      { const str = Math.abs(Math.round((new Date(dk + 'T12:00:00') - new Date('2026-12-02T12:00:00')) / 864e5)) % 2 === 0; note(L, at(dk, eH, eM), str ? 'Strength night' : 'Evening round', str ? 'Strength round, then BFR calf raises.' : 'Isometrics, clock reach, step-down and heel-raise hold.', 'round'); }
       { const n2 = new Date(at(dk, eH, eM).getTime() + 90 * 60000); if (n2.getHours() < 23) note(L, n2, 'Evening round', 'Still time for tonight\'s round.', 'round'); }
     }
     // Imagery

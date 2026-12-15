@@ -996,9 +996,9 @@ function renderTasks(){
     r.append(l,t);el.appendChild(r);
   };
   if(isoN>0)row('Calf press','4 × 30 s at ~50%. '+(isoN===1?'Once, at night.':isoN===2?'Twice, 6–8 h apart.':'Three today: morning, mid-afternoon, night.')+' Tap to log one done off-app.',d.iso||0,'iso',isoN,true);
-  {const L=ankLeft(d).length,T=ankBases().length,str=strengthDay(today);row('Chris’s program','Mobility every morning; strength with BFR every other evening, stretching in between. '+(L<T&&L>0?(T-L)+' of '+T+' done this round; picks up where you left off.':(d.ankle===1&&str?'Strength round still to do tonight.':'')),d.ankle||0,'ankle',str?2:1,true);}
+  {const L=ankLeft(d).length,T=ankBases().length,str=strengthDay(today);row('Chris and David','Mobility every morning; Chris\'s strength with BFR every other evening; David\'s isometrics and step work on the nights between. '+(L<T&&L>0?(T-L)+' of '+T+' done this round; picks up where you left off.':(d.ankle===1?(str?'Strength round still to do tonight.':'Evening round still to do.'):'')),d.ankle||0,'ankle',2,true);}
   row('Quick ones','One boot-on drill, all its sets, every hour or so between rounds. Logs itself.',(d.snacks||[]).length,'snackN',8,false);
-  if(!strengthDay(today)||d.hips)row('Stretching','Chris · off nights, between strength days. 90/90, glute, hip flexors, ITB, adductor. About 16 min.',d.hips||0,'hips',1,true);
+  row('Stretching','Optional. 90/90, glute, hip flexors, ITB, adductor. About 16 min.',d.hips||0,'hips',1,true);
   if((d.homeN||0)>=2||d.fin)row('Finisher','Optional, after the evening round: eyes-closed balance, a walk around the house, bridges, clamshells. About 12 min.',d.fin||0,'fin',1,false);
   row('Imagery','5 min guided, first-person. One after a session, one at bedtime.',d.imagery||0,'imagery',2,true);
   if(bfrDay(today))row('BFR',(verdictKind(TODAY)==='back'?'Skipped today: back-off morning. ':'With tonight\'s strength round: ')+'seated calf raise 30/15/15/15 under the cuff, cuff off 90 seconds, standing calf raise 4 × 8.',d.bfr||0,'bfr',1,true);
@@ -1039,6 +1039,9 @@ const ANK_DEF=[
  ['standcalf',4,'Calf raise · standing, toes out',8,15,'Sneakers on. Stand by the wall, feet hip-width, toes pointing outward. A hand weight in one hand, the other hand on the wall for balance. Rise evenly on both feet, lower slowly.',[['up','Up',2,'Rise evenly on both feet.'],['down','Down',3,'Lower slowly, even.']],false],
  ['bandsup',1,'Band superset · out, in, point',12,8,'Boot off, band around the forefoot, foot pointed a little. Small, slow arcs. The ankle never comes up toward you.',[['up','Out',2,'Turn the sole out against the band.'],['down','Back',2,'Back slowly.']],false],
  ['tib',3,'Tibialis raise · dumbbell, both feet',8,15,'Sit with the legs out, a pillow or foam roller under the knees, a light dumbbell held between the feet. Pull the toes up toward you, then lower slowly. Stop at {HINGE}; no stretch past it.',[['up','Toes up',2,'Pull the toes up, only to {HINGE}.'],['down','Down',3,'Lower slowly.']],false],
+ ['invwall',5,'Inversion isometric · ball at the wall',1,12,'Sit up tall, left leg out straight, the other knee bent. A ball between the inside edge of your left foot and the wall. Back straight.',[['up','Press',2,'Ease the inside of the foot into the ball.'],['hold','Hold',45,'Hold it. Gentle and steady. Leg relaxed, back tall.'],['down','Release',2,'Ease off slowly.'],['rest','Rest',15,'Rest.']],false],
+ ['stepdown',3,'Lateral step-down · standing on the left',8,15,'Sneakers on. Stand on a step on the left foot, the right foot hanging off the side. A hand near the wall or rail. Knee tracks over the second toe; no leaning toward the standing leg.',[['down','Lower',3,'Sit back into the hip and lower. Tap the right heel, no weight on it.'],['hold','Hold',2,'Hold. Knee over the second toe.'],['up','Up',2,'Press back up tall.']],false],
+ ['stepheel',1,'Heel raise on a step · hold',10,15,'Sneakers on. Balls of both feet on the edge of a step, heels hanging off, a hand on the rail. Rise only until the feet are level and hold there.',[['up','Up',2,'Rise until the feet are level.'],['hold','Hold',10,'Hold level. Even on both feet.'],['down','Down',2,'Lower slowly.'],['rest','Rest',4,'Rest.']],false],
  ['balance',1,'Single-leg balance with clock reach · left',10,15,'Sneakers on, heel lift in. At the counter, fingertips on the edge. Stand on the left foot. Reach the right foot out to points on a clock around you, tap lightly, come back to center. Stay tall over the left foot.',[['up','Reach',2,'Reach the right foot out, tap lightly.'],['down','Center',2,'Back to center, tall on the left.']],false],
  ['wshift',2,'Weight shift · in a sneaker',15,15,'Sneaker on the left foot with a heel lift in it, shoe on the right. Stand at the counter, feet hip-width, hands light on the edge. Shift your weight side to side, slow and even.',[['up','Left',2,'Ease onto the left foot, as much as feels fine.'],['down','Back',2,'Back to the middle, then onto the right.']],false],
  ['march',1,'Walking march · in a sneaker',10,10,'Still in sneakers, heel lift in. Along the counter. Walk slowly, lifting each knee to hip height and holding it for two seconds before you step down. Heel down on every step.',[['up','Knee up',1,'Lift the knee.'],['hold','Hold',2,'Hold, stand tall on the other leg.'],['down','Step',2,'Step down, heel first.']],false],
@@ -1246,7 +1249,7 @@ const FIN=[];const FIN_NAMES={};
 const FIN_LAST=FIN[FIN.length-1];
 const ankLast=k=>ANK_KEYS[k][ANK_KEYS[k].length-1];
 /* Chris, Dec 2: mobility every morning; strength with BFR every other evening, starting Dec 2. Off evenings: stretching. */
-const ROUND_AM=['pump','scar','dance','subtalar','midfoot','cuboid','kneewall','dfglide','pfpa'],ROUND_STR=['bandsup','wcalf','rdlbox','tib','wallcalf','kbhand','cshift','standcalf'],ROUND_OFF=[]; /* off nights run the hip stretching session instead */
+const ROUND_AM=['pump','scar','dance','subtalar','midfoot','cuboid','kneewall','dfglide','pfpa','balance'],ROUND_STR=['bandsup','wcalf','rdlbox','tib','wallcalf','kbhand','cshift','standcalf'],ROUND_OFF=['pfwall','invwall','balance','stepdown','stepheel']; /* David, Dec 14: off nights are his isometrics, clock reach, step-down and heel-raise hold. Hip stretching is optional, from the list. */
 const STRENGTH_START=new Date(2026,11,2);
 function strengthDay(dt){return Math.abs(Math.round((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-STRENGTH_START)/864e5))%2===0;}
 function ankBases(){const d=day();
@@ -1758,7 +1761,7 @@ window.addEventListener('ach:interrupt',e=>{const began=!!(e.detail&&e.detail.be
   else if(autoPaused){autoPaused=false;if(sess&&paused)$('tPause').click();}});
 window.addEventListener('ach:markRound',()=>{const d=day();if((d.ankle||0)>=2)return;d.ankle=(d.ankle||0)+1;d.homeN=Math.min((d.homeN||0)+1,2);d.ankleDone=[];d.foot=1;queueSave(TODAY);renderAll();setStatus('Round logged from the reminder.');});
 window.addEventListener('ach:seed',e=>{const sd=e.detail&&e.detail.days;if(!sd)return;if(local.get('seeded'))return;local.set('seeded',1);let n=0;Object.keys(sd).forEach(k=>{const before=JSON.stringify(days[k]||null);days[k]=mergeDay(JSON.parse(JSON.stringify(sd[k])),days[k]);if(JSON.stringify(days[k])!==before){local.set('day:'+k,days[k]);n++;}});if(n){renderAll();setStatus('Imported '+n+' day'+(n>1?'s':'')+' from the web log.');}});
-window.addEventListener('ach:state?',()=>{const d=day();const b=bootFor(today);nativeEvt('state',{today:TODAY,eveDone:strengthDay(today)?(d.ankle||0)>=2&&!bfrPending():!!d.hips,rounds:d.ankle||0,partial:(d.ankleDone||[]).length,imagery:d.imagery||0,bfr:d.bfr||0,snackLast:snackLast(),snackName:(()=>{const s=snackNext();return s?ANK_DEF.find(x=>x[0]===s)[2].split(' · ')[0]:'';})(),hingeToday:b.changeToday&&b.cur.deg<30?b.cur.deg:null,hingeSet:d.hingeSet||null,hingeNext:b.next?{date:keyOf(b.next.from),deg:b.next.deg}:null,checked:!!verdictKind(TODAY),log:allDays()});});
+window.addEventListener('ach:state?',()=>{const d=day();const b=bootFor(today);nativeEvt('state',{today:TODAY,eveDone:(d.homeN||0)>=2&&!bfrPending(),rounds:d.ankle||0,partial:(d.ankleDone||[]).length,imagery:d.imagery||0,bfr:d.bfr||0,snackLast:snackLast(),snackName:(()=>{const s=snackNext();return s?ANK_DEF.find(x=>x[0]===s)[2].split(' · ')[0]:'';})(),hingeToday:b.changeToday&&b.cur.deg<30?b.cur.deg:null,hingeSet:d.hingeSet||null,hingeNext:b.next?{date:keyOf(b.next.from),deg:b.next.deg}:null,checked:!!verdictKind(TODAY),log:allDays()});});
 function advance(quiet){
   let i=sess.i+1;
   while(i<sess.steps.length&&sess.steps[i].kind==='mark'){if(!sess.doneEx.includes(sess.steps[i].ex)){sess.doneEx.push(sess.steps[i].ex);recordDone(sess.steps[i].ex);}i++;}
@@ -1776,7 +1779,7 @@ function tick(){if(!sess||paused)return; const now=Date.now();
 }
 function beginRun(){ $('jumpList').hidden=true; ringEl.classList.remove('done','breathe'); $('tBreath').textContent='';
   $('sPick').hidden=true;$('sPickNote').hidden=true;$('sDone').hidden=true;$('sRun').hidden=false;
-  $('isoh').textContent=sess.mode==='fin'?'Finisher':sess.mode==='hips'?'Stretching':sess.mode==='home'?(sess.homeTitle=sess.homeTitle||((day().homeN||0)>=1?'Strength':'Morning mobility')):sess.mode==='gym'?'Boot-on PT':sess.mode.startsWith('snack:')?'Quick one':(sess.mode==='foot'||sess.mode==='ankle')?'Chris’s program':sess.mode.startsWith('ankle:')?EX[ANK_KEYS[sess.mode.slice(6)][0]].name.split(' · set')[0]:sess.mode==='imagery'?'Motor imagery':sess.mode==='map'?'Calf map':sess.mode==='bfrpress'?'BFR calf':sess.mode==='bfrquad'?'BFR quad set':sess.withPress?(sess.withRoutine?'Calf press + routine':'Calf press'):'PT routine';
+  $('isoh').textContent=sess.mode==='fin'?'Finisher':sess.mode==='hips'?'Stretching':sess.mode==='home'?(sess.homeTitle=sess.homeTitle||((day().homeN||0)>=1?(strengthDay(today)?'Strength':'Evening round'):'Morning mobility')):sess.mode==='gym'?'Boot-on PT':sess.mode.startsWith('snack:')?'Quick one':(sess.mode==='foot'||sess.mode==='ankle')?'Chris’s program':sess.mode.startsWith('ankle:')?EX[ANK_KEYS[sess.mode.slice(6)][0]].name.split(' · set')[0]:sess.mode==='imagery'?'Motor imagery':sess.mode==='map'?'Calf map':sess.mode==='bfrpress'?'BFR calf':sess.mode==='bfrquad'?'BFR quad set':sess.withPress?(sess.withRoutine?'Calf press + routine':'Calf press'):'PT routine';
   document.querySelector('.wrap').classList.add('focus'); window.scrollTo(0,0);
   if(navigator.wakeLock){navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{});}
   setL('tPause',paused?'Resume':'Pause'); $('ctlRow').classList.toggle('paused',paused);$('tStop').hidden=!paused;
@@ -1791,7 +1794,6 @@ function startSession(withPress,withRoutine,mode){dbg('session: start',mode||'')
    if(mode==='gym'&&(d.gymN||0)===0&&gymLeft(d).length&&stale(d.gymAt)){d.gymN=1;d.ankleDone=(d.ankleDone||[]).filter(k=>!isGym(k));dbg('gym: new round, morning leftovers dropped');}}
   // After a BFR morning, the only "leftovers" are what BFR covered (calf raise, wall isometric). That round is done: start the evening fresh.
   {const d=day();const L=homeLeft(d);if(mode==='home'&&(d.homeN||0)===1&&L.length&&L.every(k=>k==='calfman'||k==='pfwall')){d.ankleDone=(d.ankleDone||[]).filter(k=>!isHome(k));dbg('home: evening round, BFR-covered leftovers dropped');}}
-  if(mode==='home'&&(day().homeN||0)>=1&&!strengthDay(today)&&!bfrPending())mode='hips';
   if(mode==='home'&&!bfrPending()&&((day().homeN||0)>=2&&!(day().ankleDone||[]).some(isHome)||!homeList().length)){const d=day();if((d.homeN||0)>=2){$('nowDone').hidden=false;$('nowDone').textContent='Barefoot PT done twice today.';return;}d.ankleDone=(d.ankleDone||[]).filter(k=>!isHome(k));dbg('home: fresh pass');}
   if(mode==='gym'&&!gymLeft(day()).length){const d=day();if((d.gymN||0)>=2){$('nowDone').hidden=false;$('nowDone').textContent='Boot-on PT done twice today.';return;}d.ankleDone=(d.ankleDone||[]).filter(k=>!isGym(k));dbg('gym: fresh pass');}
   sess=build(withPress,withRoutine,mode); sess.t0=Date.now(); setPhoneTaps(true,'new session'); $('audRow').hidden=true; renderAudTog(); paused=false; pauseStart=0; lastShown=null;
@@ -2074,7 +2076,7 @@ function _renderNow(){
   if(chain==='press'){txt.textContent='Morning check done. Calf press next: kneel on the couch, shin supported, front shell on.'+(bfrDay(today)&&isoTarget()>1?' Tonight is BFR.':'');
     btn('Start calf press',()=>{chain=null;startSession(true,false);},true);btn('Later',()=>{chain=null;renderNow();});return;}
   if(chain==='home'){const HL=homeLeft(d).length;
-    txt.textContent=(v==='go'?'Quiet morning. ':'Morning check done. ')+'Morning mobility: '+HL+' exercises, about 17 minutes.'+(bfrPlanned()?' Strength and BFR tonight.':'');
+    txt.textContent=(v==='go'?'Quiet morning. ':'Morning check done. ')+'Morning mobility: '+HL+' exercises, about 18 minutes.'+(bfrPlanned()?' Strength and BFR tonight.':'');
     hint('home',false,false);btn('Start morning mobility',()=>{chain=null;startSession(false,false,'home');},true);btn('Later',()=>{chain=null;renderNow();});return;}
   if(chain==='gymnext'){const G=gymLeft(d);txt.textContent='Barefoot PT done. Boot-on PT whenever you\'re at the gym: '+G.length+' exercises, boot on. Skip or jump to fit them between sets.';
     hint('gym',false,false);btn('Boot-on PT',()=>{chain=null;startSession(false,false,'gym');},true);btn('Imagery now',()=>{chain='imagery';renderNow();});return;}
@@ -2096,21 +2098,19 @@ function _renderNow(){
     if(rounds===0&&(d.homeN||0)===0&&h>=eveH&&h<23&&v!=='back'){const str=strengthDay(today);const skipAM=()=>{d.homeN=1;d.ankleDone=(d.ankleDone||[]).filter(k=>!isHome(k));queueSave(TODAY);};
       if(str){txt.textContent='Strength night: '+ROUND_STR.filter(k=>!((bfrPlanned()||d.bfr>0)&&k==='standcalf')).length+' exercises'+(bfrPlanned()&&!(d.bfr>0)?', then BFR calf raises under the cuff. About 40 minutes.':'.')+' Morning mobility wasn\'t logged today.';
         hint('home',false,false);btn('Start strength round',()=>{skipAM();startSession(false,false,'home');},true);btn('Morning mobility instead',()=>startSession(false,false,'home'));img();return;}
-      if(!d.hips){txt.textContent='Off night: hip stretching, about 16 minutes. Morning mobility wasn\'t logged today.';
-        hint('hips',false,false);btn('Start stretching',()=>startSession(false,false,'hips'),true);btn('Morning mobility instead',()=>startSession(false,false,'home'));img();return;}}
+      txt.textContent='Off night: David\'s isometrics, clock reach, step-down and heel-raise hold. About 23 minutes. Morning mobility wasn\'t logged today.';
+      hint('home',false,false);btn('Start evening round',()=>{skipAM();startSession(false,false,'home');},true);btn('Morning mobility instead',()=>startSession(false,false,'home'));img();return;}
     if(rounds===0&&homeLeft(d).length&&h<23){const started=partial;
-      txt.textContent='Morning mobility: '+homeLeft(d).length+' exercises'+(started?' left':', about 17 minutes')+'.'+(bfrPlanned()?' Strength and BFR tonight.':'')+(started?' Picks up where you stopped.':'');
+      txt.textContent='Morning mobility: '+homeLeft(d).length+' exercises'+(started?' left':', about 18 minutes')+'.'+(bfrPlanned()?' Strength and BFR tonight.':'')+(started?' Picks up where you stopped.':'');
       hint('home',false,false);btn(started?'Resume morning mobility':'Start morning mobility',()=>startSession(false,false,'home'),true);img();return;}
     if(rounds===0&&gymLeft(d).length&&h<23){const G=gymLeft(d);txt.textContent='Boot-on PT at the gym: '+G.length+' left, boot on. Skip or jump to fit them between sets.';
       hint('gym',false,false);btn('Boot-on PT',()=>startSession(false,false,'gym'),true);img();return;}
     if(false){txt.textContent='BFR first: cuff high on the thigh, seated calf raises 30/15/15/15, cuff off 2 min, then knee-bent isometric 30/15/15/15. About 15 minutes.';btn('Start BFR',()=>startSession(false,false,'bfrpress'),true);img();return;}
     if(rounds===0&&h<23){txt.textContent=(partial?'Chris’s program, '+L+' exercises left. Picks up where you stopped.':'Chris’s program. About 35 minutes; stop anytime.')+(v==='back'?' Easy day: one round only, lighter effort.':'')+(bfrPlanned()&&v==='go'?' BFR covers the calf raise and knee-bent isometric today.':v&&v!=='go'&&bfrDay(today)?' No BFR today (morning wasn\'t quiet); the calf raise and knee-bent isometric are back in, no cuff.':'');
       btn(partial?'Resume Chris’s program':'Start Chris’s program',()=>startSession(false,false,'ankle'),true);img();return;}
-    if(rounds>=1&&!strengthDay(today)&&!d.hips&&h>=Math.min(16,parseInt(prefs.evening)||16)&&h<23){txt.textContent='Off night: hip stretching. 90/90, glute, hip flexors, ITB, adductor. About 16 minutes.';
-      hint('hips',false,false);btn('Start stretching',()=>startSession(false,false,'hips'),true);snackBtn(btn);img();return;}
     if((d.homeN||0)===1&&h>=eveH&&h<23&&v!=='back'&&(homeLeft(d).length||bfrPending())){const HL=homeLeft(d).length,str=strengthDay(today),bp=bfrPending();
-      txt.textContent=(str?'Strength night: '+HL+' exercises'+(bp?', then BFR calf raises under the cuff. About 40 minutes.':'.'):'Evening round: '+HL+' exercises.')+(partial?' Picks up where you stopped.':'');
-      hint('home',false,false);btn(partial?'Resume evening round':(str?'Start strength round':'Start stretching'),()=>startSession(false,false,'home'),true);if(bp)btn('Skip BFR tonight',()=>{d.bfrSkip=1;queueSave(TODAY);renderAnkle();renderNow();});snackBtn(btn);img();return;}
+      txt.textContent=(str?'Strength night: '+HL+' exercises'+(bp?', then BFR calf raises under the cuff. About 40 minutes.':'.'):'Off night: David\'s isometrics, clock reach, step-down and heel-raise hold. '+HL+' exercises'+(partial?' left.':', about 23 minutes.'))+(partial?' Picks up where you stopped.':'');
+      hint('home',false,false);btn(partial?'Resume evening round':(str?'Start strength round':'Start evening round'),()=>startSession(false,false,'home'),true);if(bp)btn('Skip BFR tonight',()=>{d.bfrSkip=1;queueSave(TODAY);renderAnkle();renderNow();});snackBtn(btn);img();return;}
     if((d.homeN||0)>=2&&bfrPending()&&h<23){txt.textContent='Strength round done; the BFR calf raises are still to do, under the cuff.';
       hint('home',false,false);btn('Finish BFR',()=>startSession(false,false,'home'),true);btn('Skip BFR tonight',()=>{d.bfrSkip=1;queueSave(TODAY);renderAnkle();renderNow();});img();return;}
     // between rounds: one quick exercise an hour, rotating
