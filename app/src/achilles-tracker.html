@@ -516,7 +516,7 @@ pre.rtext{display:none}
 
 <div class="wrap">
   <header class="hero" data-t="today">
-    <div class="eyebrow" id="eyebrow">Left Achilles · PARS repair Sept 15</div>
+    <div class="eyebrow" id="eyebrow" data-cfg="eyebrow"></div>
     <div class="dayline">
       <div class="daynum num" id="dayNum">Day —</div>
       <div class="daymeta"><div class="date" id="headline">Today</div><div class="phase" id="phaseLine"></div></div>
@@ -735,7 +735,7 @@ pre.rtext{display:none}
     <div class="never">
       <span>Cuff over 10 min</span><span>BFR if the calf is hot, red or newly swollen</span><span>Leg press</span><span>Inversion / eversion holds</span><span>Straight-knee calf holds</span><span>Any calf stretch</span><span>Toes pulled back on leg ext.</span><span>Soaking</span>
     </div>
-    <div class="redflags"><strong>Call the clinic</strong> (919-276-8470, after hours 919-684-8111) if the incision opens or drains, the calf turns hot, red or swollen, you run a fever, or the press suddenly hurts.</div>
+    <div class="redflags"><strong>Call the clinic</strong> (<span data-cfg="clinicPhone"></span>, after hours <span data-cfg="afterHoursPhone"></span>) if the incision opens or drains, the calf turns hot, red or swollen, you run a fever, or the press suddenly hurts.</div>
   </div></details></section>
 
   <section aria-labelledby="trh" data-t="trends"><details class="fold tabopen" id="trendFold"><summary><span><span class="eyebrow">Since Oct 2</span><br><span style="font-family:var(--display);font-weight:700;font-size:21px" id="trh">Trends</span></span></summary><div class="body">
@@ -752,7 +752,7 @@ pre.rtext{display:none}
 
   <section id="reportCard" aria-labelledby="rt" data-t="log">
     <div class="rhead">
-      <div><div class="eyebrow">For Dr. Murawski · Oct 30 visit</div><div class="rtitle" id="rt">Recovery report</div><div class="rsub" id="rsub"></div></div>
+      <div><div class="eyebrow" data-cfg="reportFor"></div><div class="rtitle" id="rt">Recovery report</div><div class="rsub" id="rsub"></div></div>
       <div class="btns"><button id="copyReport">Copy as text</button><button id="closeReport">Back</button></div>
     </div>
     <div class="stats" id="rstats"></div>
@@ -838,6 +838,9 @@ pre.rtext{display:none}
 <script>
 (function(){
 const SURGERY=new Date(2026,8,15);
+/* ---- Personal settings: the few things that make this Jon's app. Change them here. ---- */
+const CONFIG={name:'Jon',side:'Left',injury:'Achilles',repair:'PARS repair Sept 15',repairLong:'Left Achilles PARS repair Sept 15, 2026',surgeon:'Dr. Murawski',
+  clinicPhone:'919-276-8470',afterHoursPhone:'919-684-8111'};
 const START=new Date(2026,9,2);
 const DAY=864e5;
 const pad=n=>String(n).padStart(2,'0');
@@ -2101,7 +2104,7 @@ function _renderNow(){
   if(!v&&(h<14||(!(d.ankleDone||[]).length&&!d.bfr))){txt.textContent='Quick check before you start: anything new with the ankle this morning? More swelling, something at the incision, pain that stuck around?'+bc;
     hint('home',false,false);btn('All good, start',()=>{d.morning={swell:'same',inc:'clean',pain:'none',quick:1};chain=isoTarget()>0?'press':((d.ankle||0)<1&&(homeLeft(d).length||bfrPending())?'home':null);queueSave(TODAY);renderAll();renderAnkle();},true);
     btn('Something\'s off',toMorning);return;}
-  if(v==='back'&&verdictOf(d.morning)&&d.morning.inc==='new'){txt.textContent='Something changed at the incision. Skip the press today and send the clinic a photo through MyChart, or call 919-276-8470.';return;}
+  if(v==='back'&&verdictOf(d.morning)&&d.morning.inc==='new'){txt.textContent='Something changed at the incision. Skip the press today and send the clinic a photo through MyChart, or call '+CONFIG.clinicPhone+'.';return;}
   if(isoTarget()===0){
     const img=()=>{};
     const rounds=d.ankle||0, partial=(d.ankleDone||[]).length, L=ankLeft(d).length;
@@ -2154,7 +2157,7 @@ function renderBoot(){const b=bootFor(today);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{n.style.transform='rotate('+(-90+180*frac)+'deg)';f.style.strokeDashoffset=String(144.5*(1-frac));}));}
   else{n.style.transform='rotate('+(-90+180*frac)+'deg)';f.style.strokeDashoffset=String(144.5*(1-frac));}
   $('bootNext').textContent=b.changeToday?('Today: '+b.cur.label+'. Judge it tomorrow morning.'):
-    (b.next?('Next: '+b.next.from.toLocaleDateString(undefined,{month:'short',day:'numeric'})+'.'):'Neutral. Wean is Murawski\'s call.');
+    (b.next?('Next: '+b.next.from.toLocaleDateString(undefined,{month:'short',day:'numeric'})+'.'):'Neutral. Wean is '+CONFIG.surgeon+'\'s call.');
 }
 function isoPlanned(d){if(d>=PRESS_END)return 0;const w=weekFor(d);if(!w||w.n===7)return w?2:0;return d>=TWICE_FROM?2:(w.iso||2);}
 const QUESTIONS=['Straight-knee calf holds: when?','Out-of-boot press into a scale once the hinge is at neutral?','Boot wean timeline, and heel lift in the shoe after?','Scar massage: okay to start?','PT flagged the soleus as the weak link after the non-op rehab. Bias strengthening to bent-knee work (seated calf raise) once cleared? When?','BFR: daily from Oct 15 (Chris), seated calf raise 30/15/15/15 + knee-bent isometric 4×8 under cuff; pressure not yet measured. Okay to continue daily?','Driving (automatic, left foot)?','Calf press in the splint instead of the boot, now that splint-on exercise is cleared?','Stop aspirin today?','Was the old non-op repair elongated, or mostly adhesions?'];
@@ -2172,7 +2175,7 @@ function buildReport(){
   return {list,n,pressDone,pressPlanned,bfr,routine,legExt,quiet,held,back,checked,aspirin,aspirinDays,flagged,end,bikeMin,bikeDays,gymDays};
 }
 function renderReport(){const r=buildReport();
-  $('rsub').textContent='Left Achilles PARS repair, Sept 15 · Day '+r.n+' of 28 since clearance · '+fmt(START)+' – '+fmt(r.end);
+  $('rsub').textContent=CONFIG.repairLong.replace(/, \d{4}$/,'')+' · Day '+r.n+' of 28 since clearance · '+fmt(START)+' – '+fmt(r.end);
   const st=$('rstats');st.innerHTML='';
   const tile=(v,l,small)=>{const e=document.createElement('div');e.className='stat';e.innerHTML='<div class="v"></div><div class="l"></div>';e.querySelector('.v').innerHTML=v+(small?'<small>'+small+'</small>':'');e.querySelector('.l').textContent=l;st.appendChild(e);};
   tile(r.pressDone,'calf press sessions','/'+r.pressPlanned);tile(r.bfr,'BFR sessions');tile(r.quiet,'quiet mornings',r.checked?'/'+r.checked:'');
@@ -2203,7 +2206,7 @@ function renderReport(){const r=buildReport();
   $('rfoot').textContent='Generated '+new Date().toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' from Achilló. Self-reported.';
 }
 function reportText(){const r=buildReport();const b=bootFor(today);
-  const L=[];L.push('ACHILLES RECOVERY REPORT — Jon Youngpenn');L.push('Left Achilles PARS repair Sept 15, 2026 (Dr. Murawski). Covers '+fmt(START)+' – '+fmt(r.end)+' ('+r.n+' days).');L.push('');
+  const L=[];L.push('ACHILLES RECOVERY REPORT — '+CONFIG.name);L.push(CONFIG.repairLong+' ('+CONFIG.surgeon+'). Covers '+fmt(START)+' – '+fmt(r.end)+' ('+r.n+' days).');L.push('');
   L.push('SUMMARY');L.push('- Calf press sessions: '+r.pressDone+' of '+r.pressPlanned+' planned');L.push('- BFR sessions: '+r.bfr);L.push('- Morning checks: '+r.checked+' ('+r.quiet+' quiet, '+r.held+' held, '+r.back+' backed off)');
   L.push('- Gym days: '+r.gymDays+'; bike '+r.bikeDays+' days / '+r.bikeMin+' min; leg extension sessions: '+r.legExt+'; routine days: '+r.routine);L.push('- Aspirin both doses: '+r.aspirin+' of '+r.aspirinDays+' days');L.push('- Weight ceiling today: '+ceilingToday()+'%; hinge: '+b.cur.hinge);L.push('');
   L.push('PROTOCOL AS RUN');L.push('- Weight: ramp to 50% through Oct 15, then full weight in boot from Oct 16.');L.push('- Hinge: 30° fixed through Oct 15, then 5° notches: 25° Oct 16, 20° Oct 18, 15° Oct 21, 10° Oct 24, 5° Oct 27, neutral Oct 30.');
@@ -2308,6 +2311,7 @@ document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>setTab(b.da
 document.querySelector('.wrap').dataset.tab='today';
 const _closeSettings=closeSettings;closeSettings=function(){_closeSettings();if(curTab==='settings')setTab('today');};
 $('setClose').onclick=()=>closeSettings();
+(function(){const v={eyebrow:CONFIG.side+' '+CONFIG.injury+' · '+CONFIG.repair,clinicPhone:CONFIG.clinicPhone,afterHoursPhone:CONFIG.afterHoursPhone,reportFor:'For '+CONFIG.surgeon};document.querySelectorAll('[data-cfg]').forEach(e=>{const t=v[e.dataset.cfg];if(t!=null)e.textContent=t;});})();
 function renderRings(){try{const d=day();const g=prefs.snackGoal||8;
   const v=[[Math.min(d.ankle||0,2),2,490],[Math.min((d.snacks||[]).length,g),g,371]];
   v.forEach(([n,max,c],i)=>{$('rg'+(i+1)).setAttribute('stroke-dasharray',(c*n/max).toFixed(1)+' '+c);$('rn'+(i+1)).innerHTML=n+'<small> / '+max+'</small>';});

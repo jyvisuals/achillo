@@ -9,7 +9,7 @@ import { Haptics, NotificationType, ImpactStyle } from '@capacitor/haptics';
 import { Share } from '@capacitor/share';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { KeepAwake } from '@capacitor-community/keep-awake';
-import SEED from './seed.json'; // one-time carry-over of the web log (Oct 2–16); merged, never overwrites
+const SEED = {}; // the Oct 2–16 web-log carry-over already ran on Jon's phone; not shipped to anyone else
 
 
 // ===================== native audio (cue track + speech) =====================
@@ -298,7 +298,7 @@ whenReady(async () => {
   ['gesturestart', 'gesturechange'].forEach((t) => document.addEventListener(t, (e) => e.preventDefault(), { passive: false }));
 
   // carry the web log over (idempotent: mergeDay keeps the max of each counter)
-  try { window.dispatchEvent(new CustomEvent('ach:seed', { detail: { days: SEED } })); } catch (e) { log('seed failed', e); }
+  if (Object.keys(SEED).length) try { window.dispatchEvent(new CustomEvent('ach:seed', { detail: { days: SEED } })); } catch (e) { log('seed failed', e); }
   // version line at the bottom of the page
   try { const i = await App.getInfo(); const v = document.getElementById('ver'); if (v) v.textContent = `Achilló ${i.version} · build ${i.build}`; } catch (e) {}
 
