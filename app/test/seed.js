@@ -8,9 +8,9 @@ console.log('errors',errs);console.log('status:',await p.textContent('#status'))
 const d=await p.evaluate(()=>JSON.parse(localStorage.getItem('ach:day:2026-10-16')));console.log('today:',JSON.stringify({ankle:d.ankle,bfr:d.bfr,hinge:d.hingeSet,snacks:d.snacks.map(x=>x.k),gym:d.gym}));
 console.log('days loaded:',await p.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('ach:day:')).length));
 console.log('now:',(await p.textContent('#nowText')).slice(0,120));
-// pause during imagery: speech should pause
+// pause during a session: speech should pause
 await p.evaluate(()=>{window.__sp=[];const o=speechSynthesis;['pause','resume','cancel'].forEach(m=>{const f=o[m].bind(o);o[m]=()=>{window.__sp.push(m);return f();};});});
-await p.evaluate(()=>document.getElementById('sImg').click());await p.waitForTimeout(800);
+await p.evaluate(()=>__t.start(false,false,'home'));await p.waitForTimeout(800);
 await p.evaluate(()=>document.getElementById('tPause').click());await p.waitForTimeout(200);
 await p.evaluate(()=>document.getElementById('tPause').click());await p.waitForTimeout(700);
 console.log('speech calls on pause/resume:',await p.evaluate(()=>window.__sp));

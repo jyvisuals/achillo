@@ -534,13 +534,11 @@ pre.rtext{display:none}
       <g transform="rotate(-90 88 88)" fill="none" stroke-linecap="round" stroke-width="15">
         <circle cx="88" cy="88" r="78" class="rt r1"/><circle id="rg1" cx="88" cy="88" r="78" class="rv r1" stroke-dasharray="0 490"/>
         <circle cx="88" cy="88" r="59" class="rt r2"/><circle id="rg2" cx="88" cy="88" r="59" class="rv r2" stroke-dasharray="0 371"/>
-        <circle cx="88" cy="88" r="40" class="rt r3"/><circle id="rg3" cx="88" cy="88" r="40" class="rv r3" stroke-dasharray="0 251"/>
       </g>
     </svg>
     <div class="rleg">
       <div><span class="rl">Rounds</span><span class="rn r1" id="rn1">0<small> / 2</small></span></div>
       <div><span class="rl">Quick ones</span><span class="rn r2" id="rn2">0<small> / 8</small></span></div>
-      <div><span class="rl">Imagery</span><span class="rn r3" id="rn3">0<small> / 2</small></span></div>
     </div>
   </section>
 
@@ -598,10 +596,10 @@ pre.rtext{display:none}
       <button id="sBfrPress">BFR calf (30/15/15/15)</button>
       <button id="sBfrQuad">BFR quad set</button>
       <button id="sFoot">Next round</button>
-      <button id="sImg">Imagery (5 min)</button>
+
       <button id="sMap">Calf map (10 min)</button>
       <button id="sHips">Hips (16 min)</button>
-      <button id="sFin">Finisher (12 min, optional)</button>
+
     </div>
     <details class="ankpick" id="ankPick"><summary>Chris’s program · pick any exercise</summary><div id="ankList"></div></details>
     <div class="envnote" id="envNote" hidden></div>
@@ -799,7 +797,7 @@ pre.rtext{display:none}
       <div class="srow"><label for="tCad">Quick ones every</label><select id="tCad" data-pref="cadence" class="tpick"><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hour</option><option value="75">75 min</option><option value="90">90 min</option><option value="120">2 hours</option><option value="180">3 hours</option></select></div>
       <div class="srow"><label for="tLast">Last quick one</label><select id="tLast" data-pref="lastHour" class="tpick"><option value="15">3 PM</option><option value="16">4 PM</option><option value="17">5 PM</option><option value="18">6 PM</option><option value="19">7 PM</option><option value="20">8 PM</option><option value="21">9 PM</option><option value="22">10 PM</option><option value="23">11 PM</option></select></div>
       <div class="srow"><label for="tEve">Evening round</label><input type="time" id="tEve" data-pref="evening" class="tpick"></div>
-      <div class="srow"><label for="tImg">Imagery</label><input type="time" id="tImg" data-pref="imageryAt" class="tpick"></div>
+      
       <div class="shint">Reminders rebuild themselves whenever you log something, so anything already done stays quiet.</div>
     </div>
 
@@ -999,8 +997,7 @@ function renderTasks(){
   {const L=ankLeft(d).length,T=ankBases().length,str=strengthDay(today);row(eveOff(today)&&(d.homeN||0)>=1?'Tonight is off':'Next: '+homeKind().t+' · '+homeKind().who,'Mobility every morning; Chris\'s strength with BFR every other evening; David\'s isometrics and step work on the nights between. '+(L<T&&L>0?(T-L)+' of '+T+' done this round; picks up where you left off.':(d.ankle===1?(str?'Strength round still to do tonight.':'Evening round still to do.'):'')),d.ankle||0,'ankle',2,true);}
   row('Quick ones','One boot-on drill, all its sets, every hour or so between rounds. Logs itself.',(d.snacks||[]).length,'snackN',8,false);
   row('Stretching','Optional. 90/90, glute, hip flexors, ITB, adductor. About 16 min.',d.hips||0,'hips',1,true);
-  if((d.homeN||0)>=2||d.fin)row('Finisher','Optional, after the evening round: eyes-closed balance, a walk around the house, bridges, clamshells. About 12 min.',d.fin||0,'fin',1,false);
-  row('Imagery','5 min guided, first-person. One after a session, one at bedtime.',d.imagery||0,'imagery',2,true);
+  if(false)row('Finisher','Optional, after the evening round: eyes-closed balance, a walk around the house, bridges, clamshells. About 12 min.',d.fin||0,'fin',1,false);
   if(bfrDay(today))row('BFR',(verdictKind(TODAY)==='back'?'Skipped today: back-off morning. ':'With tonight\'s strength round: ')+'seated calf raise 30/15/15/15 under the cuff, cuff off 90 seconds, standing calf raise 4 × 8.',d.bfr||0,'bfr',1,true);
 
 }
@@ -1848,9 +1845,9 @@ function finish(complete){try{document.querySelector('.wrap').classList.remove('
   const wasMode=sess?sess.mode:''; const wasTitle=sess&&sess.mode==='home'?sess.homeTitle:''; const sT0=sess&&sess.t0; const nEx=new Set((done||[]).map(k=>groupOf(k)).filter(g=>!REST_KEY.test(g))).size;
   let snackDone=false; const lastKey=sess?[...sess.list].reverse().find(k=>!REST_KEY.test(k)):null; if(wasMode.startsWith('snack:')&&(complete||(lastKey&&done.includes(lastKey)))){const k=wasMode.slice(6);d.snacks=(d.snacks||[]).concat({k,t:Date.now()});snackDone=true;}
   chain=null; const pDone=pressDone||bfrPressDone;
-  if(pDone)chain=!hadFoot&&new Date().getHours()<21?'foot':((d.imagery||0)<2?'imagery':null);
-  else if(footDone||ankRound)chain=(d.imagery||0)<2?'imagery':null;
-  if(wasMode==='home'&&complete)chain=gymLeft(d).length?'gymnext':((d.imagery||0)<2?'imagery':null);
+  if(pDone)chain=!hadFoot&&new Date().getHours()<21?'foot':null;
+  else if(footDone||ankRound)chain=null;
+  if(wasMode==='home'&&complete)chain=gymLeft(d).length?'gymnext':null;
   sess=null; paused=false; persist(); ringEl.classList.remove('breathe'); $('tBreath').textContent='';
   const wrapUp=()=>{ringEl.classList.remove('done');document.querySelector('.wrap').classList.remove('focus'); $('sRun').hidden=true;$('sPick').hidden=false;$('sPickNote').hidden=false;$('isoh').textContent='Start a session';
     $('nowDone').hidden=false; const nowCard=document.querySelector('.now'); nowCard.classList.add('celebrate'); setTimeout(()=>nowCard.classList.remove('celebrate'),4000); window.scrollTo(0,0);};
@@ -1877,10 +1874,10 @@ function renderAnkle(){const el=$('ankList');if(!el)return;el.innerHTML='';const
     const t=document.createElement('span');t.textContent=(skipped?'↷ skipped · ':done.includes(k)?'✓ ':'')+def[2]+' · '+(def[1]>1?def[1]+'×':'')+(def[3]>1?def[3]:'')+(k==='scar'?'3 min':'');
     const b=document.createElement('button');b.className='pill';b.textContent=done.includes(k)?'Again':'Go';b.onclick=()=>startSession(false,false,'ankle:'+k);
     r.append(t,b);el.appendChild(r);});}
-$('sImg').onclick=()=>startSession(false,false,'imagery');
+
 $('sMap').onclick=()=>startSession(false,false,'map');
 $('sHips').onclick=()=>startSession(false,false,'hips');
-$('sFin').onclick=()=>startSession(false,false,'fin');
+
 let pSrc='',tapPauseAt=0;
 function audSummary(){const on=[voice?'Voice':null,sound?'Cues':null,phoneTaps?'Taps':null].filter(Boolean);return on.length?on.join(' · '):'Silent';}
 function renderAudTog(){const b=$('tAudTog');if(!b)return;const open=!$('audRow').hidden;b.classList.toggle('open',open);$('tAudTogL').textContent=open?'Done':audSummary();}
@@ -2088,12 +2085,13 @@ function _renderNow(){
     txt.textContent=(v==='go'?'Quiet morning. ':'Morning check done. ')+'Morning mobility: '+HL+' exercises, about 18 minutes.'+(bfrPlanned()?' Strength and BFR tonight.':'');
     hint('home',false,false);btn('Start morning mobility · Chris',()=>{chain=null;startSession(false,false,'home');},true);btn('Later',()=>{chain=null;renderNow();});return;}
   if(chain==='gymnext'){const G=gymLeft(d);txt.textContent='Barefoot PT done. Boot-on PT whenever you\'re at the gym: '+G.length+' exercises, boot on. Skip or jump to fit them between sets.';
-    hint('gym',false,false);btn('Boot-on PT',()=>{chain=null;startSession(false,false,'gym');},true);btn('Imagery now',()=>{chain='imagery';renderNow();});return;}
+    hint('gym',false,false);btn('Boot-on PT',()=>{chain=null;startSession(false,false,'gym');},true);return;}
   if(chain==='bfr'){txt.textContent='Quiet morning. BFR first: cuff high on the thigh, seated calf raises 30/15/15/15, cuff off 2 min, knee-bent isometric 30/15/15/15. About 15 minutes, then Chris’s program.';
     btn('Start BFR',()=>{chain=null;startSession(false,false,'bfrpress');},true);btn('Skip BFR today',()=>{chain='foot';d.bfrSkip=1;renderNow();});return;}
   if(chain==='foot'){{const L=ankLeft(d).length,T=ankBases().length-1;txt.textContent=(isoTarget()>0?'Press done. ':(d.bfr>0?'BFR done. ':'Morning check done. '))+'Chris’s program next.'+(L<T?' '+L+' exercises left from earlier.':'');
-    btn(L<T?'Resume Chris’s program':'Start Chris’s program',()=>{chain=null;startSession(false,false,'ankle');},true);}btn('Skip to imagery',()=>{chain='imagery';renderNow();});btn('Done for now',()=>{chain=null;renderNow();});return;}
-  if(chain==='imagery'){txt.textContent='Ramp off: boot back on, lie back, eyes closed. Five minutes of imagery while the real thing is fresh.';
+    btn(L<T?'Resume Chris’s program':'Start Chris’s program',()=>{chain=null;startSession(false,false,'ankle');},true);}btn('Done for now',()=>{chain=null;renderNow();});return;}
+  if(chain==='imagery')chain=null;
+  if(false){txt.textContent='Ramp off: boot back on, lie back, eyes closed. Five minutes of imagery while the real thing is fresh.';
     hint('imagery',false,false);btn('Start imagery',()=>{chain=null;startSession(false,false,'imagery');},true);btn('Skip',()=>{chain=null;renderNow();});return;}
   {const yd=new Date(today.getTime()-DAY),yk=keyOf(yd),y=days[yk];
    if(yd>=new Date(2026,11,16)&&!eveOff(yd)&&!(y&&((y.homeN||0)>=2||y.eveLet))&&!d.eveAsked){const was=strengthDay(yd)?'strength round':'off-night round';
@@ -2105,7 +2103,7 @@ function _renderNow(){
     btn('Something\'s off',toMorning);return;}
   if(v==='back'&&verdictOf(d.morning)&&d.morning.inc==='new'){txt.textContent='Something changed at the incision. Skip the press today and send the clinic a photo through MyChart, or call 919-276-8470.';return;}
   if(isoTarget()===0){
-    const img=()=>{if((d.imagery||0)<2)btn('Imagery',()=>startSession(false,false,'imagery'));};
+    const img=()=>{};
     const rounds=d.ankle||0, partial=(d.ankleDone||[]).length, L=ankLeft(d).length;
     /* Evening, and the morning round never got credited: don't hold the night's work hostage to it. */
     const eveH=Math.min(16,parseInt(prefs.evening)||16);
@@ -2142,10 +2140,10 @@ function _renderNow(){
     if(bfrToday){txt.textContent='BFR night. Cuff on, then 30/15/15/15 light calf squeezes in the boot, about 9 minutes with the deflate step. This counts as tonight\'s press slot.';btn('Start BFR calf',()=>startSession(true,false,'bfrpress'),true);btn('Plain calf press instead',()=>startSession(true,false));}
     else{txt.textContent=(v==='back'?'Easy day: one press session only, no cuff. ':'')+'Time for the calf press. 4 × 30 s, about 12 minutes, fully guided.'+(isoN===3?' Third one tonight only if the afternoon one was before 3.':'');btn('Start calf press',()=>startSession(true,false),true);}
     return;}
-  const extras=()=>{if(!d.foot&&h<23)btn('Chris’s program',()=>startSession(false,false,'ankle'));if((d.imagery||0)<2)btn('Imagery',()=>startSession(false,false,'imagery'));};
+  const extras=()=>{if(!d.foot&&h<23)btn('Chris’s program',()=>startSession(false,false,'ankle'));};
   if(isoLeft>0){extras();txt.textContent='Calf press comes '+(isoN===1?'tonight.':isoN===2?(isoK===0?'late morning.':'tonight.'):(isoK===0?'right after the morning check.':isoK===1?'mid-afternoon, after 2.':'tonight, after 7.'));btn('Start calf press now',()=>startSession(true,false));return;}
   if(!d.foot&&h<23){txt.textContent='Presses done. Chris’s program next: barefoot first.';btn((d.ankleDone||[]).length?'Resume Chris’s program':'Start Chris’s program',()=>startSession(false,false,'ankle'),true);if((d.imagery||0)<2)btn('Imagery',()=>startSession(false,false,'imagery'));return;}
-  if((d.imagery||0)<2&&(h>=20||(d.imagery||0)===0)){txt.textContent=(d.imagery?'Bedtime imagery. ':'')+'Five minutes, eyes closed, voice-led. Good for the 1 a.m. wake-ups too.';hint('imagery',false,false);btn('Start imagery',()=>startSession(false,false,'imagery'),true);return;}
+  if(false){txt.textContent=(d.imagery?'Bedtime imagery. ':'')+'Five minutes, eyes closed, voice-led. Good for the 1 a.m. wake-ups too.';hint('imagery',false,false);btn('Start imagery',()=>startSession(false,false,'imagery'),true);return;}
   txt.textContent='All done for today. Keep the leg up when you can and judge it tomorrow morning.';
 }
 function renderBoot(){const b=bootFor(today);
@@ -2311,9 +2309,9 @@ document.querySelector('.wrap').dataset.tab='today';
 const _closeSettings=closeSettings;closeSettings=function(){_closeSettings();if(curTab==='settings')setTab('today');};
 $('setClose').onclick=()=>closeSettings();
 function renderRings(){try{const d=day();const g=prefs.snackGoal||8;
-  const v=[[Math.min(d.ankle||0,2),2,490],[Math.min((d.snacks||[]).length,g),g,371],[Math.min(d.imagery||0,2),2,251]];
+  const v=[[Math.min(d.ankle||0,2),2,490],[Math.min((d.snacks||[]).length,g),g,371]];
   v.forEach(([n,max,c],i)=>{$('rg'+(i+1)).setAttribute('stroke-dasharray',(c*n/max).toFixed(1)+' '+c);$('rn'+(i+1)).innerHTML=n+'<small> / '+max+'</small>';});
-  $('rings').setAttribute('aria-label','Today: '+v[0][0]+' of 2 rounds, '+v[1][0]+' of '+g+' quick ones, '+v[2][0]+' of 2 imagery');
+  $('rings').setAttribute('aria-label','Today: '+v[0][0]+' of 2 rounds, '+v[1][0]+' of '+g+' quick ones');
   const b=bootFor(today);const hc=$('hChip');const nx=b.next;
   hc.innerHTML=b.cur?'<b>'+(d.hingeSet!=null&&b.changeToday?d.hingeSet:b.cur.deg)+'°</b>'+(nx?' <span>→ '+nx.deg+'° '+nx.from.toLocaleDateString(undefined,{weekday:'short'})+'</span>':''):'';}catch(e){}}
 $('nowText').onclick=()=>$('nowText').classList.toggle('open');

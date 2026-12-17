@@ -255,7 +255,7 @@ async function reschedule(reason) {
       { const n2 = new Date(at(dk, eH, eM).getTime() + 90 * 60000); if (n2.getHours() < 23 && !(Array.isArray(st.missed) && st.missed.includes(dk))) note(L, n2, 'Evening round', 'Still time for tonight\'s round.', 'round'); }
     }
     // Imagery
-    if (imagery < 2) note(L, at(dk, iH, iM), 'Evening imagery', 'Five minutes, eyes closed, voice-led.', 'imagery');
+    if (false) note(L, at(dk, iH, iM), 'Evening imagery', 'Five minutes, eyes closed, voice-led.', 'imagery');
     // Visit
     if (dk === VISIT.day) note(L, at(dk, VISIT.h, VISIT.m), 'Duke follow-up', VISIT.body, 'open');
   }
