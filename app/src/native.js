@@ -251,8 +251,8 @@ async function reschedule(reason) {
 
     // Evening round
     if (rounds < 2 && !(isToday && st.eveDone)) {
-      { const str = Math.abs(Math.round((new Date(dk + 'T12:00:00') - new Date('2026-12-02T12:00:00')) / 864e5)) % 2 === 0; note(L, at(dk, eH, eM), str ? 'Strength night' : 'Evening round', str ? 'Strength round, then BFR calf raises.' : 'Isometrics, clock reach, step-down and heel-raise hold.', 'round'); }
-      { const n2 = new Date(at(dk, eH, eM).getTime() + 90 * 60000); if (n2.getHours() < 23) note(L, n2, 'Evening round', 'Still time for tonight\'s round.', 'round'); }
+      { const miss = Array.isArray(st.missed) ? st.missed : []; const nd = Math.round((new Date(dk + 'T12:00:00') - new Date('2026-12-02T12:00:00')) / 864e5); const str = (nd - miss.filter(x => x < dk && x >= '2026-12-02').length) % 2 === 0; if (!miss.includes(dk)) note(L, at(dk, eH, eM), str ? 'Strength night · Chris' : 'Off night · David', str ? 'Strength round, then BFR calf raises.' : 'Isometrics, clock reach, step-down and heel-raise hold.', 'round'); }
+      { const n2 = new Date(at(dk, eH, eM).getTime() + 90 * 60000); if (n2.getHours() < 23 && !(Array.isArray(st.missed) && st.missed.includes(dk))) note(L, n2, 'Evening round', 'Still time for tonight\'s round.', 'round'); }
     }
     // Imagery
     if (imagery < 2) note(L, at(dk, iH, iM), 'Evening imagery', 'Five minutes, eyes closed, voice-led.', 'imagery');
