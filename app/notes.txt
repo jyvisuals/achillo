@@ -1,1 +1,1 @@
-Imagery and the Finisher are gone: no buttons, rings, prompts or reminders for them. Also: "Can't tonight" on the evening card moves a missed session to tomorrow and slides the schedule, and every Start names the session (Morning mobility · Chris, Strength night · Chris, Off night · David).
+Under the hood: the program now lives in one file (plan.json) — sessions, schedule, doses, clinician names. Nothing should look different.

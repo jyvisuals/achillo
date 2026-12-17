@@ -601,7 +601,7 @@ pre.rtext{display:none}
       <button id="sHips">Hips (16 min)</button>
 
     </div>
-    <details class="ankpick" id="ankPick"><summary>Chris’s program · pick any exercise</summary><div id="ankList"></div></details>
+    <details class="ankpick" id="ankPick"><summary>Program · pick any exercise</summary><div id="ankList"></div></details>
     <div class="envnote" id="envNote" hidden></div>
     <div class="muted" id="sPickNote" style="font-size:12.5px">Guided, with voice and beeps. Checks itself off. BFR daily from Oct 15, first thing after a quiet morning check (seated calf raise 30/15/15/15, cuff off 2 min, knee-bent isometric 30/15/15/15); Chris’s program then skips those two. BFR quad is a separate cuff bout for gym days. Barefoot PT (boot off: BFR calf raises → scar massage → BFR isometric → the rest) in the morning. Stop anytime; it picks up where you left off. Imagery: after a press and at bedtime.</div>
     <div class="timer" id="sRun" hidden>
@@ -838,9 +838,11 @@ pre.rtext{display:none}
 <script>
 (function(){
 const SURGERY=new Date(2026,8,15);
-/* ---- Personal settings: the few things that make this Jon's app. Change them here. ---- */
-const CONFIG={name:'Jon',side:'Left',injury:'Achilles',repair:'PARS repair Sept 15',repairLong:'Left Achilles PARS repair Sept 15, 2026',surgeon:'Dr. Murawski',
-  clinicPhone:'919-276-8470',afterHoursPhone:'919-684-8111'};
+/* ---- The program lives in src/plan.json (injected as window.PLAN at build). These are the fallbacks. ---- */
+const PLAN=window.PLAN||{};
+const CONFIG=Object.assign({name:'',side:'',injury:'Achilles',repair:'',repairLong:'',surgeon:'your surgeon',clinicPhone:'',afterHoursPhone:''},PLAN.patient||{});
+const CLIN=PLAN.clinicians||{};const clinName=id=>(CLIN[id]&&CLIN[id].name)||'';
+const pdate=(v,fb)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?new Date(+m[1],+m[2]-1,+m[3]):fb;};
 const START=new Date(2026,9,2);
 const DAY=864e5;
 const pad=n=>String(n).padStart(2,'0');
@@ -997,7 +999,7 @@ function renderTasks(){
     r.append(l,t);el.appendChild(r);
   };
   if(isoN>0)row('Calf press','4 × 30 s at ~50%. '+(isoN===1?'Once, at night.':isoN===2?'Twice, 6–8 h apart.':'Three today: morning, mid-afternoon, night.')+' Tap to log one done off-app.',d.iso||0,'iso',isoN,true);
-  {const L=ankLeft(d).length,T=ankBases().length,str=strengthDay(today);row(eveOff(today)&&(d.homeN||0)>=1?'Tonight is off':'Next: '+homeKind().t+' · '+homeKind().who,'Mobility every morning; Chris\'s strength with BFR every other evening; David\'s isometrics and step work on the nights between. '+(L<T&&L>0?(T-L)+' of '+T+' done this round; picks up where you left off.':(d.ankle===1?(str?'Strength round still to do tonight.':'Evening round still to do.'):'')),d.ankle||0,'ankle',2,true);}
+  {const L=ankLeft(d).length,T=ankBases().length,str=strengthDay(today);row(eveOff(today)&&(d.homeN||0)>=1?'Tonight is off':'Next: '+homeKind().t+(homeKind().who?' · '+homeKind().who:''),'Mobility every morning; Chris\'s strength with BFR every other evening; David\'s isometrics and step work on the nights between. '+(L<T&&L>0?(T-L)+' of '+T+' done this round; picks up where you left off.':(d.ankle===1?(str?'Strength round still to do tonight.':'Evening round still to do.'):'')),d.ankle||0,'ankle',2,true);}
   row('Quick ones','One boot-on drill, all its sets, every hour or so between rounds. Logs itself.',(d.snacks||[]).length,'snackN',8,false);
   row('Stretching','Optional. 90/90, glute, hip flexors, ITB, adductor. About 16 min.',d.hips||0,'hips',1,true);
   if(false)row('Finisher','Optional, after the evening round: eyes-closed balance, a walk around the house, bridges, clamshells. About 12 min.',d.fin||0,'fin',1,false);
@@ -1071,6 +1073,10 @@ MAP_M.forEach(x=>{
   EX['map_'+x.m+'_rate']={name:x.name+' · how clear?',reps:1,setup:0,phases:[['rest','Rate it',12,'How clearly did you feel it on the left? Tap 0 to 3.']],rest:0,base:'map_'+x.m,rate:x.m,muscle:x.m,side:'L'};
   MAP_LIST.push('map_'+x.m+'_R','map_'+x.m+'_L','map_'+x.m+'_rate');});
 EX.arest={name:'Rest between sets',reps:1,setup:0,phases:[['rest','Rest',15,'Fifteen seconds.']],rest:0};
+/* Dose overrides from the plan: sets, reps, and seconds per phase (up, hold, down, rest). */
+(PLAN.dose&&typeof PLAN.dose==='object')&&ANK_DEF.forEach(row=>{const o=PLAN.dose[row[0]];if(!o||typeof o!=='object')return;
+  if(Number.isFinite(o.sets)&&o.sets>0)row[1]=Math.round(o.sets);if(Number.isFinite(o.reps)&&o.reps>0)row[3]=Math.round(o.reps);
+  if(Array.isArray(row[6]))row[6]=row[6].map(ph=>Number.isFinite(o[ph[0]])&&o[ph[0]]>=0?[ph[0],ph[1],o[ph[0]],ph[3]]:ph);});
 const ANK_KEYS={},ANK_FULL={}; // base -> [expanded keys]; ANK_FULL: the whole block, for quick ones
 ANK_DEF.forEach(([k,sets,name,reps,setup,setupCue,phases,inBoot])=>{ANK_KEYS[k]=[];
   for(let i=1;i<=sets;i++){const key=sets>1?k+'_'+i:k; EX[key]={name:name+(sets>1?' · set '+i+' of '+sets:''),reps,setup:i===1?setup:0,setupCue,phases,rest:0,base:k,inBoot};
@@ -1249,21 +1255,27 @@ const FIN=[];const FIN_NAMES={};
 const FIN_LAST=FIN[FIN.length-1];
 const ankLast=k=>ANK_KEYS[k][ANK_KEYS[k].length-1];
 /* Chris, Dec 2: mobility every morning; strength with BFR every other evening, starting Dec 2. Off evenings: stretching. */
-const ROUND_AM=['pump','scar','dance','subtalar','midfoot','cuboid','kneewall','dfglide','pfpa','balance'],ROUND_STR=['bandsup','wcalf','rdlbox','tib','wallcalf','kbhand','cshift','standcalf'],ROUND_OFF=['pfwall','invwall','balance','stepdown','stepheel']; /* David, Dec 14: off nights are his isometrics, clock reach, step-down and heel-raise hold. Hip stretching is optional, from the list. */
-const STRENGTH_START=new Date(2026,11,2);
+const SESS=Object.assign({morning:{title:'Morning mobility',by:'',say:'Morning mobility',exercises:[]},strength:{title:'Strength night',by:'',say:'Strength night',bfr:true,exercises:[]},off:{title:'Off night',by:'',say:'Off night',exercises:[]}},PLAN.sessions||{});
+const okKeys=L=>(Array.isArray(L)?L:[]).filter(k=>ANK_DEF.some(x=>x[0]===k));
+const ROUND_AM=okKeys(SESS.morning.exercises),ROUND_STR=okKeys(SESS.strength.exercises),ROUND_OFF=okKeys(SESS.off.exercises);
+const SCHED=PLAN.schedule||{};const PATTERN=Array.isArray(SCHED.eveningPattern)&&SCHED.eveningPattern.length?SCHED.eveningPattern:['strength','off'];
+const STRENGTH_START=pdate(SCHED.eveningAlternationStart,new Date(2026,11,2));
+const BFR_KEY=(PLAN.bfr&&PLAN.bfr.replaces)||'standcalf';
 /* A missed evening is moved, not lost: each date in prefs.missed pushes the strength / off-night alternation back one day from then on. */
 function missedList(){try{return Array.isArray(prefs.missed)?prefs.missed:[];}catch(e){return [];}}
 function eveOff(dt){return missedList().includes(keyOf(dt));}
 function strengthDay(dt){const k=keyOf(dt),n=Math.round((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-STRENGTH_START)/864e5);
-  if(n<0)return Math.abs(n)%2===0;const m=missedList().filter(x=>x<k&&x>=keyOf(STRENGTH_START)).length;return (n-m)%2===0;}
+  return eveSlot(dt)==='strength';}
+function eveSlot(dt){const k=keyOf(dt),n=Math.round((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-STRENGTH_START)/864e5);
+  const m=n<0?0:missedList().filter(x=>x<k&&x>=keyOf(STRENGTH_START)).length;const L=PATTERN.length;return PATTERN[(((n-m)%L)+L)%L];}
 function setMissed(k,on){const L=missedList().filter(x=>x!==k);if(on)L.push(k);prefs.missed=L.sort();try{savePrefs();}catch(e){}try{window.dispatchEvent(new Event('ach:state?'));}catch(e){}}
 /* What the next Start will run, in plain words. */
-function homeKind(){const d=day();if((d.homeN||0)<1)return {t:'Morning mobility',who:'Chris',say:'Morning mobility'};
-  return strengthDay(today)?{t:'Strength night',who:'Chris',say:'Strength night'}:{t:'Off night',who:'David',say:'Off night. David\'s isometrics and step work'};}
+function sessKind(id){const S=SESS[id]||SESS.off;return {id,t:S.title,who:clinName(S.by),say:S.say||S.title};}
+function homeKind(){const d=day();return sessKind((d.homeN||0)<1?'morning':eveSlot(today));}
 function ankBases(){const d=day();
   /* BFR is the standing calf raise on strength nights; without the cuff (back-off day, or skipped) the plain one comes back. */
   const calfCovered=bfrPlanned()||d.bfr>0;
-  return ((d.homeN||0)>=1?(strengthDay(today)?ROUND_STR:ROUND_OFF):ROUND_AM).filter(k=>!(calfCovered&&k==='standcalf'));}
+  const id=(d.homeN||0)>=1?eveSlot(today):'morning';return okKeys((SESS[id]||SESS.off).exercises).filter(k=>!(calfCovered&&k===BFR_KEY));}
 function ankLeft(d){const done=(d.ankleDone||[]);return ankBases().filter(k=>!done.includes(k)&&k!=='bootback');}
 function ankList(only){let bases=only?[only]:ankBases().filter(k=>!((day().ankleDone||[]).includes(k)));
   if(!only){const off=bases.filter(k=>!ANK_DEF.find(x=>x[0]===k)[7]);if(!off.length)bases=bases.filter(k=>k!=='bootback');}
@@ -1285,7 +1297,7 @@ const BFR_PRESS=['bcr30','srest','bcr15a','srest','bcr15b','srest','bcr15c','cuf
 const BFR_QUAD=['bfrq30','srest','bfrq15a','srest','bfrq15b','srest','bfrq15c','deflate'];
 const BFR_START=new Date(2026,9,5);
 const BFR_DAILY=new Date(2026,9,15); // daily, first thing after a quiet morning check
-function bfrDay(d){return d>=STRENGTH_START?strengthDay(d):d>=BFR_DAILY?true:(d>=BFR_START&&[1,3,5].includes(d.getDay()));}
+function bfrDay(d){return d>=STRENGTH_START?!!(SESS[eveSlot(d)]||{}).bfr:d>=BFR_DAILY?true:(d>=BFR_START&&[1,3,5].includes(d.getDay()));}
 function bfrPlanned(){const v=verdictKind(TODAY);return bfrDay(today)&&v!=='back'&&!day().bfrSkip&&!eveOff(today);}
 // Home block (boot off, cuff woven in) and gym block (boot on, pick between sets).
 const isHome=k=>{const d=ANK_DEF.find(x=>x[0]===k);return d&&!d[7]&&k!=='bootback';};
@@ -1330,7 +1342,7 @@ window.__dbg=function(m){try{const d=new Date();const pad=n=>String(n).padStart(
 const dbg=(...a)=>window.__dbg(a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' '));
 window.addEventListener('error',e=>dbg('js error:',e.message,(e.filename||'').split('/').pop()+':'+e.lineno));
 window.addEventListener('unhandledrejection',e=>dbg('promise rejected:',(e.reason&&(e.reason.message||e.reason))||''));
-const PREF_DEF={rate:1.02,voice:'',haptics:0.8,remind:1,morning:'7:55',cadence:60,lastHour:21,evening:'20:00',imageryAt:'21:00',pool:['dance','balance','march','tib']};
+const PREF_DEF={rate:1.02,voice:'',haptics:0.8,remind:1,morning:((PLAN.schedule||{}).morningReminder||'7:55').replace(/^0/,''),cadence:60,lastHour:21,evening:(PLAN.schedule||{}).eveningReminder||'20:00',imageryAt:'21:00',pool:['dance','balance','march','tib']};
 let prefs=Object.assign({},PREF_DEF,local.get('prefs')||{});
 {const pl=(prefs.pool||[]).filter(k=>SNACK_POOL.includes(k));prefs.pool=pl.length?pl:PREF_DEF.pool.slice();}
 if(!prefs.v4pool){prefs.pool=['dance','balance','march','tib'];prefs.v4pool=1;prefs.v3pool=1;try{local.set('prefs',prefs);}catch(e){}}
@@ -1770,7 +1782,7 @@ window.addEventListener('ach:interrupt',e=>{const began=!!(e.detail&&e.detail.be
   else if(autoPaused){autoPaused=false;if(sess&&paused)$('tPause').click();}});
 window.addEventListener('ach:markRound',()=>{const d=day();if((d.ankle||0)>=2)return;d.ankle=(d.ankle||0)+1;d.homeN=Math.min((d.homeN||0)+1,2);d.ankleDone=[];d.foot=1;queueSave(TODAY);renderAll();setStatus('Round logged from the reminder.');});
 window.addEventListener('ach:seed',e=>{const sd=e.detail&&e.detail.days;if(!sd)return;if(local.get('seeded'))return;local.set('seeded',1);let n=0;Object.keys(sd).forEach(k=>{const before=JSON.stringify(days[k]||null);days[k]=mergeDay(JSON.parse(JSON.stringify(sd[k])),days[k]);if(JSON.stringify(days[k])!==before){local.set('day:'+k,days[k]);n++;}});if(n){renderAll();setStatus('Imported '+n+' day'+(n>1?'s':'')+' from the web log.');}});
-window.addEventListener('ach:state?',()=>{const d=day();const b=bootFor(today);nativeEvt('state',{today:TODAY,missed:missedList(),eveDone:eveOff(today)||((d.homeN||0)>=2&&!bfrPending()),rounds:d.ankle||0,partial:(d.ankleDone||[]).length,imagery:d.imagery||0,bfr:d.bfr||0,snackLast:snackLast(),snackName:(()=>{const s=snackNext();return s?ANK_DEF.find(x=>x[0]===s)[2].split(' · ')[0]:'';})(),hingeToday:b.changeToday&&b.cur.deg<30?b.cur.deg:null,hingeSet:d.hingeSet||null,hingeNext:b.next?{date:keyOf(b.next.from),deg:b.next.deg}:null,checked:!!verdictKind(TODAY),log:allDays()});});
+window.addEventListener('ach:state?',()=>{const d=day();const b=bootFor(today);nativeEvt('state',{today:TODAY,missed:missedList(),eveTitles:(()=>{const o={};for(let i=0;i<10;i++){const dt=new Date(today.getTime()+i*DAY),id=eveSlot(dt);o[keyOf(dt)]=[sessKind(id).t+(sessKind(id).who?' · '+sessKind(id).who:''),id==='strength'&&SESS.strength.bfr?'Strength round, then BFR calf raises.':(SESS[id]||{}).say||''];}return o;})(),eveDone:eveOff(today)||((d.homeN||0)>=2&&!bfrPending()),rounds:d.ankle||0,partial:(d.ankleDone||[]).length,imagery:d.imagery||0,bfr:d.bfr||0,snackLast:snackLast(),snackName:(()=>{const s=snackNext();return s?ANK_DEF.find(x=>x[0]===s)[2].split(' · ')[0]:'';})(),hingeToday:b.changeToday&&b.cur.deg<30?b.cur.deg:null,hingeSet:d.hingeSet||null,hingeNext:b.next?{date:keyOf(b.next.from),deg:b.next.deg}:null,checked:!!verdictKind(TODAY),log:allDays()});});
 function advance(quiet){
   let i=sess.i+1;
   while(i<sess.steps.length&&sess.steps[i].kind==='mark'){if(!sess.doneEx.includes(sess.steps[i].ex)){sess.doneEx.push(sess.steps[i].ex);recordDone(sess.steps[i].ex);}i++;}
@@ -1788,7 +1800,7 @@ function tick(){if(!sess||paused)return; const now=Date.now();
 }
 function beginRun(){ $('jumpList').hidden=true; ringEl.classList.remove('done','breathe'); $('tBreath').textContent='';
   $('sPick').hidden=true;$('sPickNote').hidden=true;$('sDone').hidden=true;$('sRun').hidden=false;
-  $('isoh').textContent=sess.mode==='fin'?'Finisher':sess.mode==='hips'?'Stretching':sess.mode==='home'?(sess.homeTitle=sess.homeTitle||(()=>{const k=homeKind();return k.t+' · '+k.who;})()):sess.mode==='gym'?'Boot-on PT':sess.mode.startsWith('snack:')?'Quick one':(sess.mode==='foot'||sess.mode==='ankle')?'Chris’s program':sess.mode.startsWith('ankle:')?EX[ANK_KEYS[sess.mode.slice(6)][0]].name.split(' · set')[0]:sess.mode==='imagery'?'Motor imagery':sess.mode==='map'?'Calf map':sess.mode==='bfrpress'?'BFR calf':sess.mode==='bfrquad'?'BFR quad set':sess.withPress?(sess.withRoutine?'Calf press + routine':'Calf press'):'PT routine';
+  $('isoh').textContent=sess.mode==='fin'?'Finisher':sess.mode==='hips'?'Stretching':sess.mode==='home'?(sess.homeTitle=sess.homeTitle||(()=>{const k=homeKind();return k.t+(k.who?' · '+k.who:'');})()):sess.mode==='gym'?'Boot-on PT':sess.mode.startsWith('snack:')?'Quick one':(sess.mode==='foot'||sess.mode==='ankle')?'Chris’s program':sess.mode.startsWith('ankle:')?EX[ANK_KEYS[sess.mode.slice(6)][0]].name.split(' · set')[0]:sess.mode==='imagery'?'Motor imagery':sess.mode==='map'?'Calf map':sess.mode==='bfrpress'?'BFR calf':sess.mode==='bfrquad'?'BFR quad set':sess.withPress?(sess.withRoutine?'Calf press + routine':'Calf press'):'PT routine';
   document.querySelector('.wrap').classList.add('focus'); window.scrollTo(0,0);
   if(navigator.wakeLock){navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{});}
   setL('tPause',paused?'Resume':'Pause'); $('ctlRow').classList.toggle('paused',paused);$('tStop').hidden=!paused;
@@ -1857,7 +1869,7 @@ function finish(complete){try{document.querySelector('.wrap').classList.remove('
   const roundScreen=complete&&nEx>0&&(ankRound||wasMode==='home'||wasMode==='gym');
   if(complete){ringEl.classList.add('done');$('tPhase').textContent='Done';setTimeout(()=>{wrapUp();if(roundScreen)showRoundDone({title:wasTitle?wasTitle.split(' · ')[0]+' done':ankRound?((day().ankle||0)>=2?'Evening round done':'Morning round done'):wasMode==='home'?'Round done':'Boot-on PT done',ex:nEx,min:sT0?Math.max(1,Math.round((Date.now()-sT0)/60000)):'—'});},1600);} else wrapUp();
   setTimeout(renderRings,50);
-  const parts=[(pressDone||bfrPressDone)?(bfrPressDone?'BFR calf':'calf press'):'',bfrQuadDone?'BFR quad set':'',routineDone?'PT routine':'',ankRound?'Chris’s program':snackDone?'quick one':ankNew?ankNew+' exercise'+(ankNew>1?'s':''):'',footDone?'foot intrinsics':'',imgDone?'imagery':''].filter(Boolean);
+  const parts=[(pressDone||bfrPressDone)?(bfrPressDone?'BFR calf':'calf press'):'',bfrQuadDone?'BFR quad set':'',routineDone?'PT routine':'',ankRound?homeKind().t.toLowerCase():snackDone?'quick one':ankNew?ankNew+' exercise'+(ankNew>1?'s':''):'',footDone?'foot intrinsics':'',imgDone?'imagery':''].filter(Boolean);
   const msg=complete?('Session done. '+(parts.length?parts.join(', ')+' checked off for today.':'')):(parts.length?('Ended early. Checked off: '+parts.join(', ')+'.'):'Ended early. Nothing checked off.')+(complete||!sess?'':'');
   $('sDone').textContent=msg;$('sDone').hidden=true; setRing(0);
   $('nowDone').textContent=msg;
@@ -1868,7 +1880,7 @@ $('sBfrQuad').onclick=()=>startSession(false,false,'bfrquad');
 $('sFoot').onclick=()=>startSession(false,false,'home');
 if($('sGym'))$('sGym').onclick=()=>startSession(false,false,'gym');
 function renderAnkle(){const el=$('ankList');if(!el)return;el.innerHTML='';const d=day();const done=d.ankleDone||[];const bases=ankBases();
-  const left=ankLeft(d).length;$('ankPick').querySelector('summary').textContent='Chris’s program · '+(d.ankle?'round '+(d.ankle+1)+' · ':'')+(bases.length-1-left)+' of '+(bases.length-1)+' done · pick any';
+  const left=ankLeft(d).length;$('ankPick').querySelector('summary').textContent=homeKind().t+' · '+(d.ankle?'round '+(d.ankle+1)+' · ':'')+(bases.length-1-left)+' of '+(bases.length-1)+' done · pick any';
   let shownBoot=false;
   bases.forEach(k=>{if(k==='bootback')return;const def=ANK_DEF.find(x=>x[0]===k);
     
@@ -2024,7 +2036,7 @@ function renderLog(){const el=document.getElementById('log');el.innerHTML='';
     const v=d&&verdictOf(d.morning);
     const a=document.createElement('div');a.className='num';a.textContent=dt.toLocaleDateString(undefined,{month:'short',day:'numeric'});
     const b=document.createElement('div');
-    b.textContent=d?([(d.iso||isoPlanned(dt))?'press '+(d.iso||0)+'/'+isoPlanned(dt):'',(d.bfr?'BFR':''),(d.routine?'routine':''),(d.ankle?'Chris’s program ×'+d.ankle:''),(d.hingeSet!=null?'hinge → '+d.hingeSet+'°':''),((d.snacks||[]).length?'quick ones ×'+d.snacks.length:''),((d.ankleDone||[]).length?(d.ankleDone||[]).length+' Chris exercises':''),((d.ankleSkip||[]).length?(d.ankleSkip||[]).length+' skipped':''),(d.imagery?'imagery ×'+d.imagery:''),(d.health&&d.health.steps!=null?Math.round(d.health.steps).toLocaleString()+' steps'+(d.health.asym!=null?', asym '+d.health.asym.toFixed(1)+'%':''):''),(d.gym&&d.gym.bike&&d.gym.bike.min?'bike '+d.gym.bike.min+'m':''),(d.legExt?'leg ext'+(d.gym&&d.gym.legExt&&d.gym.legExt.wt?' '+d.gym.legExt.wt+'lb':''):''),(d.aspirin&&d.aspirin.AM&&d.aspirin.PM?'aspirin ✓✓':d.aspirin&&(d.aspirin.AM||d.aspirin.PM)?'aspirin ✓':''),(d.notes?'“'+d.notes.slice(0,36)+(d.notes.length>36?'…':'')+'”':'')].filter(Boolean).join(' · ')):'Nothing logged';
+    b.textContent=d?([(d.iso||isoPlanned(dt))?'press '+(d.iso||0)+'/'+isoPlanned(dt):'',(d.bfr?'BFR':''),(d.routine?'routine':''),(d.ankle?'rounds ×'+d.ankle:''),(d.hingeSet!=null?'hinge → '+d.hingeSet+'°':''),((d.snacks||[]).length?'quick ones ×'+d.snacks.length:''),((d.ankleDone||[]).length?(d.ankleDone||[]).length+' Chris exercises':''),((d.ankleSkip||[]).length?(d.ankleSkip||[]).length+' skipped':''),(d.imagery?'imagery ×'+d.imagery:''),(d.health&&d.health.steps!=null?Math.round(d.health.steps).toLocaleString()+' steps'+(d.health.asym!=null?', asym '+d.health.asym.toFixed(1)+'%':''):''),(d.gym&&d.gym.bike&&d.gym.bike.min?'bike '+d.gym.bike.min+'m':''),(d.legExt?'leg ext'+(d.gym&&d.gym.legExt&&d.gym.legExt.wt?' '+d.gym.legExt.wt+'lb':''):''),(d.aspirin&&d.aspirin.AM&&d.aspirin.PM?'aspirin ✓✓':d.aspirin&&(d.aspirin.AM||d.aspirin.PM)?'aspirin ✓':''),(d.notes?'“'+d.notes.slice(0,36)+(d.notes.length>36?'…':'')+'”':'')].filter(Boolean).join(' · ')):'Nothing logged';
     if(!d)b.className='muted';
     const c=document.createElement('span');c.className='dot'+(v?' '+v[0]:'');c.title=v?v[1]:'No morning check';
     r.append(a,b,c);el.appendChild(r);}
@@ -2086,7 +2098,7 @@ function _renderNow(){
     btn('Start calf press',()=>{chain=null;startSession(true,false);},true);btn('Later',()=>{chain=null;renderNow();});return;}
   if(chain==='home'){const HL=homeLeft(d).length;
     txt.textContent=(v==='go'?'Quiet morning. ':'Morning check done. ')+'Morning mobility: '+HL+' exercises, about 18 minutes.'+(bfrPlanned()?' Strength and BFR tonight.':'');
-    hint('home',false,false);btn('Start morning mobility · Chris',()=>{chain=null;startSession(false,false,'home');},true);btn('Later',()=>{chain=null;renderNow();});return;}
+    hint('home',false,false);btn('Start '+(()=>{const k=sessKind('morning');return k.t.toLowerCase()+(k.who?' · '+k.who:'');})(),()=>{chain=null;startSession(false,false,'home');},true);btn('Later',()=>{chain=null;renderNow();});return;}
   if(chain==='gymnext'){const G=gymLeft(d);txt.textContent='Barefoot PT done. Boot-on PT whenever you\'re at the gym: '+G.length+' exercises, boot on. Skip or jump to fit them between sets.';
     hint('gym',false,false);btn('Boot-on PT',()=>{chain=null;startSession(false,false,'gym');},true);return;}
   if(chain==='bfr'){txt.textContent='Quiet morning. BFR first: cuff high on the thigh, seated calf raises 30/15/15/15, cuff off 2 min, knee-bent isometric 30/15/15/15. About 15 minutes, then Chris’s program.';
@@ -2115,12 +2127,12 @@ function _renderNow(){
     const missBtn=()=>btn('Can\'t tonight',()=>{setMissed(TODAY,true);renderAll();renderAnkle();renderNow();});
     if(rounds===0&&(d.homeN||0)===0&&h>=eveH&&h<23&&v!=='back'){const str=strengthDay(today);const skipAM=()=>{d.homeN=1;d.ankleDone=(d.ankleDone||[]).filter(k=>!isHome(k));queueSave(TODAY);};
       if(str){txt.textContent='Strength night: '+ROUND_STR.filter(k=>!((bfrPlanned()||d.bfr>0)&&k==='standcalf')).length+' exercises'+(bfrPlanned()&&!(d.bfr>0)?', then BFR calf raises under the cuff. About 40 minutes.':'.')+' Morning mobility wasn\'t logged today.';
-        hint('home',false,false);btn('Start strength night · Chris',()=>{skipAM();startSession(false,false,'home');},true);btn('Morning mobility instead',()=>startSession(false,false,'home'));missBtn();img();return;}
+        hint('home',false,false);btn('Start '+sessKind('strength').t.toLowerCase()+(sessKind('strength').who?' · '+sessKind('strength').who:''),()=>{skipAM();startSession(false,false,'home');},true);btn('Morning mobility instead',()=>startSession(false,false,'home'));missBtn();img();return;}
       txt.textContent='Off night: David\'s isometrics, clock reach, step-down and heel-raise hold. About 23 minutes. Morning mobility wasn\'t logged today.';
-      hint('home',false,false);btn('Start off night · David',()=>{skipAM();startSession(false,false,'home');},true);btn('Morning mobility instead',()=>startSession(false,false,'home'));missBtn();img();return;}
+      hint('home',false,false);btn('Start '+sessKind('off').t.toLowerCase()+(sessKind('off').who?' · '+sessKind('off').who:''),()=>{skipAM();startSession(false,false,'home');},true);btn('Morning mobility instead',()=>startSession(false,false,'home'));missBtn();img();return;}
     if(rounds===0&&homeLeft(d).length&&h<23){const started=partial;
       txt.textContent='Morning mobility: '+homeLeft(d).length+' exercises'+(started?' left':', about 18 minutes')+'.'+(bfrPlanned()?' Strength and BFR tonight.':'')+(started?' Picks up where you stopped.':'');
-      hint('home',false,false);btn((started?'Resume':'Start')+' morning mobility · Chris',()=>startSession(false,false,'home'),true);img();return;}
+      hint('home',false,false);btn((started?'Resume':'Start')+' '+(()=>{const k=sessKind('morning');return k.t.toLowerCase()+(k.who?' · '+k.who:'');})(),()=>startSession(false,false,'home'),true);img();return;}
     if(rounds===0&&gymLeft(d).length&&h<23){const G=gymLeft(d);txt.textContent='Boot-on PT at the gym: '+G.length+' left, boot on. Skip or jump to fit them between sets.';
       hint('gym',false,false);btn('Boot-on PT',()=>startSession(false,false,'gym'),true);img();return;}
     if(false){txt.textContent='BFR first: cuff high on the thigh, seated calf raises 30/15/15/15, cuff off 2 min, then knee-bent isometric 30/15/15/15. About 15 minutes.';btn('Start BFR',()=>startSession(false,false,'bfrpress'),true);img();return;}
@@ -2128,7 +2140,7 @@ function _renderNow(){
       btn(partial?'Resume Chris’s program':'Start Chris’s program',()=>startSession(false,false,'ankle'),true);img();return;}
     if((d.homeN||0)===1&&h>=eveH&&h<23&&v!=='back'&&(homeLeft(d).length||bfrPending())){const HL=homeLeft(d).length,str=strengthDay(today),bp=bfrPending();
       txt.textContent=(str?'Strength night: '+HL+' exercises'+(bp?', then BFR calf raises under the cuff. About 40 minutes.':'.'):'Off night: David\'s isometrics, clock reach, step-down and heel-raise hold. '+HL+' exercises'+(partial?' left.':', about 23 minutes.'))+(partial?' Picks up where you stopped.':'');
-      hint('home',false,false);btn((partial?'Resume ':'Start ')+(str?'strength night · Chris':'off night · David'),()=>startSession(false,false,'home'),true);if(bp)btn('Skip BFR tonight',()=>{d.bfrSkip=1;queueSave(TODAY);renderAnkle();renderNow();});if(!partial)missBtn();snackBtn(btn);img();return;}
+      hint('home',false,false);btn((partial?'Resume ':'Start ')+(()=>{const k=homeKind();return k.t.toLowerCase()+(k.who?' · '+k.who:'');})(),()=>startSession(false,false,'home'),true);if(bp)btn('Skip BFR tonight',()=>{d.bfrSkip=1;queueSave(TODAY);renderAnkle();renderNow();});if(!partial)missBtn();snackBtn(btn);img();return;}
     if((d.homeN||0)>=2&&bfrPending()&&h<23){txt.textContent='Strength round done; the BFR calf raises are still to do, under the cuff.';
       hint('home',false,false);btn('Finish BFR',()=>startSession(false,false,'home'),true);btn('Skip BFR tonight',()=>{d.bfrSkip=1;queueSave(TODAY);renderAnkle();renderNow();});img();return;}
     // between rounds: one quick exercise an hour, rotating
