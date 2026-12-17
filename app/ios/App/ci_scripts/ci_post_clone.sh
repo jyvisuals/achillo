@@ -3,9 +3,11 @@
 set -e
 cd "$CI_PRIMARY_REPOSITORY_PATH/app"
 export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
-command -v node >/dev/null && [ "$(node -p 'process.versions.node.split(".")[0]')" -ge 22 ] || brew install node
-node -v
-npm ci
+# Network steps get three tries: a brew or npm hiccup on Apple's side shouldn't sink the build.
+retry() { n=1; until "$@"; do [ $n -ge 3 ] && return 1; echo "Retry $n: $*"; n=$((n+1)); sleep 15; done; }
+command -v node >/dev/null && [ "$(node -p 'process.versions.node.split(".")[0]')" -ge 22 ] || retry brew install node
+node -v; npm -v
+retry npm ci --no-audit --no-fund
 node build.js
 npx cap sync ios
 # Version every Xcode Cloud build: 1.2.<build number>, so TestFlight and the app's diagnostics show which release you have.
