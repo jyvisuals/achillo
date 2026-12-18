@@ -1,1 +1,1 @@
-Under the hood: the program now lives in one file (plan.json) — sessions, schedule, doses, clinician names. Nothing should look different.
+Stretch and mobility drawings are gone — the ? sheets are now just the how-to steps. Calf map unchanged.

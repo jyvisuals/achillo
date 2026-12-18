@@ -190,6 +190,7 @@ html.tabs .wrap:not(.focus) #audRow{display:none}
 .wrap.focus .sctl.aud .ctlb{width:48px!important;height:48px!important}
 .cmap{display:none}
 .hipfig{display:none}
+.hipfig[hidden]{display:none!important}
 .wrap.hipmode .hipfig{display:block;position:relative;width:100%;max-width:300px;margin:4px auto 2px}
 .hipfig svg{width:100%;height:auto;display:block}
 .hipfig line,.hipfig path{stroke:var(--ink);stroke-width:5;stroke-linecap:round;fill:none}
@@ -1134,9 +1135,7 @@ const HIP_FIG=(()=>{const L=(a)=>a.map(([x1,y1,x2,y2,d])=>'<line x1="'+x1+'" y1=
    hip_boot:'<path class="gr" d="M80 20h34l6 60h22a8 8 0 0 1 8 8v12H70l4-20z" fill="none"/><text x="100" y="58" text-anchor="middle" class="bt">BOOT ON</text>'};})();
 function drawHip(){const w=document.querySelector('.wrap');const on=!!(sess&&sess.mode==='hips');w.classList.toggle('hipmode',on);if(!on)return;
   const st=sess.steps[sess.i];const e=st&&EX[st.ex];if(!e)return;const el=$('hipFig');const g=e.base;
-  if(el.dataset.g!==st.ex){el.dataset.g=st.ex;const flip=/_L$/.test(st.ex)&&g!=='hip_kneel';
-    el.innerHTML='<svg viewBox="0 0 200 110"><g'+(flip?' transform="translate(200 0) scale(-1 1)"':'')+'>'+(HIP_FIG[g]||'')+'</g></svg>';}
-  el.classList.toggle('holding',st.kind==='hold');}
+  /* stretch drawings removed (Dec 2026) */el.innerHTML='';el.hidden=true;}
 const HIPS_LAST=HIPS[HIPS.length-1];
 // ---- "?" help: a drawing and a short how-to for the mobility work and the stretches.
 const HELP=(()=>{const L=(a)=>a.map(([x1,y1,x2,y2,c])=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"'+(c?' class="'+c+'"':'')+'/>').join('');
@@ -1229,11 +1228,8 @@ const HELP=(()=>{const L=(a)=>a.map(([x1,y1,x2,y2,c])=>'<line x1="'+x1+'" y1="'+
 let helpKey=null;
 function helpBase(){try{if(!sess)return null;const st=sess.steps[sess.i];const e=st&&EX[st.ex];const b=e&&(e.base||st.ex);return b&&HELP[b]?b:null;}catch(e){return null;}}
 function renderHelp(b){const h=HELP[b];if(!h)return;helpKey=b;const dn=ANK_DEF.find(x=>x[0]===b);$('helpT').textContent=dn?dn[2]:(HIP_NAMES[b]||'');
-  const fig=h.fig||HIP_FIG[b]||'';const el=$('helpFig');const svg=fig?'<svg viewBox="0 0 250 118">'+fig+'</svg>':'';
-  /* illustrated stills, start fading to end; the line animation is the fallback if they are missing */
-  if(window.__nativeApp||window.__helpImgs){el.classList.add('pics');el.innerHTML='<img class="pa" alt="" src="help/'+b+'_a.jpg"><img class="pb" alt="" src="help/'+b+'_b.jpg">';
-    el.querySelector('.pa').onerror=()=>{el.classList.remove('pics');el.innerHTML=svg;el.hidden=!svg;};el.hidden=false;}
-  else{el.classList.remove('pics');el.innerHTML=svg;el.hidden=!svg;}
+  /* drawings removed (Dec 2026): the sheet is text only */
+  const el=$('helpFig');el.classList.remove('pics');el.innerHTML='';el.hidden=true;
   $('helpHow').innerHTML='';h.how.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('helpHow').appendChild(li);});
   $('helpFeel').textContent=h.feel?'You should feel: '+h.feel:'';$('helpNote').textContent=h.note||'';$('helpNote').hidden=!h.note;}
 function closeHelp(){$('helpSheet').hidden=true;$('helpBack').hidden=true;helpKey=null;}
