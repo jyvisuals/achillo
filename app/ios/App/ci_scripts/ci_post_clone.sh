@@ -10,10 +10,13 @@ node -v; npm -v
 retry npm ci --no-audit --no-fund
 node build.js
 npx cap sync ios
-# Version every Xcode Cloud build: 1.2.<build number>, so TestFlight and the app's diagnostics show which release you have.
+# Version stays fixed so external testers only need Beta App Review once per version;
+# the build number (Xcode Cloud's CI_BUILD_NUMBER) tells releases apart. Bump VERSION on purpose for a big release.
 cd "$CI_PRIMARY_REPOSITORY_PATH/app/ios/App"
-V="1.2.${CI_BUILD_NUMBER:-0}"
-sed -i '' "s/MARKETING_VERSION = [^;]*;/MARKETING_VERSION = $V;/" App.xcodeproj/project.pbxproj
+VERSION="1.2.119"
+B="${CI_BUILD_NUMBER:-0}"
+sed -i '' "s/MARKETING_VERSION = [^;]*;/MARKETING_VERSION = $VERSION;/; s/CURRENT_PROJECT_VERSION = [^;]*;/CURRENT_PROJECT_VERSION = $B;/" App.xcodeproj/project.pbxproj
+V="$VERSION ($B)"
 echo "Version $V"
 # TestFlight's "What to Test" note comes from app/notes.txt
 mkdir -p TestFlight
