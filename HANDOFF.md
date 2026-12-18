@@ -1,0 +1,73 @@
+# Handoff: working on Achilló
+
+Read this before changing anything. It's for whoever picks up the code next (a person or an AI assistant).
+
+## What this is
+
+Achilló is Jon's Achilles-repair rehab app for iPhone and Apple Watch. It's a Capacitor app: the whole UI and logic live in one HTML file, wrapped in native Swift, plus a SwiftUI watch app. It ships only through TestFlight.
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `app/src/achilles-tracker.html` | The app: UI, session engine, schedule logic, history. Almost every change happens here. |
+| `app/src/plan.json` | The rehab program: sessions, rotation, doses, clinicians, reminder times. See `PLAN.md`. |
+| `app/src/native.js` | Native bridge: notifications, haptics, watch messages. Bundled by esbuild. |
+| `app/build.js` | Builds `app/www/` from `src/` and injects `plan.json` as `window.PLAN`. |
+| `app/ios/App/` | Xcode project, Swift code, watch app. |
+| `app/ios/App/ci_scripts/ci_post_clone.sh` | Xcode Cloud setup: installs Node, builds the web bundle, sets the version. |
+| `app/notes.txt` | Line 1 becomes TestFlight's "What to Test" note. |
+| `app/test/*.js` | Playwright scripts, one per feature. |
+
+## Build and test
+
+```sh
+cd app
+npm ci
+node build.js            # src/ -> www/
+npx cap sync ios         # copy www/ into the iOS project
+node test/build-test.js  # copy www/index.html to test/out/
+node test/<name>.js      # run one test
+```
+
+The tests load `file:///home/claude/achilles-app/test/out/index.html` and use Chromium at `/opt/pw-browsers/chromium`. Elsewhere, symlink `/home/claude/achilles-app` to `app/`, or change those two paths.
+
+These tests already failed before recent work, so don't chase them: `away`, `bake`, `bookends`, `pocket`, `ring2`, `settings`.
+
+Good tests to run after most changes: `newplan`, `missnight`, `eveonly`, `noimagery`, `plan`, `hips`, `map`, `mapview`, `seed`, `done`, `hap`.
+
+## Releasing
+
+1. Set line 1 of `app/notes.txt` to a one-line summary of the change.
+2. Commit and push to `main`.
+3. Xcode Cloud (workflow "Default") builds automatically and sends the build to TestFlight: Jon's internal group and the external group "PT" (Chris, his physical therapist).
+
+**Every push to `main` reaches Chris.** Put `[ci skip]` in the commit message for changes that shouldn't build (docs, notes). Use a branch for experiments.
+
+The version is frozen at `1.2.119` in `ci_post_clone.sh`, so external testers only need Apple's beta review once; the build number tells builds apart. Change `VERSION` there only for a deliberate big release, and expect a new review.
+
+## How the app works (the parts that bite)
+
+- **Exercises** are rows in `ANK_DEF`: `[key, sets, name, reps, setupSecs, cue, phases, inBoot]`. Phases are `[id, label, secs, cue]`. Dose overrides from `plan.json` are applied before the rows expand into sets.
+- **Evenings rotate** by `eveningPattern` from `eveningAlternationStart`. "Can't tonight" adds the date to `prefs.missed`, which slides the rotation a day. `eveSlot(date)` says what a night is.
+- **Rounds:** `homeN` counts rounds done today; 0 means the morning session is next, 1 or more means evening.
+- **BFR** runs last on BFR nights and replaces the exercise named in `plan.json` → `bfr.replaces`. A "back off" morning check skips BFR.
+- **"?" help sheets** are text only: how-to steps, what you should feel, a note. The drawings were removed on purpose; don't add illustrations back.
+- **Data** is stored only on the phone (localStorage). There's no server and no sync. Someone else installing the app sees none of Jon's data.
+
+## Jon's standing rules
+
+- Never ask about measuring cuff pressure.
+- TestFlight only. No AltStore.
+- Nothing flashes on the watch.
+- Skipped exercises still count as done, shown as "skipped".
+- No separate "Strength" session. Gym lifts stay on gym days.
+- Ankle dance covers inversion and eversion; don't add those as separate exercises.
+- Never enter passwords, API keys or tokens. Jon signs in himself.
+- Show UI changes as a mockup before building them.
+- Keep replies short. Ask before anything that reaches Chris or anyone else.
+
+## Background docs
+
+- `PLAN.md`: how to edit the program file.
+- "Achilló for PT practices: full plan" (Claude doc, Dec 18 2026): pilot plan for Chris's practice. https://claude.ai/artifact/DfWUkRGsNFVE885iVnGczo
