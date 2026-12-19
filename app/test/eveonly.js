@@ -7,7 +7,7 @@ const names=p=>p.evaluate(()=>__t.sess?[...new Set(__t.sess.steps.map(s=>__t.ex(
 let p=await open('2026-12-02T21:00:00',()=>{const d=__t.day();d.morning={swell:'same',inc:'clean',pain:'mild'};d.ankleDone=['pump','dance'];});
 let c=await card(p);console.log(c.slice(0,200));ok(/Strength night/.test(c)&&/Start strength night/.test(c),'strength offered without the morning');
 await p.evaluate(()=>[...document.querySelectorAll('button')].find(x=>x.textContent==='Start strength night · Chris').click());await p.waitForTimeout(500);
-let n=await names(p);ok(/Band eversion/.test(n)&&/BFR seated/.test(n)&&!/Scar/.test(n),'strength round with BFR starts: '+n.slice(0,80));
+let n=await names(p);ok(/RDL/.test(n)&&/BFR seated/.test(n)&&!/Scar/.test(n),'strength round with BFR starts: '+n.slice(0,80));
 await p.close();
 p=await open('2026-12-02T22:00:00',()=>{const d=__t.day();d.morning={swell:'same',inc:'clean',pain:'mild'};d.homeN=2;d.ankle=1;d.bfr=1;});
 c=await card(p);console.log(c.slice(0,160));ok(!/Start strength night|Strength night/.test(c),'not offered again once done');await p.close();

@@ -594,7 +594,7 @@ pre.rtext{display:none}
     <div class="eyebrow" id="sEyebrow">Guided session</div>
     <h2 id="isoh">Start a session</h2>
     <div class="btns" id="sPick">
-      <button id="sBfrPress">BFR calf (30/15/15/15)</button>
+      <button id="sBfrPress">BFR calf (seated + standing, 4 × 8)</button>
       <button id="sBfrQuad">BFR quad set</button>
       <button id="sFoot">Next round</button>
 
@@ -1004,7 +1004,7 @@ function renderTasks(){
   row('Quick ones','One boot-on drill, all its sets, every hour or so between rounds. Logs itself.',(d.snacks||[]).length,'snackN',8,false);
   row('Stretching','Optional. 90/90, glute, hip flexors, ITB, adductor. About 16 min.',d.hips||0,'hips',1,true);
   if(false)row('Finisher','Optional, after the evening round: eyes-closed balance, a walk around the house, bridges, clamshells. About 12 min.',d.fin||0,'fin',1,false);
-  if(bfrDay(today))row('BFR',(verdictKind(TODAY)==='back'?'Skipped today: back-off morning. ':'With tonight\'s strength round: ')+'seated calf raise 30/15/15/15 under the cuff, cuff off 90 seconds, standing calf raise 4 × 8.',d.bfr||0,'bfr',1,true);
+  if(bfrDay(today))row('BFR',(verdictKind(TODAY)==='back'?'Skipped today: back-off morning. ':'With tonight\'s strength round: ')+'seated calf raise 4 × 8 under the cuff, cuff off 2 minutes, weighted standing calf raise 4 × 8.',d.bfr||0,'bfr',1,true);
 
 }
 // ---------- guided session ----------
@@ -1038,8 +1038,8 @@ const ANK_DEF=[
  ['pfwall',4,'Plantarflexion isometric · ball into wall',1,10,'Boot off. Sit up tall, leg out straight, a ball between the ball of your foot and the wall, foot pointed. Set the distance so the foot never comes up past {HINGE}. Leg relaxed, foot doesn\'t roll to either side.',[['up','Press',2,'Ease the ball of the foot into the ball.'],['hold','Hold',30,'Hold it. Gentle and steady, two or three out of ten the whole way. Don\'t let it creep up.'],['down','Release',2,'Ease off slowly.']],false],
  ['calfman',3,'Seated calf raise · manual resistance',8,8,'Sit, knee bent, ball of the foot on the floor, heel on a book so it never drops below the forefoot. Hands on top of the knee for light resistance, 2 to 3 out of 10.',[['up','Up',2,'Rise onto the ball of the foot, pushing up into your hands.'],['hold','Top',3,'Hold at the top.'],['down','Down',2,'Lower slowly to the book.']],false],
  ['wallcalf',3,'Calf raise · lying, feet on the wall',8,15,'Lie on your back, hips near the wall, both feet flat on the wall, knees soft. Push through the balls of both feet so the heels lift off the wall, then lower slowly.',[['up','Up',2,'Both heels lift off the wall.'],['down','Down',3,'Lower slowly.']],false],
- ['wcalf',3,'Seated calf raise · weighted',8,20,'Boot off. Sit with the left foot flat, knee over the ankle, a dumbbell standing on end across the left knee. Start light. Rise onto the ball of the foot, hold three seconds, lower with control. Effort about 6 out of 10; the last reps should feel hard but clean.',[['up','Up',1,'Up.'],['hold','Hold',3,'Hold at the top.'],['down','Down',2,'Lower with control.']],false],
- ['standcalf',4,'Calf raise · standing, toes out',8,15,'Sneakers on. Stand by the wall, feet hip-width, toes pointing outward. A hand weight in one hand, the other hand on the wall for balance. Rise evenly on both feet, lower slowly.',[['up','Up',2,'Rise evenly on both feet.'],['down','Down',3,'Lower slowly, even.']],false],
+ ['wcalf',3,'Seated calf raise · Tindeq',8,20,'Seated, Tindeq set up. Push at 5 to 6 out of 10, rise onto the ball of the foot, hold three seconds at the top, lower with control.',[['up','Up',1,'Up.'],['hold','Hold',3,'Hold at the top.'],['down','Down',2,'Lower with control.']],false],
+ ['standcalf',4,'Calf raise · standing, weighted',8,15,'Sneakers on. Stand by the wall, feet hip-width. Weight in one hand, the other hand on the wall for balance. Heels go straight up and straight down.',[['up','Up',2,'Rise evenly on both feet.'],['down','Down',3,'Lower slowly, even.']],false],
  ['bandsup',1,'Band superset · out, in, point',12,8,'Boot off, band around the forefoot, foot pointed a little. Small, slow arcs. The ankle never comes up toward you.',[['up','Out',2,'Turn the sole out against the band.'],['down','Back',2,'Back slowly.']],false],
  ['tib',3,'Tibialis raise · dumbbell, both feet',8,15,'Sit with the legs out, a pillow or foam roller under the knees, a light dumbbell held between the feet. Pull the toes up toward you, then lower slowly. Stop at {HINGE}; no stretch past it.',[['up','Toes up',2,'Pull the toes up, only to {HINGE}.'],['down','Down',3,'Lower slowly.']],false],
  ['invwall',5,'Inversion isometric · ball at the wall',1,12,'Sit up tall, left leg out straight, the other knee bent. A ball between the inside edge of your left foot and the wall. Back straight.',[['up','Press',2,'Ease the inside of the foot into the ball.'],['hold','Hold',45,'Hold it. Gentle and steady. Leg relaxed, back tall.'],['down','Release',2,'Ease off slowly.'],['rest','Rest',15,'Rest.']],false],
@@ -1056,6 +1056,8 @@ const ANK_DEF=[
  ['cuboid',1,'Cuboid self-mobilization',1,10,'Same seat. Hand positions as in Chris\'s video, on the outer side of the foot. Small and gentle, no pain.',[['rest','Mobilize',60,'Small, gentle movements on the outer side of the foot.']],false],
  ['dfglide',1,'Ankle dorsiflexion · lateral glide',12,15,'Set up as in Chris\'s video. Left heel stays flat. Ease the knee forward over the toes, hold, come back. Gentle stretch, 2 to 3 out of 10.',[['up','Knee forward',2,'Knee forward, heel stays down.'],['hold','Hold',5,'Hold. Gentle.'],['down','Back',2,'Ease back.']],false],
  ['pfpa',1,'Ankle plantarflexion · P>A mobilization',1,12,'Set up as in Chris\'s video. Small, easy movements as the foot points, no pain.',[['rest','Mobilize',60,'Small, easy movements. No pain.']],false],
+ ['ecc',3,'Calf raise · slow lowering, both feet',8,15,'Sneakers on, by the wall. Rise on both feet, then take five full seconds to lower. Slow and controlled.',[['up','Up',1.5,'Up on both feet.'],['down','Lower',5,'Five seconds down.']],false],
+ ['tiptoe',2,'Tip-toe march in place',1,10,'Sneakers on, near the counter. Up on your toes and march in place. Slow and controlled; fight for height.',[['hold','March',45,'March on your toes. Stay tall, fight for height.']],false],
  ['cshift',3,'Calf raise weight shift · knees straight',8,15,'Sneakers on. At the counter, feet hip-width, knees straight. Rise onto both feet, then shift as much weight onto the left as you can without the heel dropping, and hold.',[['up','Up',2,'Rise on both feet.'],['hold','Shift and hold',5,'Shift onto the left. Heel stays high.'],['down','Down',2,'Back to both feet, lower slowly.']],false],
  ['bootback',1,'Boot back on',1,0,'',[['rest','Boot on',25,'Boot back on, front shell on.']],true]];
 
@@ -1257,6 +1259,7 @@ const ROUND_AM=okKeys(SESS.morning.exercises),ROUND_STR=okKeys(SESS.strength.exe
 const SCHED=PLAN.schedule||{};const PATTERN=Array.isArray(SCHED.eveningPattern)&&SCHED.eveningPattern.length?SCHED.eveningPattern:['strength','off'];
 const STRENGTH_START=pdate(SCHED.eveningAlternationStart,new Date(2026,11,2));
 const BFR_KEY=(PLAN.bfr&&PLAN.bfr.replaces)||'standcalf';
+const BFR_KEYS=[].concat(BFR_KEY);
 /* A missed evening is moved, not lost: each date in prefs.missed pushes the strength / off-night alternation back one day from then on. */
 function missedList(){try{return Array.isArray(prefs.missed)?prefs.missed:[];}catch(e){return [];}}
 function eveOff(dt){return missedList().includes(keyOf(dt));}
@@ -1269,23 +1272,23 @@ function setMissed(k,on){const L=missedList().filter(x=>x!==k);if(on)L.push(k);p
 function sessKind(id){const S=SESS[id]||SESS.off;return {id,t:S.title,who:clinName(S.by),say:S.say||S.title};}
 function homeKind(){const d=day();return sessKind((d.homeN||0)<1?'morning':eveSlot(today));}
 function ankBases(){const d=day();
-  /* BFR is the standing calf raise on strength nights; without the cuff (back-off day, or skipped) the plain one comes back. */
+  /* BFR covers the seated and standing calf raises on strength nights; without the cuff (back-off day, or skipped) the plain ones come back. */
   const calfCovered=bfrPlanned()||d.bfr>0;
-  const id=(d.homeN||0)>=1?eveSlot(today):'morning';return okKeys((SESS[id]||SESS.off).exercises).filter(k=>!(calfCovered&&k===BFR_KEY));}
+  const id=(d.homeN||0)>=1?eveSlot(today):'morning';return okKeys((SESS[id]||SESS.off).exercises).filter(k=>!(calfCovered&&BFR_KEYS.includes(k)));}
 function ankLeft(d){const done=(d.ankleDone||[]);return ankBases().filter(k=>!done.includes(k)&&k!=='bootback');}
 function ankList(only){let bases=only?[only]:ankBases().filter(k=>!((day().ankleDone||[]).includes(k)));
   if(!only){const off=bases.filter(k=>!ANK_DEF.find(x=>x[0]===k)[7]);if(!off.length)bases=bases.filter(k=>k!=='bootback');}
   else if(only==='bootback')bases=[];
   return bases.flatMap(k=>ANK_KEYS[k]);}
-// BFR (Chris / Delfi style): seated calf raise 30/15/15/15 under cuff, cuff off 2 min, knee-bent PF isometric 4 sets under cuff.
+// BFR (Chris, Dec 18, Delfi): seated calf raise 4x8 with a 3 s hold under the cuff, cuff off 2 min, standing weighted calf raise 4x8 under the cuff.
 Object.assign(EX,{
- bcr30:{name:'BFR seated calf raise · 30 reps',reps:30,setup:25,setupCue:'Cuff as high on the thigh as it goes, 60 to 80 percent occlusion. Sit, heel on the book, no weight.',phases:[['up','Up',1.5,'Up onto the ball of the foot.'],['down','Down',1.5,'Down to the book.']],rest:0},
- bcr15a:{name:'BFR seated calf raise · 15 reps (2 of 4)',reps:15,setup:0,phases:[['up','Up',1.5,'Up.'],['down','Down',1.5,'Down.']],rest:0},
- bcr15b:{name:'BFR seated calf raise · 15 reps (3 of 4)',reps:15,setup:0,phases:[['up','Up',1.5,'Up.'],['down','Down',1.5,'Down.']],rest:0},
- bcr15c:{name:'BFR seated calf raise · 15 reps (4 of 4)',reps:15,setup:0,phases:[['up','Up',1.5,'Up.'],['down','Down',1.5,'Down.']],rest:0},
+ bcr30:{name:'BFR seated calf raise · set 1 of 4',reps:8,setup:25,setupCue:'Cuff as high on the thigh as it goes, 60 to 80 percent occlusion. Tindeq set up, seated. Push at 5 to 6 out of 10 and hold three seconds at the top.',phases:[['up','Up',1.5,'Up.'],['hold','Hold',3,'Hold three seconds.'],['down','Down',2,'Lower slowly.']],rest:0},
+ bcr15a:{name:'BFR seated calf raise · set 2 of 4',reps:8,setup:0,phases:[['up','Up',1.5,'Up.'],['hold','Hold',3,'Hold three seconds.'],['down','Down',2,'Lower slowly.']],rest:0},
+ bcr15b:{name:'BFR seated calf raise · set 3 of 4',reps:8,setup:0,phases:[['up','Up',1.5,'Up.'],['hold','Hold',3,'Hold three seconds.'],['down','Down',2,'Lower slowly.']],rest:0},
+ bcr15c:{name:'BFR seated calf raise · set 4 of 4',reps:8,setup:0,phases:[['up','Up',1.5,'Up.'],['hold','Hold',3,'Hold three seconds.'],['down','Down',2,'Lower slowly.']],rest:0},
  cuffdown:{name:'Cuff off',reps:1,setup:0,phases:[['rest','Cuff off',10,'Deflate all the way; cuff stays on the thigh. Subtalar mobilization while it\'s off.']],rest:0},
- cuffoff:{name:'Cuff off',reps:1,setup:0,phases:[['rest','Cuff off',90,'Deflate all the way; cuff stays on the thigh. Ninety seconds off.']],rest:0},
- bpi1:{name:'BFR standing calf raise · toes out · set 1 of 4',reps:8,setup:20,setupCue:'Cuff back up. Sneakers on. By the wall, feet hip-width, toes pointing outward. A hand weight in one hand, the other hand on the wall. Rise evenly on both feet, lower slowly.',phases:[['up','Up',1.5,'Rise evenly on both feet.'],['down','Down',2,'Lower slowly.']],rest:0},
+ cuffoff:{name:'Cuff off',reps:1,setup:0,phases:[['rest','Cuff off',120,'Deflate all the way; cuff stays on the thigh. Two minutes off.']],rest:0},
+ bpi1:{name:'BFR standing calf raise · weighted · set 1 of 4',reps:8,setup:20,setupCue:'Cuff back up. Sneakers on. By the wall, feet hip-width. Weight in one hand, the other hand on the wall. Heels go straight up and straight down.',phases:[['up','Up',1.5,'Rise evenly on both feet.'],['down','Down',2,'Lower slowly.']],rest:0},
  bpi2:{name:'BFR standing calf raise · set 2 of 4',reps:8,setup:0,phases:[['up','Up',1.5,'Up.'],['down','Down',2,'Lower slowly.']],rest:0},
  bpi3:{name:'BFR standing calf raise · set 3 of 4',reps:8,setup:0,phases:[['up','Up',1.5,'Up.'],['down','Down',2,'Lower slowly.']],rest:0},
  bpi4:{name:'BFR standing calf raise · set 4 of 4',reps:8,setup:0,phases:[['up','Up',1.5,'Last set.'],['down','Down',2,'Lower slowly.']],rest:0}});
@@ -1326,7 +1329,7 @@ function footSuperset(L){return pairSuperset(L,'tib','rdlbox');}
 function homeList(){return footSuperset(homeList0());}
 function homeList0(){const d=day();const left=homeLeft(d);
   if(!bfrPending())return left.flatMap(k=>ANK_KEYS[k]);
-  /* Chris: 30/15/15/15 seated under the cuff, cuff off 1 to 3 minutes, then the standing sets. BFR goes last, as the finisher. */
+  /* Chris: seated 4x8 under the cuff, cuff off 1 to 3 minutes, then the standing sets. BFR goes last, as the finisher. */
   const bfr=(d.bfrA?[]:['bcr30','srest','bcr15a','srest','bcr15b','srest','bcr15c','cuffoff']).concat(['bpi1','srest','bpi2','srest','bpi3','srest','bpi4','deflatex']);
   if((d.homeN||0)>=2)return bfr; /* strength round already credited: just finish the cuff work */
   return left.flatMap(k=>ANK_KEYS[k]).concat(bfr);}
@@ -1511,13 +1514,16 @@ function breathCue(st,left){ // 4 in, 6 out, repeating through the hold
   if(st.kind!=='hold'||st.secs<20){$('tBreath').textContent='';ringEl.classList.remove('breathe');return;}
   ringEl.classList.add('breathe'); const t=(st.secs-left)%10; $('tBreath').textContent=t<4?'breathe in':'breathe out';}
 function build(withPress,withRoutine,mode,forced){const B=build0(withPress,withRoutine,mode,forced);try{if(mode==='home'&&!(forced&&forced.length)&&B&&B.steps&&B.steps[0]&&B.steps[0].kind==='setup'&&B.steps[0].cue)B.steps[0].cue=homeKind().say+'. '+B.steps[0].cue;}catch(e){}return B;}
+/* Chris, Dec 18: work to 1 to 2 reps in reserve; reps are a floor, not a cap. */
+const RIR_BASE=new Set(['rdlbox','wallcalf','tib','ecc','wcalf','standcalf']);
 function build0(withPress,withRoutine,mode,forced){ if(withRoutine===undefined)withRoutine=true;
   let list; if(forced&&forced.length)list=forced; else if(mode==='home')list=homeList(); else if(mode==='gym')list=gymLeft(day()).flatMap(k=>ANK_KEYS[k]); else if(mode&&mode.startsWith('snack:')){const L=(ANK_FULL[mode.slice(6)]||ANK_KEYS[mode.slice(6)]).slice();const i=L.indexOf('pfdome');if(i>0)L.splice(i-1,3,'pfrest2');list=L;} else if(mode==='ankle')list=ankList(); else if(mode&&mode.startsWith('ankle:'))list=ankList(mode.slice(6)); else if(mode==='bfrpress')list=BFR_PRESS.concat(withRoutine?ROUTINE:[]); else if(mode==='bfrquad')list=BFR_QUAD; else if(mode==='foot')list=ankList(); else if(mode==='imagery')list=['imagery']; else if(mode==='map')list=MAP_LIST.slice(); else if(mode==='hips')list=HIPS.slice(); else if(mode==='fin')list=FIN.slice(); else list=homeList();
   const steps=[];
   list.forEach((k,ei)=>{const e=EX[k];if(!e)return;
     const H=t=>t&&t.replace('{HINGE}',bootFor(today).cur.deg+'°');
     if(e.setup>0)steps.push({ex:k,ei,kind:'setup',label:'Get set',secs:e.setup,cue:H(e.setupCue),rep:0});
-    for(let r=0;r<e.reps;r++){e.phases.forEach(p=>steps.push({ex:k,ei,kind:p[0],label:p[1],secs:p[2],cue:H(p[3]),rep:r}));
+    const rir=e.reps>1&&(RIR_BASE.has(e.base||k)||/^(bcr|bpi)/.test(k));
+    for(let r=0;r<e.reps;r++){e.phases.forEach((p,pi)=>steps.push({ex:k,ei,kind:p[0],label:p[1],secs:p[2],cue:H(p[3])+(rir&&r===e.reps-1&&pi===e.phases.length-1?' More than two left in the tank? Keep going.':''),rep:r}));
       if(e.rest&&r<e.reps-1)steps.push({ex:k,ei,kind:'rest',label:'Rest',secs:e.rest,cue:e.restCue,rep:r,long:true});}
     steps.push({ex:k,ei,kind:'mark',rep:e.reps});});
   if(!steps.length)steps.push({ex:'deflate',ei:0,kind:'mark',rep:1});
@@ -2148,7 +2154,7 @@ function _renderNow(){
   const pressTime=isoN===1?h>=17:isoN===2?(isoK===0?h>=11:h>=17):(isoK===0?h>=7:isoK===1?h>=14:h>=19);
   const bfrToday=bfrDay(today)&&!(d.bfr>0)&&v!=='back'&&(h>=17||isoTarget()===1);
   if(isoLeft>0&&pressTime){
-    if(bfrToday){txt.textContent='BFR night. Cuff on, then 30/15/15/15 light calf squeezes in the boot, about 9 minutes with the deflate step. This counts as tonight\'s press slot.';btn('Start BFR calf',()=>startSession(true,false,'bfrpress'),true);btn('Plain calf press instead',()=>startSession(true,false));}
+    if(bfrToday){txt.textContent='BFR night. Cuff on, then seated and standing calf raises, 4 × 8 each. This counts as tonight\'s press slot.';btn('Start BFR calf',()=>startSession(true,false,'bfrpress'),true);btn('Plain calf press instead',()=>startSession(true,false));}
     else{txt.textContent=(v==='back'?'Easy day: one press session only, no cuff. ':'')+'Time for the calf press. 4 × 30 s, about 12 minutes, fully guided.'+(isoN===3?' Third one tonight only if the afternoon one was before 3.':'');btn('Start calf press',()=>startSession(true,false),true);}
     return;}
   const extras=()=>{if(!d.foot&&h<23)btn('Chris’s program',()=>startSession(false,false,'ankle'));};

@@ -14,13 +14,13 @@ const q=`()=>{const d=__t.day();d.morning={swell:'same',inc:'clean',pain:'none'}
 let r=await run('2026-12-02T08:30:00',eval(q+'}'));console.log('AM',r.mins,r.list.join(' | '));console.log('  card:',r.card);
 ok(has(r,'clock reach')&&!has(r,'march')&&has(r,'Scar')&&has(r,'Midfoot')&&has(r,'Cuboid')&&has(r,'lateral glide')&&has(r,'P>A')&&!has(r,'BFR')&&!has(r,'Seated calf'),'morning is mobility only');
 r=await run('2026-12-02T20:00:00',eval(q+'d.homeN=1;d.ankle=1;}'));console.log('STRENGTH PM',r.mins,r.list.join(' | '));console.log('  card:',r.card);
-ok(has(r,'Band eversion')&&has(r,'weighted')&&has(r,'RDL')&&has(r,'feet on the wall')&&has(r,'hand-offs')&&has(r,'Tibialis')&&has(r,'weight shift')&&has(r,'BFR seated')&&has(r,'BFR standing')&&!has(r,'standing, toes out')&&!has(r,'Scar'),'strength night with BFR');
-ok(r.list.findIndex(n=>n.includes('BFR seated'))>r.list.findIndex(n=>n.includes('weight shift')),'BFR last');
+ok(has(r,'RDL')&&has(r,'feet on the wall')&&has(r,'hand-offs')&&has(r,'Tibialis')&&has(r,'slow lowering')&&has(r,'Tip-toe')&&has(r,'BFR seated')&&has(r,'BFR standing')&&!has(r,'Calf raise · standing, weighted')&&!has(r,'Tindeq ·')&&!has(r,'Scar'),'strength night with BFR');
+ok(r.list.findIndex(n=>n.includes('BFR seated'))>r.list.findIndex(n=>n.includes('Tip-toe')),'BFR last');
 r=await run('2026-12-03T20:00:00',eval(q+'d.homeN=1;d.ankle=1;}'));console.log('OFF PM',r.mins,r.list.join(' | '));console.log('  card:',r.card);
 ok(!has(r,'BFR')&&!has(r,'Band')&&has(r,'Plantarflexion isometric')&&has(r,'Inversion isometric')&&has(r,'clock reach')&&has(r,'step-down')&&has(r,'Heel raise on a step')&&!has(r,'march')&&!has(r,'90/90')&&/Off night/.test(r.card),'off night: David\'s isometrics and step work');
 r=await run('2026-12-04T20:00:00',eval(q+'d.homeN=1;d.ankle=1;}'));ok(has(r,'BFR seated'),'Dec 4 is a strength night');
 r=await run('2026-12-04T20:00:00',eval(`()=>{const d=__t.day();d.morning={swell:'same',inc:'clean',pain:'mild'};d.homeN=1;d.ankle=1;}`));ok(has(r,'BFR seated'),'hold morning keeps BFR');
-r=await run('2026-12-04T20:00:00',eval(q+'d.homeN=1;d.ankle=1;d.bfrSkip=1;}'));console.log('SKIP BFR',r.list.join(' | '));ok(!has(r,'BFR')&&has(r,'standing, toes out'),'BFR skipped: plain standing calf raise back in');
+r=await run('2026-12-04T20:00:00',eval(q+'d.homeN=1;d.ankle=1;d.bfrSkip=1;}'));console.log('SKIP BFR',r.list.join(' | '));ok(!has(r,'BFR')&&has(r,'standing, weighted')&&has(r,'Seated calf raise · Tindeq'),'BFR skipped: plain seated and standing calf raises back in');
 r=await run('2026-12-04T21:00:00',eval(q+'d.homeN=2;d.ankle=2;d.bfrA=1;}'));console.log('BFR LEFT',r.list.join(' | '));console.log('  card:',r.card);ok(has(r,'BFR standing')&&!has(r,'BFR seated')&&!has(r,'Band'),'round credited, cuff work cut short: only the standing sets');
 {const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date('2026-12-03T08:30:00')});await p.goto('file:///home/claude/achilles-app/test/out/index.html');await p.waitForTimeout(1200);
   await p.evaluate(()=>{const d=__t.day();d.morning={swell:'same',inc:'clean',pain:'none'};__t.start(false,false,'home');});await p.waitForTimeout(600);

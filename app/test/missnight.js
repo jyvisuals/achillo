@@ -14,7 +14,7 @@ await click(p,"Can't tonight");await p.waitForTimeout(300);c=await card(p);conso
 ok(/Tonight is off/.test(c)&&/Undo/.test(c)&&!/Start strength/.test(c),'tonight marked off');await p.close();
 // Dec 17 would have been an off night; now it is the strength night
 p=await open('2026-12-17T21:00:00',q);c=await card(p);console.log('17:',c.slice(0,120));ok(/Strength night/.test(c),'strength slid to the 17th');
-await click(p,'Start strength night · Chris');await p.waitForTimeout(500);let n=await names(p);ok(/Band eversion/.test(n)&&/BFR seated/.test(n),'17th runs strength with BFR');
+await click(p,'Start strength night · Chris');await p.waitForTimeout(500);let n=await names(p);ok(/RDL/.test(n)&&/BFR seated/.test(n),'17th runs strength with BFR');
 const head=await p.evaluate(()=>document.getElementById('isoh').textContent);const cue=await p.evaluate(()=>__t.sess.steps[0].cue);console.log('header:',head,'| first cue:',cue.slice(0,40));
 ok(/Strength night · Chris/.test(head)&&/^Strength night\. /.test(cue),'session header and first spoken cue say which session');await p.close();
 p=await open('2026-12-18T21:00:00',q);c=await card(p);ok(/Off night/.test(c)&&/Start off night · David/.test(c),'18th is the off night');await p.close();

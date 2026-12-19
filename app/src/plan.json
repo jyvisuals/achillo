@@ -1,6 +1,5 @@
 {
   "_readme": "Everything here is the program, not the app. Edit, then run node build.js. Dates are YYYY-MM-DD. Exercise keys are listed in PLAN.md.",
-
   "patient": {
     "name": "Jon",
     "side": "Left",
@@ -11,41 +10,108 @@
     "clinicPhone": "919-276-8470",
     "afterHoursPhone": "919-684-8111"
   },
-
   "clinicians": {
-    "chris": { "name": "Chris", "role": "Online coach, Achilles Rebuild" },
-    "david": { "name": "David", "role": "PT, UNC Physical Therapy" }
+    "chris": {
+      "name": "Chris",
+      "role": "Online coach, Achilles Rebuild"
+    },
+    "david": {
+      "name": "David",
+      "role": "PT, UNC Physical Therapy"
+    }
   },
-
   "schedule": {
     "eveningAlternationStart": "2026-12-02",
-    "eveningPattern": ["strength", "off"],
+    "eveningPattern": [
+      "strength",
+      "off"
+    ],
     "eveningReminder": "20:00",
     "morningReminder": "07:55"
   },
-
   "sessions": {
-    "morning":  { "title": "Morning mobility", "by": "chris", "say": "Morning mobility",
-                  "exercises": ["pump", "scar", "dance", "subtalar", "midfoot", "cuboid", "kneewall", "dfglide", "pfpa", "balance"] },
-    "strength": { "title": "Strength night", "by": "chris", "say": "Strength night", "bfr": true,
-                  "exercises": ["bandsup", "wcalf", "rdlbox", "tib", "wallcalf", "kbhand", "cshift", "standcalf"] },
-    "off":      { "title": "Off night", "by": "david", "say": "Off night. Isometrics and step work",
-                  "exercises": ["pfwall", "invwall", "balance", "stepdown", "stepheel"] }
+    "morning": {
+      "title": "Morning mobility",
+      "by": "chris",
+      "say": "Morning mobility",
+      "exercises": [
+        "pump",
+        "scar",
+        "dance",
+        "subtalar",
+        "midfoot",
+        "cuboid",
+        "kneewall",
+        "dfglide",
+        "pfpa",
+        "balance"
+      ]
+    },
+    "strength": {
+      "title": "Strength night",
+      "by": "chris",
+      "say": "Strength night. Work to one or two reps in reserve",
+      "bfr": true,
+      "exercises": [
+        "wcalf",
+        "rdlbox",
+        "wallcalf",
+        "kbhand",
+        "standcalf",
+        "tib",
+        "ecc",
+        "tiptoe"
+      ]
+    },
+    "off": {
+      "title": "Off night",
+      "by": "david",
+      "say": "Off night. Isometrics and step work",
+      "exercises": [
+        "pfwall",
+        "invwall",
+        "balance",
+        "stepdown",
+        "stepheel"
+      ]
+    }
   },
-
   "bfr": {
-    "replaces": "standcalf",
-    "seated": [30, 15, 15, 15],
+    "replaces": [
+      "wcalf",
+      "standcalf"
+    ],
+    "seatedSets": 4,
+    "seatedReps": 8,
     "standingSets": 4,
     "standingReps": 8
   },
-
   "dose": {
     "_help": "Override any exercise: sets, reps, or seconds for a phase (up, hold, down, rest). Leave out what you don't change.",
-    "kneewall": { "reps": 15, "hold": 5 },
-    "wcalf":    { "sets": 3, "reps": 8, "hold": 3 },
-    "stepdown": { "sets": 3, "reps": 8 },
-    "stepheel": { "reps": 10, "hold": 10 },
-    "invwall":  { "sets": 5, "hold": 45 }
+    "kneewall": {
+      "reps": 15,
+      "hold": 5
+    },
+    "wcalf": {
+      "sets": 3,
+      "reps": 8,
+      "hold": 3
+    },
+    "stepdown": {
+      "sets": 3,
+      "reps": 8
+    },
+    "stepheel": {
+      "reps": 10,
+      "hold": 10
+    },
+    "invwall": {
+      "sets": 5,
+      "hold": 45
+    },
+    "tib": {
+      "sets": 3,
+      "reps": 8
+    }
   }
 }
