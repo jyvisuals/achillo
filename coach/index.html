@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Achilló coach</title>
+<style>
+:root{--g:#14392e;--a:#17654b;--bg:#f2f5ef;--card:#fff;--ink:#142b23;--mut:#4b6158;--line:#dbe4db;--tint:#e2f0e6;--warn:#8c4a10;--wt:#fdeed8}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Helvetica Neue",Arial,sans-serif}
+nav{background:var(--g);color:#fff;display:flex;gap:4px;align-items:center;padding:10px max(16px,calc((100vw - 1160px)/2));flex-wrap:wrap}nav b{font-size:21px;margin-right:14px}nav a{color:#fff;text-decoration:none;padding:9px 12px;border-radius:8px}nav a.on{background:#ffffff24}nav button{margin-left:auto;background:none;color:#fff;border-color:#ffffff55}
+main{max-width:1160px;margin:0 auto;padding:22px 16px 140px}h1{font-size:30px;line-height:1.15;margin:0}h2{font-size:19px;margin:0}h3{font-size:16.5px;margin:0}p{margin:6px 0}small,.mut{color:var(--mut);font-size:14px}
+button,.btn{font:600 15px/1.2 inherit;font-family:inherit;min-height:42px;padding:9px 14px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);cursor:pointer}button:hover{border-color:var(--a)}button:disabled{opacity:.45;cursor:default}button.p{background:var(--a);border-color:var(--a);color:#fff}button.l{background:none;border-color:transparent;color:var(--a);padding-inline:8px}button.d{color:#98321f}:focus-visible{outline:3px solid #4a9a7c;outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.push{margin-left:auto}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}.tag{background:var(--tint);color:var(--a);border-radius:6px;padding:3px 8px;font-size:13px;font-weight:600}.tag.w{background:var(--wt);color:var(--warn)}
+label{display:block;font-size:14px;color:var(--mut);font-weight:600}input,select,textarea{font:16px inherit;font-family:inherit;width:100%;padding:9px 11px;border:1px solid #c2cfc4;border-radius:8px;background:#fff;color:var(--ink);margin-top:4px}input[type=checkbox]{width:20px;height:20px;margin:0}
+.f{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));margin:12px 0}
+.cl{display:grid;grid-template-columns:1.4fr 1.5fr 1fr 1fr;gap:16px;padding:15px 4px;border-top:1px solid var(--line);text-decoration:none;color:inherit;align-items:start}.cl:first-child{border:0}.cl:hover b{color:var(--a)}.cl b{font-size:18px}.cl span,.cl small{display:block}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:18px 0 4px}.tabs button{border:0;background:none;border-radius:0;border-bottom:3px solid transparent}.tabs [aria-selected=true]{border-color:var(--a);color:var(--a)}
+.ex{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:26px 1fr auto;gap:4px 10px;align-items:start}.ex.g{border-left:4px solid #7fb79d;padding-left:10px;background:#f5faf6}.ex .n{color:var(--mut);font-variant-numeric:tabular-nums}.ex button{min-height:38px;padding:6px 10px;font-size:14px}.own{color:var(--warn);font-size:13px;font-weight:600}
+.ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.ph>div{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 14px}.ph .now{background:var(--tint);border-color:#7fb79d}
+.wk{display:grid;grid-template-columns:120px 1fr 80px;gap:12px;align-items:center;padding:6px 0}.wk i{height:20px;background:#e6ece5;border-radius:6px;overflow:hidden;display:block}.wk u{display:block;height:100%;background:var(--a)}.wk b{text-align:right}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px max(16px,calc((100vw - 1160px)/2));display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 -6px 20px #0001}
+dialog{border:0;border-radius:14px;padding:22px;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink)}dialog::backdrop{background:#0b1f18a0}.err{color:#98321f;font-weight:600;min-height:0}ul{padding-left:20px;margin:8px 0}summary{cursor:pointer;padding:8px 0}
+.set{display:inline-block;border-radius:6px;padding:2px 8px;margin:2px 4px 2px 0;font-size:13.5px;background:var(--tint);color:var(--a)}.set.skipped,.set.not_reached{background:var(--wt);color:var(--warn)}.set.already_done{background:#e4ebf8;color:#2f4b86}
+.pick{max-height:46vh;overflow:auto;margin-top:10px}.pick button{display:block;width:100%;text-align:left;margin:6px 0}.days{display:flex;gap:6px;flex-wrap:wrap}.days label{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;gap:6px;align-items:center;color:var(--ink)}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:11px 18px;border-radius:10px;z-index:9}
+@media(max-width:760px){.cl{grid-template-columns:1fr 1fr}.ex{grid-template-columns:22px 1fr}.ex .row{grid-column:2}.wk{grid-template-columns:92px 1fr 64px;font-size:14px}h1{font-size:26px}nav b{margin-right:4px}nav a{padding:9px 8px}}
+</style></head><body>
+<nav id="nav" hidden><b>Achilló</b><a href="#clients">Patients</a><a href="#templates">Templates</a><a href="#library">Exercises</a><button id="out">Sign out</button></nav>
+<main id="app"></main><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script src="config.js"></script><script src="program.js"></script><script src="api.js"></script><script src="app.js"></script>
+</body></html>

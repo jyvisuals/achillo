@@ -1,0 +1,22 @@
+// What the watch is sent and what it can start in coached mode, rotating nights, and that personal reminders are cleared.
+const {up}=require('../dev/local.js'),{execFileSync}=require('child_process'),path=require('path'),assert=require('assert'),{randomUUID}=require('crypto');
+const {chromium}=require(process.env.PLAYWRIGHT||'/home/claude/.npm-global/lib/node_modules/@playwright/mcp/node_modules/playwright');const R=path.join(__dirname,'../..');
+(async()=>{const s=await up({port:54351,www:{app:R+'/app/test/out'}});const env=Object.assign({},process.env,{COACH_URL:s.url,COACH_KEY:s.ANON});execFileSync('node',['build.js'],{cwd:R+'/app',env,stdio:'pipe'});execFileSync('node',['test/build-test.js'],{cwd:R+'/app',env,stdio:'pipe'});
+ for(const f of ['program.js','api.js','coached.js'])require('fs').copyFileSync(R+'/app/www/'+f,R+'/app/test/out/'+f);
+ const b=await chromium.launch({executablePath:process.env.CHROMIUM||'/opt/pw-browsers/chromium'});try{
+  await s.coach('c@example.test','fake-password','Test Coach');const post=async(p,t,x)=>{const r=await fetch(s.url+p,{method:'POST',headers:{'content-type':'application/json',apikey:s.ANON,authorization:'Bearer '+(t||s.ANON)},body:JSON.stringify(x||{})});const j=await r.text();if(!r.ok)throw new Error(j);return j?JSON.parse(j):null;};
+  const t=(await post('/auth/v1/token?grant_type=password',null,{email:'c@example.test',password:'fake-password'})).access_token,rpc=(f,a)=>post('/rest/v1/rpc/'+f,t,a);
+  const id=await rpc('save_client',{item:{name:'Fake Sam'}});const it=n=>({id:randomUUID(),name:n,sets:2,count:2,measure:'reps',up:1,lower:1,rest:2,side:'both'});const C=require('../../shared/program.js');const today=C.localDay();
+  await rpc('publish',{programs:[{client_id:id,base:0,effective_on:today,body:{instructions:'',rotation:{start:today,length:2},sessions:[{id:randomUUID(),name:'Strength',schedule:{type:'rotate',pos:0},items:[it('Raise')]},{id:randomUUID(),name:'Easy night',schedule:{type:'rotate',pos:1},items:[it('Reach')]}]}}]});const code=await rpc('create_invite',{client:id});
+  const p=await(await b.newContext({viewport:{width:390,height:844}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.addInitScript(()=>{window.__w=[];addEventListener('ach:watch',e=>__w.push(JSON.parse(e.detail.json)));window.__st=[];addEventListener('ach:state',e=>__st.push(e.detail.coached));});
+  await p.goto(s.url+'/app/');await p.waitForTimeout(900);await p.click('#tabbar [data-tab=settings]');await p.fill('#cxCode',code);await p.click('#cxGo');await p.locator('.cxhead h1').waitFor();await p.waitForTimeout(400);
+  let m=await p.evaluate(()=>__w.filter(x=>x.type==='menu').at(-1));assert.deepEqual([m.coached,m.round],[true,'Strength']);await p.evaluate(()=>dispatchEvent(new Event('ach:state?')));assert.equal(await p.evaluate(()=>__st.at(-1)),true);
+  const cmd=c=>p.evaluate(c=>dispatchEvent(new CustomEvent('ach:remote',{detail:Object.assign({from:'watch'},c)})),c);
+  await cmd({cmd:'start',mode:'home'});await p.waitForTimeout(500);const plan=await p.evaluate(()=>__w.filter(x=>x.type==='plan').at(-1));assert.equal(plan.title,'Strength');assert.deepEqual(plan.ex[0],['Raise',2,1,2,0]);assert.equal(plan.ex[1][4],1);
+  await cmd({cmd:'end'});await p.waitForTimeout(2200);assert.equal(await p.evaluate(()=>__cx.box.length),0);                                      // nothing done, nothing recorded
+  await cmd({cmd:'start',mode:'home'});await p.waitForTimeout(300);const total=plan.steps.reduce((a,x)=>a+x[1],0);await p.evaluate(t=>dispatchEvent(new CustomEvent('ach:remote',{detail:{from:'watch',cmd:'sync',pos:t,at:Date.now()}})),total+1);await p.locator('h1',{hasText:'Session done'}).waitFor();   // finished on the wrist while the phone slept
+  assert.deepEqual(await p.evaluate(()=>__cx.box[0].sets.map(x=>x.status)),['done','done']);await p.click('[data-save]');await p.getByText('Done today').waitFor();m=await p.evaluate(()=>{__cx.sync();return null;});await p.waitForTimeout(400);
+  assert.equal(await p.getByText('Tomorrow: Easy night').count(),1);
+  // the night after "can't tonight": the missed session comes round again
+  const p2v=await p.evaluate(()=>{const P=__cx.program;return P.versions[0].body;});assert.deepEqual(C.due(p2v,C.addDays(today,1),[{session_id:p2v.sessions[0].id,day:today,status:'missed'}]).map(x=>x.session.name),['Strength']);
+  assert.deepEqual(errs,[]);console.log('watch ok');}catch(e){console.error(e.message.slice(0,1200));process.exitCode=1;}finally{await b.close();s.down();}})();

@@ -194,6 +194,17 @@ struct StartView: View {
                 } else {
                     Text("Achilló").font(.headline)
                 }
+                if m.coached {
+                    if m.roundName.isEmpty {
+                        Text("Nothing left today").font(.footnote).foregroundColor(muted)
+                    } else {
+                        Button { m.start("home") } label: {
+                            Text(m.roundName).font(.system(size: 16, weight: .bold)).frame(maxWidth: .infinity).lineLimit(2)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(teal)
+                    }
+                } else {
                 if m.snackDue {
                     Button { m.start("snack") } label: {
                         Text(m.snackName.isEmpty ? "Quick one" : "Quick one · \(m.snackName)").font(.system(size: 15, weight: .bold)).frame(maxWidth: .infinity).lineLimit(2)
@@ -216,6 +227,7 @@ struct StartView: View {
                     if !m.snackNext.isEmpty {
                         Text("Next at \(m.snackNext)").font(.footnote).foregroundColor(muted)
                     }
+                }
                 }
                 Button { m.cycleStrength() } label: {
                     Text("Taps: " + ["Normal", "Strong", "Max"][min(2, max(0, m.strength))]).font(.system(size: 14, weight: .semibold)).frame(maxWidth: .infinity)

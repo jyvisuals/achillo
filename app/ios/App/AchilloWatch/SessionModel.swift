@@ -50,6 +50,8 @@ final class SessionModel: NSObject, ObservableObject {
         didSet { UserDefaults.standard.set(snackName, forKey: "snackName") }
     }
     @Published var snackDue: Bool = false
+    @Published var coached: Bool = false       // following a coach's program: one button, no quick ones
+    @Published var roundName: String = ""      // the next session in that program; empty when today is done
     @Published var snackNext: String = ""   // "2:00 PM" when the next quick one isn't due yet
 
     private(set) var steps: [WStep] = []
@@ -324,7 +326,8 @@ final class SessionModel: NSObject, ObservableObject {
         let type = d["type"] as? String ?? ""
         if type == "end" { if active { finish(complete: (d["complete"] as? Bool) ?? false) }; return }
         queuedCmds = 0
-        if type == "menu" { snackName = d["snack"] as? String ?? ""; snackDue = (d["due"] as? Bool) ?? false; snackNext = d["next"] as? String ?? ""; return }
+        if type == "menu" { snackName = d["snack"] as? String ?? ""; snackDue = (d["due"] as? Bool) ?? false; snackNext = d["next"] as? String ?? ""
+            coached = (d["coached"] as? Bool) ?? false; roundName = d["round"] as? String ?? ""; return }
         guard type == "plan" else { return }
         let at = Date(timeIntervalSince1970: num(d["at"]) / 1000)
         if let st = d["steps"] as? [[Any]] {

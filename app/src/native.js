@@ -201,6 +201,9 @@ async function reschedule(reason) {
   if (!native) return;
   const st = await askState();
   if (!st) { log('no state; skip schedule'); return; }
+  if (st.coached) { // coached mode: none of the personal reminders apply
+    const p0 = await LocalNotifications.getPending(); if (p0.notifications.length) await LocalNotifications.cancel({ notifications: p0.notifications.map((n) => ({ id: n.id })) });
+    log('coached: reminders cleared'); return; }
   const perm = await LocalNotifications.checkPermissions();
   if (perm.display !== 'granted') { const r = await LocalNotifications.requestPermissions(); if (r.display !== 'granted') { log('notifications not allowed'); return; } }
 
@@ -268,6 +271,11 @@ async function reschedule(reason) {
 let tmr = null;
 const scheduleSoon = (why) => { clearTimeout(tmr); tmr = setTimeout(() => reschedule(why).catch((e) => log('schedule failed', e)), 1500); };
 
+// ---- coached results waiting to send, mirrored to a file in case web storage is cleared ----
+if (native) window.__cxFile = {
+  save: (path, data) => Filesystem.writeFile({ path, data, directory: Directory.Data, encoding: Encoding.UTF8 }),
+  load: (path) => Filesystem.readFile({ path, directory: Directory.Data, encoding: Encoding.UTF8 }).then((r) => r.data),
+};
 // ---- share diagnostics ----
 window.__shareDiag = async (text) => {
   try { const f = await Filesystem.writeFile({ path: 'achillo-diagnostics.txt', data: text, directory: Directory.Cache, encoding: Encoding.UTF8 });
