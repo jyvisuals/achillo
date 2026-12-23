@@ -155,9 +155,6 @@ if (Capacitor.isNativePlatform()) {
 const native = Capacitor.isNativePlatform();
 const log = (...a) => { console.log('[native]', ...a); try { window.__dbg && window.__dbg('native: ' + a.map((x) => (x && x.message) ? x.message : (typeof x === 'object' ? JSON.stringify(x) : String(x))).join(' ')); } catch (e) {} };
 
-// ---- hinge ladder (mirrors the page) ----
-const LADDER = [['2026-10-16', 25], ['2026-10-18', 20], ['2026-10-21', 15], ['2026-10-24', 10], ['2026-10-27', 5], ['2026-10-30', 0]];
-const VISIT = { day: '2026-10-30', h: 12, m: 15, body: 'Duke at 1:15 today. Tap Share log before you go in.' };
 const keyOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const at = (dayKey, h, m = 0) => { const [y, mo, d] = dayKey.split('-').map(Number); return new Date(y, mo - 1, d, h, m, 0, 0); };
 const addDays = (dayKey, n) => { const t = at(dayKey, 12); t.setDate(t.getDate() + n); return keyOf(t); };
@@ -227,11 +224,6 @@ async function reschedule(reason) {
     if (rounds === 0 && !(isToday && st.checked))
       note(L, at(dk, mH, mM), 'Morning check', 'Then morning mobility.', 'round');
 
-    // Hinge day
-    const h = LADDER.find((x) => x[0] === dk);
-    if (h && !(isToday && st.hingeSet === h[1]))
-      note(L, new Date(at(dk, mH, mM).getTime() + 10 * 60000), `Hinge day: ${h[1]}°`, 'Down one notch if this morning is quiet. If it\'s grumpy, hold a day or two.', 'hinge');
-
     // Quick ones: one set, hourly, between rounds (today + tomorrow only; iOS caps pending notifications)
     if (i < 2) {
       let t;
@@ -256,8 +248,6 @@ async function reschedule(reason) {
     }
     // Imagery
     if (false) note(L, at(dk, iH, iM), 'Evening imagery', 'Five minutes, eyes closed, voice-led.', 'imagery');
-    // Visit
-    if (dk === VISIT.day) note(L, at(dk, VISIT.h, VISIT.m), 'Duke follow-up', VISIT.body, 'open');
   }
 
   while (L.length > 56) { let j = -1; for (let i = L.length - 1; i >= 0; i--) if (L[i].extra && L[i].extra.kind === 'snack') { j = i; break; } if (j < 0) break; L.splice(j, 1); }

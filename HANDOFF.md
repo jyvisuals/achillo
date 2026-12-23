@@ -77,3 +77,4 @@ The version is frozen at `1.2.119` in `ci_post_clone.sh`, so external testers on
 - `ach:undo` holds the last session's before/after counters for the Undo on Today. `SESS_FIELDS` lists what undo may touch.
 - Bookends (morning prompts, delights, readings) was removed from the app. Old entries stay in `day.be` and still export.
 - `node test/finish.js` covers it on fake data; shots land in `test/out/fin/`.
+- Dec 23: the visit report, weight ceiling, hinge dial and ladder, aspirin, calf-press prompts, week-by-week plan and first-six-weeks charts are gone from the app. Their old fields (`iso`, `hingeSet`, `aspirin`, `health`, `settings.bodyWeight`) stay in storage, merge and export. `ANKLE_LIMIT` ('0°') feeds the `{HINGE}` cues.

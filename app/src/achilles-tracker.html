@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: one phone-first column. A dark pine hero with the 42-day strip, then a tinted "right now" card, then the gauges (weight, hinge), the session, checklist, morning check; map and log fold away. */
+/* Layout: one phone-first column. A dark pine hero, then a tinted "right now" card, the session, checklist, morning check; map and log fold away. */
 :root{
   --bg:#e7ebe5; --surface:#f8f9f6; --sunk:#dde3da; --line:#c7cfc3; --tint:#e3ebe4;
   --ink:#15241f; --muted:#5b6a63; --accent:#1d5c4f; --accent-ink:#ffffff;
@@ -54,30 +54,10 @@ header.hero .eyebrow{color:var(--hero-muted)}
 .daymeta{text-align:right;display:flex;flex-direction:column;gap:2px}
 .daymeta .date{font-family:var(--display);font-weight:600;font-size:16px}
 .daymeta .phase{font-size:12px;color:var(--hero-muted)}
-.strip{display:grid;grid-template-columns:repeat(42,1fr);gap:2px;align-items:end;height:16px}
-.strip i{display:block;height:6px;border-radius:2px;background:rgba(255,255,255,.14)}
-.strip i.past{background:var(--hero-muted)}
-.strip i.w1,.strip i.w2{--c:#c9b36a}.strip i.w3{--c:#e2a04a}.strip i.w4,.strip i.w5,.strip i.w6{--c:#7fcfb4}
-.strip i.past{background:var(--c)}
-.strip i.visit{height:10px}
-.strip i.past.none{opacity:.35}.strip i.past.half{opacity:.7}.strip i.full{box-shadow:inset 0 -2px 0 rgba(255,255,255,.55)}
-.strip i.today{height:16px;background:#fff;box-shadow:0 0 0 2px var(--hero)}
-.striplabels{position:relative;height:14px;font-size:11px;color:var(--hero-muted);margin-top:-6px}
-.striplabels span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
-.striplabels span:first-child{transform:none}.striplabels span:last-child{transform:translateX(-100%)}
 .status{font-size:12px;color:var(--hero-muted)}
 /* right now */
 .now{background:var(--tint);border-color:transparent}
 .now h2{font-size:20px}
-/* gauges */
-.wbrow{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
-.big{font-family:var(--display);font-weight:800;font-size:40px;line-height:1;color:var(--accent);letter-spacing:-.03em}
-.gauge{position:relative;height:10px;border-radius:7px;background:var(--sunk);overflow:visible;margin-top:6px}
-.gauge>span{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--hold)))}
-.gauge .tick{position:absolute;top:-3px;width:2px;height:16px;background:var(--line)}
-.gauge .tick::after{content:attr(data-l);position:absolute;top:17px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.gaugewrap{padding-bottom:18px}
-.dial{width:92px;height:60px}
 label.field{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
 input[type=number]{width:88px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 textarea{width:100%;min-height:48px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
@@ -98,15 +78,7 @@ textarea{width:100%;min-height:48px;padding:10px;border:1px solid var(--line);bo
 #sName{overflow-wrap:anywhere;font-size:clamp(17px,5.2vw,22px)!important;line-height:1.2}
 .focus .ankpick{display:none}
 .trend{margin:6px 0 14px}.trend h4{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em}.trend svg{width:100%;height:auto;display:block;overflow:visible}.trend .tl{font-size:10px;fill:var(--muted);font-family:var(--body)}.trend .tv{font-size:10.5px;fill:var(--ink);font-family:var(--body);font-weight:600}.trend .grid{stroke:var(--line);stroke-width:1}.trend .plan{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:3 4}.trend .line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}.trend .bar{fill:var(--accent);opacity:.85}.trend .bar.b{fill:var(--hold)}.trend .ms{stroke:var(--surface);stroke-width:2}.trend .lg{font-size:10.5px;fill:var(--muted);font-family:var(--body)}
-.notch{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:4px 0 12px;border-radius:14px;background:color-mix(in srgb,var(--hold) 16%,var(--surface));border:1.5px solid color-mix(in srgb,var(--hold) 60%,transparent);animation:notchIn .6s cubic-bezier(.2,1,.3,1) both}
-.notch .deg{font-family:var(--display);font-weight:800;font-size:34px;line-height:1;letter-spacing:-.02em;color:var(--hold);white-space:nowrap}
-.notch .deg small{font-size:16px;font-weight:600;opacity:.65;margin:0 4px}
-.notch .t{font-weight:700;font-size:15px}.notch .d{font-size:13px;color:var(--muted);margin-top:2px}
-.notch button{margin-top:8px;background:var(--hold);color:#fff;border-color:transparent}
-.notch.done{background:color-mix(in srgb,var(--ok) 12%,var(--surface));border-color:color-mix(in srgb,var(--ok) 45%,transparent);animation:none}.notch.done .deg{color:var(--ok)}
 @keyframes notchIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.notch{animation:none}}
-.strip i.nd{box-shadow:0 -3px 0 0 var(--hold)}
 .envnote{font-size:12.5px;line-height:1.35;padding:8px 10px;border-radius:10px;background:var(--tint);border:1px solid var(--line);margin:6px 0 2px}.envnote a{color:var(--accent);font-weight:600}
 .sctl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:360px;margin-left:auto;margin-right:auto}
 .resumecard{margin:6px 0 10px;padding:12px 14px;border-radius:14px;background:var(--tint);border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.resumecard .rc-t{font-weight:700;margin-bottom:4px}.resumecard .rc-b{color:var(--muted);font-size:14px;margin-bottom:10px}.resumecard .rc-btns{display:flex;gap:8px;flex-wrap:wrap}.resumecard .pill.go{background:var(--accent);color:#07110d}
@@ -144,8 +116,6 @@ button[aria-pressed="true"]{background:var(--tint);color:var(--accent);border-co
 /* ===== app shell (v2 redesign) ===== */
 .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .wrap[data-tab=today]>[data-t]:not([data-t~=today]),.wrap[data-tab=trends]>[data-t]:not([data-t~=trends]),.wrap[data-tab=log]>[data-t]:not([data-t~=log]),.wrap[data-tab=none]>[data-t]{display:none}
-.wrap[data-tab=log]>#reportCard{display:none!important}
-.wrap.report-mode>#reportCard{display:flex!important}
 .wrap.gym-mode>#gymCard{display:flex!important}
 .wrap.focus>#sessionCard{display:flex!important}
 .wrap.set-mode>#setCard,.wrap.set-mode>.ver{display:flex!important}.wrap.set-mode>.ver{justify-content:center}
@@ -154,7 +124,7 @@ button[aria-pressed="true"]{background:var(--tint);color:var(--accent);border-co
 #tabbar button{background:none;border:0;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:11px;font-weight:600;padding:2px 0;border-radius:12px;box-shadow:none}
 #tabbar button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #tabbar button.on{color:var(--accent)}
-.wrap.focus~#tabbar,.wrap.donemode~#tabbar,.wrap.report-mode~#tabbar{display:none}
+.wrap.focus~#tabbar,.wrap.donemode~#tabbar{display:none}
 html.tabs #setBtn{display:none}
 html.tabs .hero #shareLog{display:none!important}
 .hchip{margin-left:auto;align-self:flex-start;padding:7px 12px;border-radius:999px;background:var(--sunk);border:1px solid var(--line);font-size:13px;font-weight:600;white-space:nowrap}.hchip b{color:var(--hold)}.hchip span{color:var(--muted)}
@@ -374,15 +344,6 @@ html body .wrap.donemode{padding-bottom:calc(14px + env(safe-area-inset-bottom))
 .verdict.go{border-left:4px solid var(--ok)}
 .verdict.hold{border-left:4px solid var(--hold)}
 .verdict.back{border-left:4px solid var(--warn)}
-/* weeks */
-.weeks{display:flex;flex-direction:column;gap:8px}
-details.wk{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
-details.wk[open]{background:var(--surface)}
-details.wk summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-family:var(--display);font-weight:600;font-size:17px;list-style:none}
-details.wk summary::-webkit-details-marker{display:none}
-details.wk.now{border-color:var(--accent);background:var(--surface)}
-details.wk ul{margin:8px 0 0;padding-left:18px}
-details.wk li{margin:4px 0;font-size:14.5px}
 .never{display:flex;flex-wrap:wrap;gap:6px}
 .never span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--warn);color:var(--warn)}
 /* log */
@@ -434,9 +395,6 @@ details.fold>.body{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .ring .check{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);transition:opacity .35s ease .25s,transform .45s cubic-bezier(.2,1.4,.4,1) .25s;pointer-events:none}
 .ring.done .check{opacity:1;transform:scale(1)}
 .ring.done .center{opacity:0;transition:opacity .2s ease}
-.strip i{transform-origin:left center;transition:background .3s ease}
-.strip.wipe i.past{animation:wipe .5s ease both}
-.strip.wipe i.today{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes wipe{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:scaleX(1)}}
 @keyframes pop{from{opacity:0;transform:scaleY(.3)}to{opacity:1;transform:scaleY(1)}}
 .gauge>span{transition:width .7s cubic-bezier(.3,.8,.3,1)}
@@ -491,44 +449,7 @@ html:not(.native) .native-only{display:none}
 .stepper span{min-width:64px;text-align:center;font-family:var(--display);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
 .done{min-width:84px}
 .done.on{background:var(--ok);border-color:var(--ok);color:#fff}
-/* visit report */
-.wrap.report-mode>:not(#reportCard){display:none}
-.wrap.report-mode #reportCard{display:flex}
-#reportCard{display:none}
 .rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
-.rtitle{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1.05}
-.rsub{font-size:13px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-@media (max-width:360px){.stats{grid-template-columns:repeat(2,1fr)}}
-.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
-.stat .v{font-family:var(--display);font-weight:800;font-size:26px;line-height:1;letter-spacing:-.02em}
-.stat .v small{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0;white-space:nowrap}
-.stat .l{font-size:11.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-top:4px}
-.rsec{display:flex;flex-direction:column;gap:6px}
-.rsec h3{font-size:15px;font-family:var(--display);font-weight:700}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.cal .d{aspect-ratio:1;border-radius:7px;background:var(--sunk);position:relative;font-size:10px;color:var(--muted);display:flex;align-items:flex-start;justify-content:flex-start;padding:3px 4px;font-variant-numeric:tabular-nums;border:1px solid transparent}
-.cal .d.go{background:color-mix(in srgb,var(--ok) 22%,var(--sunk))}
-.cal .d.hold{background:color-mix(in srgb,var(--hold) 26%,var(--sunk))}
-.cal .d.back{background:color-mix(in srgb,var(--warn) 28%,var(--sunk))}
-.cal .d.future{opacity:.35}
-.cal .d.today{border-color:var(--accent)}
-.cal .d .p{position:absolute;right:4px;bottom:4px;display:flex;gap:2px}
-.cal .d .p i{width:6px;height:6px;border-radius:50%;background:var(--hold);display:block}
-.cal .d .p i.b{background:var(--accent);border-radius:2px}
-.cal .d .p i.r{background:var(--ok)}
-.cal .d .p i.off{background:transparent;border:1px solid var(--line)}
-.cal .d .p i.g{background:var(--muted);border-radius:1px;transform:rotate(45deg)}
-.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:4px}
-.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.rlist{display:flex;flex-direction:column;gap:4px;font-size:13.5px}
-.rlist .row{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
-.rlist .row:first-child{border-top:0}
-.rlist .row .k{color:var(--muted);font-variant-numeric:tabular-nums}
-.rq{margin:0;padding-left:18px;font-size:13.5px}
-.rq li{margin:3px 0}
-pre.rtext{display:none}
 /* page entrance: cards rise in, staggered, once */
 .wrap>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
 .wrap>*:nth-child(1){animation-delay:0ms}.wrap>*:nth-child(2){animation-delay:60ms}.wrap>*:nth-child(3){animation-delay:120ms}.wrap>*:nth-child(4){animation-delay:180ms}.wrap>*:nth-child(5){animation-delay:240ms}.wrap>*:nth-child(6){animation-delay:300ms}.wrap>*:nth-child(7){animation-delay:360ms}.wrap>*:nth-child(n+8){animation-delay:420ms}
@@ -567,15 +488,11 @@ pre.rtext{display:none}
 
 <div class="wrap">
   <header class="hero" data-t="today">
-    <div class="eyebrow" id="eyebrow" data-cfg="eyebrow"></div>
     <div class="dayline">
       <div class="daynum num" id="dayNum">Day —</div>
-      <div class="daymeta"><div class="date" id="headline">Today</div><div class="phase" id="phaseLine"></div></div>
-      <div class="hchip" id="hChip"></div>
+      <div class="daymeta"><div class="date" id="headline">Today</div></div>
       <button id="setBtn" class="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1l-.4-2.7h-4l-.4 2.7a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
     </div>
-    <div class="strip" id="strip" aria-hidden="true"></div>
-    <div class="striplabels"><span style="left:0">Oct 2</span><span style="left:33.3%">50%</span><span style="left:50%">100%</span><span style="left:76%">neutral</span><span style="left:100%">Nov 12</span></div>
     <div class="status" id="status" hidden></div>
     <button id="shareLog" class="pill" hidden style="margin-top:6px">Share log</button>
   </header>
@@ -596,19 +513,9 @@ pre.rtext{display:none}
   <section aria-labelledby="nowh" class="now" data-t="today">
     <h2 id="nowh" class="sronly">Next up</h2>
     <div class="verdict go" id="nowDone" hidden></div>
-    <div class="notch" id="notchBanner" hidden></div>
     <div id="nowText" class="cue"></div>
     <div class="btns" id="nowBtns"></div>
     <ul class="dlist" id="todayList" hidden></ul>
-    <div class="aspirin" id="aspirin" hidden>
-      <span class="muted">Aspirin 81 mg</span>
-      <button id="aspAM" class="pill">8 AM</button>
-      <button id="aspPM" class="pill">8 PM</button>
-    </div>
-    <div class="aspirin" id="doseRow">
-      <span class="muted" id="doseTxt">Calf presses</span>
-      <button id="thrice" class="pill" title="Allow a third press on quiet days">3/day</button>
-    </div>
   </section>
 
   <section id="progCard" data-t="trends" aria-labelledby="progH">
@@ -618,35 +525,6 @@ pre.rtext{display:none}
     <div id="progCal"></div>
   </section>
   <section id="quietCard" data-t="trends" aria-labelledby="quietH" hidden><h2 id="quietH">Mornings you marked quiet</h2><div id="quietBars"></div></section>
-
-  <div class="row2" data-t="trends" id="gauges">
-  <section aria-labelledby="wbh">
-    <div class="eyebrow">Weight ceiling</div>
-    <div class="big num" id="wbPct">—</div>
-    <h2 id="wbh" hidden>Today's ceiling</h2>
-    <div class="muted" id="wbLbs">Add your weight for a scale number.</div>
-    <div class="gaugewrap"><div class="gauge" aria-hidden="true"><span id="wbBar" style="width:0"></span><i class="tick" data-l="0" style="left:0"></i><i class="tick" data-l="50%" style="left:50%"></i><i class="tick" data-l="100%" style="left:calc(100% - 2px)"></i></div></div>
-    <label class="field" for="bw" style="font-size:12.5px">Weight <input id="bw" type="number" inputmode="decimal" min="80" max="400" placeholder="lbs" style="width:64px;padding:4px 6px"> lbs</label>
-    <div class="muted" id="wbNote" hidden></div>
-  </section>
-
-  <section aria-labelledby="booth">
-    <div class="eyebrow">VACOped hinge</div>
-    <div class="wbrow" style="grid-template-columns:1fr">
-      <svg class="dial" viewBox="0 0 112 72" aria-hidden="true">
-        <path d="M10 62 A46 46 0 0 1 102 62" fill="none" stroke="var(--sunk)" stroke-width="10" stroke-linecap="round"/>
-        <path id="dialFill" d="M10 62 A46 46 0 0 1 102 62" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5"/>
-        <g id="dialTicks" stroke="var(--muted)" stroke-width="1.5"></g>
-        <line id="needle" x1="56" y1="62" x2="56" y2="24" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" transform="rotate(-90 56 62)"/>
-        <circle cx="56" cy="62" r="4" fill="var(--ink)"/>
-        <text x="8" y="71" font-size="9" fill="var(--muted)" font-family="var(--body)">30°</text>
-        <text x="92" y="71" font-size="9" fill="var(--muted)" font-family="var(--body)">0°</text>
-      </svg>
-      <div><h2 id="booth">—</h2><div class="muted" id="bootPad" hidden></div></div>
-    </div>
-    <div class="muted" id="bootNext"></div>
-  </section>
-  </div>
 
   <section aria-labelledby="isoh" id="sessionCard" data-t="today">
     <h2 id="isoh">Start a session</h2>
@@ -788,7 +666,6 @@ pre.rtext{display:none}
   </section>
 
   <section aria-labelledby="planh" data-t="trends"><details class="fold"><summary><span><span style="font-family:var(--display);font-weight:700;font-size:21px" id="planh">Limits and red flags</span></span></summary><div class="body">
-    <div class="weeks" id="weeks"></div>
     <div class="eyebrow" style="margin-top:4px">Off-limits</div>
     <div class="never">
       <span>Cuff over 10 min</span><span>BFR if the calf is hot, red or newly swollen</span><span>Leg press</span><span>Inversion / eversion holds</span><span>Straight-knee calf holds</span><span>Any calf stretch</span><span>Toes pulled back on leg ext.</span><span>Soaking</span>
@@ -796,32 +673,13 @@ pre.rtext{display:none}
     <div class="redflags"><strong>Call the clinic</strong> (<span data-cfg="clinicPhone"></span>, after hours <span data-cfg="afterHoursPhone"></span>) if the incision opens or drains, the calf turns hot, red or swollen, you run a fever, or the press suddenly hurts.</div>
   </div></details></section>
 
-  <section aria-labelledby="trh" data-t="trends"><details class="fold" id="trendFold"><summary><span><span class="eyebrow">Oct 2 – Nov 12</span><br><span style="font-family:var(--display);font-weight:700;font-size:21px" id="trh">First six weeks</span></span></summary><div class="body">
-    <div class="trend" id="trendHinge"></div>
-    <div class="trend" id="trendDone"></div>
-    <div class="trend" id="trendWalk"></div>
-  </div></details></section>
-
   <section data-t="trends" id="mapCard" aria-label="Calf map"><div class="trend" id="trendMap"></div></section>
 
   <section aria-labelledby="logh" data-t="log"><details class="fold tabopen"><summary><span><span style="font-family:var(--display);font-weight:700;font-size:21px" id="logh">Last 14 days</span></span></summary><div class="body">
-    <div class="btns"><button class="primary" id="openReport">Open visit report</button><button id="shareLog2" class="native-only">Share log</button></div>
+    <div class="btns"><button id="shareLog2" class="native-only">Share log</button></div>
     <div class="log" id="log"></div>
   </div></details></section>
 
-  <section id="reportCard" aria-labelledby="rt" data-t="log">
-    <div class="rhead">
-      <div><div class="eyebrow" data-cfg="reportFor"></div><div class="rtitle" id="rt">Recovery report</div><div class="rsub" id="rsub"></div></div>
-      <div class="btns"><button id="copyReport">Copy as text</button><button id="closeReport">Back</button></div>
-    </div>
-    <div class="stats" id="rstats"></div>
-    <div class="rsec"><h3>Day by day</h3><div class="cal" id="rcal"></div>
-      <div class="legend"><span><i style="background:color-mix(in srgb,var(--ok) 40%,var(--sunk))"></i>quiet morning</span><span><i style="background:color-mix(in srgb,var(--hold) 50%,var(--sunk))"></i>held</span><span><i style="background:color-mix(in srgb,var(--warn) 50%,var(--sunk))"></i>backed off</span><span><i style="background:var(--hold)"></i>press</span><span><i style="background:var(--accent);border-radius:2px"></i>BFR</span><span><i style="background:var(--ok)"></i>routine</span><span><i style="background:var(--muted);border-radius:1px;transform:rotate(45deg)"></i>gym</span></div></div>
-    <div class="rsec"><h3>Progression</h3><div class="rlist" id="rprog"></div></div>
-    <div class="rsec"><h3>Flagged mornings and notes</h3><div class="rlist" id="rnotes"></div></div>
-    <div class="rsec"><h3>Questions for the visit</h3><ul class="rq" id="rq"></ul></div>
-    <div class="rsub" id="rfoot"></div>
-  </section>
   <section id="doneCard" data-t="none" aria-labelledby="doneH" hidden>
     <div class="dcheck" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h2 id="doneH" tabindex="-1"></h2>
@@ -863,10 +721,6 @@ pre.rtext{display:none}
       <div class="chk" id="poolChk"></div>
     </div>
 
-    <div class="sgrp" id="youGrp"><h3>You</h3>
-      <div class="srow"><label for="bw2">Weight</label><span><input id="bw2" type="number" inputmode="decimal" min="80" max="400" placeholder="lbs" style="width:72px;padding:6px 8px"> lbs</span></div>
-    </div>
-
     <div class="sgrp"><h3>Data</h3>
       <div class="btns"><button id="expBtn">Export log</button><button id="impBtn">Import log</button></div>
       <textarea id="impBox" hidden placeholder="Paste a log export" style="min-height:90px;margin-top:8px"></textarea>
@@ -895,7 +749,6 @@ pre.rtext{display:none}
 
 <script>
 (function(){
-const SURGERY=new Date(2026,8,15);
 /* ---- The program lives in src/plan.json (injected as window.PLAN at build). These are the fallbacks. ---- */
 const PLAN=window.PLAN||{};
 const CONFIG=Object.assign({name:'',side:'',injury:'Achilles',repair:'',repairLong:'',surgeon:'your surgeon',clinicPhone:'',afterHoursPhone:''},PLAN.patient||{});
@@ -912,56 +765,12 @@ setInterval(()=>{try{if(keyOf(new Date())!==TODAY&&!sess&&document.visibilitySta
 const daysBetween=(a,b)=>Math.round((b-a)/DAY);
 const fmt=d=>d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 
-const WEEKS=[
- {n:1,range:'Days 1–7 · Oct 2–8',title:'Build to half',wb:[15,50],iso:1,legExt:1,
-  points:['Weight: build from light contact to 50% by Oct 8. A quiet morning check is your green light for each step up.','Calibrate once on a bathroom scale and memorize the feel.','Calf press: once a day, at night, through Oct 5. From Tue Oct 6, twice a day if the two mornings before were quiet.','BFR from Mon Oct 5: Mon, Wed, Fri evenings, 30/15/15/15 light calf squeezes in the boot under the cuff, 30 s rests, under 10 minutes. Midday press stays uncuffed. BFR quad separately at the gym.','Leg extensions: one light session, 3×10, 3 s up and 3 s down, ankle pointed.','Small routine: optional, for days without the gym.']},
- {n:2,range:'Days 8–14 · Oct 9–15',title:'Hold at half',wb:50,iso:2,legExt:2,
-  points:['Weight: stay at 50%, no higher. Recheck the scale midweek; people drift heavy.','Calf press: twice a day, 6–8 hours apart, if week-one mornings were quiet.','Leg extensions: twice this week, add a little weight if week one felt easy.','Heel-to-toe inside the boot. No flat-foot slaps.']},
- {n:3,range:'Days 15–21 · Oct 16–22',title:'Full weight, hinge starts down',wb:[80,100],iso:2,legExt:2,
-  points:['Weight: full weight in the boot from Oct 16. Build into it over the first two or three days; crutches become optional as it feels normal.','Boot: 10° a week, one 5° notch Fri and Tue. 25° Oct 16, 20° Oct 20.','If a morning is grumpy after a notch, hold it a couple of days. The ladder slides; it does not skip.','Ease off the crutches as load feels normal. End-of-day swelling tells you if you overdid it.','Calf press: twice a day. Keep effort at 50%; consistency beats force.','Leg extensions: twice a week, nudge the weight.']},
- {n:4,range:'Days 22–28 · Oct 23–29',title:'Hinge coming down',wb:100,iso:2,legExt:2,
-  points:['Full weight in the boot, walking more. Swelling is the limiter.','Boot: 15° Oct 23, 10° Oct 27. Arrive at the Oct 30 visit at 10°.','Hold the week-3 dose. Add nothing new.','Goal: arrive Oct 30 with a calm ankle and a clean incision.','Questions for Oct 30: boot wean timeline, straight-knee holds, scar massage, PT start, driving, BFR, stopping aspirin.']},
- {n:5,range:'Days 29–35 · Oct 30–Nov 5',title:'After the visit',wb:100,iso:2,legExt:2,
-  points:['Oct 30 visit, 1:15 PM. Aspirin course ends.','Boot: neutral (0°) by Oct 30, visit day. Whatever he says at the visit replaces this.','Walking volume up as swelling allows.','Pencil-in version until the visit.']},
- {n:6,range:'Days 36–42 · Nov 6–12',title:'Neutral in the boot',wb:100,iso:2,legExt:2,
-  points:['Boot: settled at neutral. Shoes with a heel lift come at 8 weeks (~Nov 10) per the written protocol. Never past neutral until Dec 15.','Full weight, longer walks, routine and press continue.','Boot wean and PT start come from Murawski, not from this app.']}
-];
-function weekFor(d){const i=Math.floor(daysBetween(START,d)/7);return i<0?null:(i>5?{n:7}:WEEKS[i]);}
-function wbFor(d){const w=weekFor(d); if(!w)return 0; if(w.n===7)return 100;
-  if(Array.isArray(w.wb)){const dayIn=daysBetween(START,d)%7;return Math.round(w.wb[0]+(w.wb[1]-w.wb[0])*(dayIn+1)/7);}
-  return w.wb;}
+// The first six weeks (Oct 2 – Nov 12) are over; past them every week counts the same.
+function weekFor(d){const i=Math.floor(daysBetween(START,d)/7);return i<0?null:{n:Math.min(7,i+1),legExt:2};}
 
 function verdictKind(k){const d=days[k];const v=d&&verdictOf(d.morning);return v?v[0]:null;}
-function ceilingToday(){const base=wbFor(today);const v=verdictKind(TODAY);
-  if(v==='back'||v==='hold'){const y=new Date(today.getTime()-DAY);return Math.min(base,y<START?base:wbFor(y));}return base;}
-const TWICE_FROM=new Date(2026,9,6); // second daily press from Oct 6, if the mornings before it were quiet
-const PRESS_END=new Date(2026,9,15); // calf presses dropped Oct 15; Chris's ankle program carries the isometrics
-function isoTarget(){if(today>=PRESS_END)return 0;const w=weekFor(today)||WEEKS[0];let t=today>=TWICE_FROM?2:(w.iso||2);
-  if(today>=TWICE_FROM&&today<new Date(2026,9,9)){for(let i=1;i<=2;i++){const k=keyOf(new Date(today.getTime()-i*DAY));const v=verdictKind(k);if(v==='back'||v==='hold'){t=1;break;}}}
-  if(t===2&&thriceOK())t=3;
-  return verdictKind(TODAY)==='back'?1:t;}
-// Optional third press: on by default, unlocks after four quiet mornings in a row, never on BFR or easy days.
-const THRICE_FROM=new Date(2026,9,11);
-function thriceOn(){return settings.thrice!==false;}
-function quietStreak(){let t=today;if(!verdictKind(TODAY))t=new Date(today.getTime()-DAY);let n=0;
-  for(let i=0;i<14;i++){if(verdictKind(keyOf(new Date(t.getTime()-i*DAY)))==='go')n++;else break;}return n;}
-function thriceOK(){return thriceOn()&&today>=THRICE_FROM&&quietStreak()>=4&&!bfrDay(today)&&verdictKind(TODAY)==='go';}
-function thriceNote(d){const k=d.iso||0,n=isoTarget();let why='';
-  if(thriceOn()&&n<3){if(today<THRICE_FROM)why='';else if(bfrDay(today))why=' · BFR day, two max';else if(verdictKind(TODAY)==='back'||verdictKind(TODAY)==='hold')why=' · easy day';else if(!verdictKind(TODAY))why=' · morning check first';else why=' · quiet mornings '+Math.min(quietStreak(),4)+'/4';}
-  return 'Calf presses · '+k+' of '+n+why;}
-const ASPIRIN_END=new Date(2026,9,30);
-// Hinge: fixed at 30° through Oct 15, then 5° every 3 days from 20° on Oct 18 to neutral Fri Oct 30 (Jon's call), visit day. Shoes with heel lift ~Nov 10.
-const BOOT=[
- {from:new Date(2026,9,2), deg:30,hinge:'30° (fixed through week 2)',label:'No change until Oct 16'},
- {from:new Date(2026,9,16),deg:25,hinge:'25°',label:'Down one notch to 25°'},
- {from:new Date(2026,9,18),deg:20,hinge:'20°',label:'Down one notch to 20°'},
- {from:new Date(2026,9,21),deg:15,hinge:'15°',label:'Down one notch to 15°'},
- {from:new Date(2026,9,24),deg:10,hinge:'10°',label:'Down one notch to 10°'},
- {from:new Date(2026,9,27),deg:5, hinge:'5°', label:'Down one notch to 5°'},
- {from:new Date(2026,9,30),deg:0, hinge:'0° (neutral)',label:'Down to neutral (visit day)'},
- {from:new Date(2026,9,31),deg:0, hinge:'0° (neutral)',label:'Settle at neutral'},
-];
-function bootFor(d){let cur=BOOT[0],next=null;for(let i=0;i<BOOT.length;i++){if(d>=BOOT[i].from)cur=BOOT[i];else{next=BOOT[i];break;}}return {cur,next,changeToday:cur.from.getTime()===d.getTime()};}
+function isoTarget(){return 0;}   // calf presses ended Oct 15; old counts stay in the day records
+const ANKLE_LIMIT='0°';           // the furthest any cue lets the foot come up. Chris's call to change.
 
 // ---------- storage: db when available, browser storage otherwise ----------
 let db=null, mode='local';
@@ -1010,36 +819,15 @@ function day(){return days[TODAY]||(days[TODAY]={iso:0,routine:0,legExt:false});
 
 // ---------- header ----------
 function renderHeader(){
-  const pod=daysBetween(SURGERY,today);
   const w=weekFor(today);
   document.getElementById('headline').textContent=fmt(today);
   const pd=daysBetween(START,today)+1;
-  $('dayNum').innerHTML=(w&&w.n!==7)?'Day '+pd+'<small>of 42</small>':(!w?'Soon':'Day '+pd);
-  $('phaseLine').textContent=(!w?'Plan starts Oct 2':w.n===7?'Past the 6-week plan, follow the latest orders':'Week '+w.n+' · '+w.title)+' · post-op day '+pod;
-  const strip=$('strip'); const first=!strip.childElementCount; strip.innerHTML='';
-  for(let i=1;i<=42;i++){const el=document.createElement('i');const wk=Math.ceil(i/7);const dd=days[keyOf(new Date(START.getTime()+(i-1)*DAY))]||{};const full=dd.ankle>=2||(i<14&&dd.iso>=2);const half=!full&&(dd.ankle>0||(dd.ankleDone||[]).length>0||dd.bfr>0||dd.iso>0);const bd=bootFor(new Date(START.getTime()+(i-1)*DAY));el.className='w'+wk+(i<pd?' past':'')+(i===pd?' today':'')+(i===29?' visit':'')+(bd.changeToday&&bd.cur.deg<30?' nd':'')+(i<=pd&&full?' full':i<=pd&&half?' half':i<pd?' none':'');el.title=i<=pd?(full?'Program done':half?'Part done':'Nothing logged'):'';if(first)el.style.animationDelay=(Math.min(i,pd)*12)+'ms';strip.appendChild(el);}
-  if(first){strip.classList.add('wipe');setTimeout(()=>strip.classList.remove('wipe'),1500);}
+  $('dayNum').textContent=!w?'Soon':'Day '+pd;
 }
-// ---------- weight bearing ----------
 const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function countTo(el,target,fmt){const from=parseInt(el.dataset.v||'0',10); el.dataset.v=target;
-  if(reduceMotion||from===target){el.textContent=fmt(target);return;}
-  const t0=performance.now(),dur=600; const step=now=>{const k=Math.min(1,(now-t0)/dur);const e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(target-from)*e));if(k<1)requestAnimationFrame(step);}; requestAnimationFrame(step);}
-function renderWB(){
-  const pct=ceilingToday(); const adj=pct<wbFor(today);
-  const bw=parseFloat(settings.bodyWeight);
-  document.getElementById('bw').value=bw||'';
-  const lbs=bw?Math.round(bw*pct/100):null, rest=bw?Math.round(bw*(100-pct)/100):null;
-  const barEl=document.getElementById('wbBar'); if(!barEl.dataset.init){barEl.style.width='0%';barEl.dataset.init='1';requestAnimationFrame(()=>requestAnimationFrame(()=>barEl.style.width=pct+'%'));} else barEl.style.width=pct+'%';
-  countTo(document.getElementById('wbPct'),pct,v=>v+'%');
-  if(bw)countTo(document.getElementById('wbLbs'),lbs,v=>'About '+v+' lbs on the scale. Hands and crutches carry the other '+rest+'.'); else document.getElementById('wbLbs').textContent='Add your weight to get a scale number.';
-  const w=weekFor(today);
-  document.getElementById('wbNote').textContent=!w?'Weight-bearing starts Oct 2.':adj?'Held at yesterday\'s number because this morning\'s check said to. It resumes stepping up once a morning is quiet.':(pct<100?'Today\'s ceiling. It steps up a little each day; short walks and often, front shell on.':'Full weight allowed in the boot, front shell on. Build up over a few days; swelling decides how much walking.');
-}
 // ---------- checklist ----------
 function renderTasks(){
-  const w=weekFor(today)||WEEKS[0]; const d=day();
-  const isoN=isoTarget();
+  const w=weekFor(today); const d=day();
   const el=document.getElementById('tasks'); el.innerHTML='';
   const row=(title,desc,count,key,max,tap)=>{
     const r=document.createElement('div');r.className='task';
@@ -1055,7 +843,6 @@ function renderTasks(){
       t.appendChild(b);}
     r.append(l,t);el.appendChild(r);
   };
-  if(isoN>0)row('Calf press','4 × 30 s at ~50%. '+(isoN===1?'Once, at night.':isoN===2?'Twice, 6–8 h apart.':'Three today: morning, mid-afternoon, night.')+' Tap to log one done off-app.',d.iso||0,'iso',isoN,true);
   {const L=ankLeft(d).length,T=ankBases().length,str=strengthDay(today);row(eveOff(today)&&(d.homeN||0)>=1?'Tonight is off':'Next: '+homeKind().t,(L<T&&L>0?(T-L)+' of '+T+' done':''),d.ankle||0,'ankle',2,true);}
   row('Quick ones','',(d.snacks||[]).length,'snackN',8,false);
   row('Stretching','Optional, 16 min',d.hips||0,'hips',1,true);
@@ -1575,7 +1362,7 @@ function build0(withPress,withRoutine,mode,forced){ if(withRoutine===undefined)w
   let list; if(forced&&forced.length)list=forced; else if(mode==='home')list=homeList(); else if(mode==='gym')list=gymLeft(day()).flatMap(k=>ANK_KEYS[k]); else if(mode&&mode.startsWith('snack:')){const L=(ANK_FULL[mode.slice(6)]||ANK_KEYS[mode.slice(6)]).slice();const i=L.indexOf('pfdome');if(i>0)L.splice(i-1,3,'pfrest2');list=L;} else if(mode==='ankle')list=ankList(); else if(mode&&mode.startsWith('ankle:'))list=ankList(mode.slice(6)); else if(mode==='bfrpress')list=BFR_PRESS.concat(withRoutine?ROUTINE:[]); else if(mode==='bfrquad')list=BFR_QUAD; else if(mode==='foot')list=ankList(); else if(mode==='imagery')list=['imagery']; else if(mode==='map')list=MAP_LIST.slice(); else if(mode==='hips')list=HIPS.slice(); else if(mode==='fin')list=FIN.slice(); else list=homeList();
   const steps=[];
   list.forEach((k,ei)=>{const e=EX[k];if(!e)return;
-    const H=t=>t&&t.replace('{HINGE}',bootFor(today).cur.deg+'°');
+    const H=t=>t&&t.replace('{HINGE}',ANKLE_LIMIT);
     if(e.setup>0)steps.push({ex:k,ei,kind:'setup',label:'Get set',secs:e.setup,cue:H(e.setupCue),rep:0});
     const rir=e.reps>1&&(RIR_BASE.has(e.base||k)||/^(bcr|bpi)/.test(k));
     for(let r=0;r<e.reps;r++){e.phases.forEach((p,pi)=>steps.push({ex:k,ei,kind:p[0],label:p[1],secs:p[2],cue:H(p[3])+(rir&&r===e.reps-1&&pi===e.phases.length-1?' More than two left in the tank? Keep going.':''),rep:r}));
@@ -1839,7 +1626,7 @@ window.addEventListener('ach:interrupt',e=>{const began=!!(e.detail&&e.detail.be
   else if(autoPaused){autoPaused=false;if(sess&&paused)$('tPause').click();}});
 window.addEventListener('ach:markRound',()=>{const d=day();if((d.ankle||0)>=2)return;d.ankle=(d.ankle||0)+1;d.homeN=Math.min((d.homeN||0)+1,2);d.ankleDone=[];d.foot=1;queueSave(TODAY);renderAll();setStatus('Round logged from the reminder.');});
 window.addEventListener('ach:seed',e=>{const sd=e.detail&&e.detail.days;if(!sd)return;if(local.get('seeded'))return;local.set('seeded',1);let n=0;Object.keys(sd).forEach(k=>{const before=JSON.stringify(days[k]||null);days[k]=mergeDay(JSON.parse(JSON.stringify(sd[k])),days[k]);if(JSON.stringify(days[k])!==before){local.set('day:'+k,days[k]);n++;}});if(n){renderAll();setStatus('Imported '+n+' day'+(n>1?'s':'')+' from the web log.');}});
-window.addEventListener('ach:state?',()=>{const d=day();const b=bootFor(today);nativeEvt('state',{today:TODAY,missed:missedList(),eveTitles:(()=>{const o={};for(let i=0;i<10;i++){const dt=new Date(today.getTime()+i*DAY),id=eveSlot(dt);o[keyOf(dt)]=[sessKind(id).t+(sessKind(id).who?' · '+sessKind(id).who:''),id==='strength'&&SESS.strength.bfr?'Strength, then BFR.':(SESS[id]||{}).say||''];}return o;})(),eveDone:eveOff(today)||((d.homeN||0)>=2&&!bfrPending()),rounds:d.ankle||0,partial:(d.ankleDone||[]).length,imagery:d.imagery||0,bfr:d.bfr||0,snackLast:snackLast(),snackName:(()=>{const s=snackNext();return s?exShort(s):'';})(),hingeToday:b.changeToday&&b.cur.deg<30?b.cur.deg:null,hingeSet:d.hingeSet||null,hingeNext:b.next?{date:keyOf(b.next.from),deg:b.next.deg}:null,checked:!!verdictKind(TODAY),log:allDays(),sessions:allRecs()});});
+window.addEventListener('ach:state?',()=>{const d=day();nativeEvt('state',{today:TODAY,missed:missedList(),eveTitles:(()=>{const o={};for(let i=0;i<10;i++){const dt=new Date(today.getTime()+i*DAY),id=eveSlot(dt);o[keyOf(dt)]=[sessKind(id).t+(sessKind(id).who?' · '+sessKind(id).who:''),id==='strength'&&SESS.strength.bfr?'Strength, then BFR.':(SESS[id]||{}).say||''];}return o;})(),eveDone:eveOff(today)||((d.homeN||0)>=2&&!bfrPending()),rounds:d.ankle||0,partial:(d.ankleDone||[]).length,imagery:d.imagery||0,bfr:d.bfr||0,snackLast:snackLast(),snackName:(()=>{const s=snackNext();return s?exShort(s):'';})(),checked:!!verdictKind(TODAY),log:allDays(),sessions:allRecs()});});
 function advance(quiet){
   let i=sess.i+1; const snap=undoSnap(); let last=null;
   while(i<sess.steps.length&&sess.steps[i].kind==='mark'){const k=sess.steps[i].ex;if(!sess.doneEx.includes(k)){sess.doneEx.push(k);recordDone(k);if(!REST_KEY.test(k)&&isLastOf(k))last=k;}i++;}
@@ -1904,7 +1691,7 @@ $('rcEnd').onclick=()=>{hideResumeCard();finish(false);};
 function finish(complete,opt){const fin=finSnap(complete,opt);clearFlash();try{document.querySelector('.wrap').classList.remove('mapmode','hipmode');}catch(e){}try{closeHelp();$('tHelp').hidden=true;}catch(e){}try{if(window.setPocket)setPocket(false);}catch(e){}stripKey=null;dbg('session: finish',complete?'complete':'ended early',sess&&sess.mode);nativeEvt('session',{active:false,complete:!!complete});watchSend({type:'end',complete:!!complete});setTimeout(()=>{__menuLast='';watchMenu();},2500);
   try{hideResumeCard();}catch(e){}
   clearInterval(timer);timer=null; stopTrack(); if(wake){try{wake.release()}catch(e){} wake=null;}
-  const d=day(); const w=weekFor(today)||WEEKS[0]; const done=sess?sess.doneEx:[];
+  const d=day(); const w=weekFor(today)||{n:1,legExt:2}; const done=sess?sess.doneEx:[];
   const pressDone=false; const routineDone=false;
   const bfrPressDone=done.includes('bpi4'); const bfrQuadDone=done.includes('bfrq15c');
   if(pressDone||(bfrPressDone&&isoTarget()>0))d.iso=Math.min((d.iso||0)+1,3);
@@ -2023,7 +1810,7 @@ function seg(id,key){const el=document.getElementById(id);el.innerHTML='';const 
   Q[key].forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',String(d.morning[key]===v));
     b.onclick=()=>{const was=!!verdictOf(d.morning);d.morning[key]=d.morning[key]===v?null:v;
       if(!was&&verdictOf(d.morning)&&!sess){chain=isoTarget()>0?'press':((d.ankle||0)<1&&(homeLeft(d).length||bfrPending())?'home':null);setTimeout(()=>document.querySelector('.now').scrollIntoView({behavior:'smooth',block:'start'}),450);}
-      renderMorning();renderWB();renderTasks();renderNow();renderLog();renderAnkle();queueSave(TODAY);};el.appendChild(b);});}
+      renderMorning();renderTasks();renderNow();renderLog();renderAnkle();queueSave(TODAY);};el.appendChild(b);});}
 function verdictOf(m){if(!m||!m.swell||!m.inc||!m.pain)return null;
   if(m.inc==='new')return['back','Something changed at the incision. Skip today\'s press and walking progression, and send a MyChart photo or call the clinic.'];
   if(m.swell==='more'||m.pain==='lingering')return['back','Back off today: drop to one press session and walk less than yesterday. Recheck tomorrow.'];
@@ -2053,45 +1840,6 @@ $('hPaste').onclick=()=>{const b=$('hBox');b.hidden=false;$('hTxt').textContent=
   try{navigator.clipboard.readText().then(t=>{if(!b.hidden&&/steps\s*=/i.test(t))applyHealth(t);}).catch(()=>b.focus());}catch(e){b.focus();}};
 $('hBox').addEventListener('input',e=>{if(/steps\s*=/i.test(e.target.value))applyHealth(e.target.value);});
 
-// ---------- trends ----------
-function renderTrends(){
-  const W=360,PL=28,PR=8,N=42; const x=i=>PL+(W-PL-PR)*(i/(N-1));
-  const dates=[];for(let i=0;i<N;i++)dates.push(new Date(START.getTime()+i*DAY));
-  const todayI=Math.max(0,Math.min(N-1,Math.round((today-START)/DAY)));
-  const tick=(H)=>{let t='';[0,14,28,41].forEach(i=>{t+=`<text class="tl" x="${x(i).toFixed(1)}" y="${H-2}" text-anchor="${i===41?'end':i===0?'start':'middle'}">${dates[i].toLocaleDateString(undefined,{month:'short',day:'numeric'})}</text>`;});return t;};
-  const todayLine=(H)=>`<line class="grid" x1="${x(todayI).toFixed(1)}" x2="${x(todayI).toFixed(1)}" y1="6" y2="${H-14}" stroke-dasharray="2 3"/>`;
-  // 1. Hinge plan + morning verdicts
-  {const H=96,top=10,bot=H-18,y=d=>bot-(bot-top)*(d/30);
-   let path='';dates.forEach((d,i)=>{const deg=bootFor(d).cur.deg;path+=(i?'L':'M')+x(i).toFixed(1)+' '+y(deg).toFixed(1)+' ';});
-   let donePath='';dates.slice(0,todayI+1).forEach((d,i)=>{donePath+=(i?'L':'M')+x(i).toFixed(1)+' '+y(bootFor(d).cur.deg).toFixed(1)+' ';});
-   let dots='';const col={go:'var(--ok)',hold:'var(--hold)',back:'var(--warn)'};
-   dates.forEach((d,i)=>{if(i>todayI)return;const v=verdictKind(keyOf(d));if(!v)return;dots+=`<circle class="ms" cx="${x(i).toFixed(1)}" cy="${(bot+8).toFixed(1)}" r="4" fill="${col[v]}"><title>${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}: ${v==='go'?'quiet':v}</title></circle>`;});
-   const grid=[30,15,0].map(g=>`<line class="grid" x1="${PL}" x2="${W-PR}" y1="${y(g).toFixed(1)}" y2="${y(g).toFixed(1)}"/><text class="tl" x="${PL-4}" y="${(y(g)+3.5).toFixed(1)}" text-anchor="end">${g}°</text>`).join('');
-   $('trendHinge').innerHTML=`<h4>Hinge angle and morning checks</h4><svg viewBox="0 0 ${W} ${H+20}">${grid}${todayLine(H)}<path class="plan" d="${path}"/><path class="line" d="${donePath}"/>${dots}${tick(H+20)}</svg>
-     <div class="lg" style="font-size:11px;color:var(--muted);margin-top:2px"><span style="color:var(--ok)">●</span> quiet &nbsp; <span style="color:var(--hold)">●</span> hold &nbsp; <span style="color:var(--warn)">●</span> back off</div>`;}
-  // 2. Work done per day: calf press (through Oct 14), Chris's program rounds, BFR
-  {const H=72,top=8,bot=H-18,y=v=>bot-(bot-top)*Math.min(1,v/3);const bw=Math.max(3,(W-PL-PR)/N-2);
-   let bars='';dates.forEach((d,i)=>{if(i>todayI)return;const r=days[keyOf(d)];if(!r)return;const work=(r.iso||0)+(r.ankle||0)*1.5+((r.ankleDone||[]).length?0.5:0);const b=r.bfr?1:0;
-     if(work)bars+=`<rect class="bar" x="${(x(i)-bw/2).toFixed(1)}" y="${y(work).toFixed(1)}" width="${bw.toFixed(1)}" height="${(bot-y(work)).toFixed(1)}" rx="2"><title>${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}: ${r.iso?r.iso+' press':''}${r.ankle?' Chris ×'+r.ankle:''}${(r.ankleDone||[]).length?' +'+(r.ankleDone||[]).length+' ex':''}</title></rect>`;
-     if(b)bars+=`<rect class="bar b" x="${(x(i)-bw/2).toFixed(1)}" y="${(bot+3).toFixed(1)}" width="${bw.toFixed(1)}" height="4" rx="1"><title>BFR</title></rect>`;});
-   $('trendDone').innerHTML=`<h4>Sessions per day · <span style="color:var(--hold)">▬</span> BFR</h4><svg viewBox="0 0 ${W} ${H+12}"><line class="grid" x1="${PL}" x2="${W-PR}" y1="${bot}" y2="${bot}"/>${todayLine(H)}${bars}${tick(H+12)}</svg>`;}
-  // 3. Apple Health walking asymmetry (only when there is data)
-  {const pts=dates.map((d,i)=>{const r=days[keyOf(d)];return r&&r.health&&r.health.asym!=null?{i,v:r.health.asym,d}:null;}).filter(Boolean);
-   const el=$('trendWalk');if(pts.length<2){el.innerHTML=pts.length?'<div class="lg" style="font-size:12px;color:var(--muted)">Walking asymmetry: one day logged.</div>':'';return;}
-   const H=80,top=8,bot=H-18,mx=Math.max(20,...pts.map(p=>p.v)),y=v=>bot-(bot-top)*(v/mx);
-   let path='';pts.forEach((p,k)=>{path+=(k?'L':'M')+x(p.i).toFixed(1)+' '+y(p.v).toFixed(1)+' ';});
-   const dots=pts.map(p=>`<circle class="ms" cx="${x(p.i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4" fill="var(--accent)"><title>${p.d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}: ${p.v.toFixed(1)}%</title></circle>`).join('');
-   const last=pts[pts.length-1];
-   el.innerHTML=`<h4>Walking asymmetry, %</h4><svg viewBox="0 0 ${W} ${H+12}"><line class="grid" x1="${PL}" x2="${W-PR}" y1="${bot}" y2="${bot}"/><text class="tl" x="${PL-4}" y="${top+4}" text-anchor="end">${Math.round(mx)}%</text><text class="tl" x="${PL-4}" y="${bot+3}" text-anchor="end">0</text>${todayLine(H)}<path class="line" d="${path}"/>${dots}<text class="tv" x="${(x(last.i)+6).toFixed(1)}" y="${(y(last.v)+4).toFixed(1)}">${last.v.toFixed(1)}%</text>${tick(H+12)}</svg>`;}
-}
-// ---------- weeks ----------
-function renderWeeks(){{const w=weekFor(today),past=!!w&&w.n===7;$('gauges').hidden=past;$('youGrp').hidden=past;$('weeks').hidden=past;}const el=document.getElementById('weeks');el.innerHTML='';const cur=weekFor(today);
-  const order=cur&&cur.n<7?[cur].concat(WEEKS.filter(x=>x.n!==cur.n)):WEEKS;
-  order.forEach(w=>{const d=document.createElement('details');d.className='wk'+(cur&&cur.n===w.n?' now':'');if(cur&&cur.n===w.n)d.open=true;
-    const s=document.createElement('summary');s.innerHTML='<span></span><span class="muted num"></span>';
-    s.children[0].textContent=(cur&&cur.n===w.n?'This week · ':'Week '+w.n+' · ')+w.title;s.children[1].textContent=w.range;
-    const ul=document.createElement('ul');w.points.forEach(p=>{const li=document.createElement('li');li.textContent=p;ul.appendChild(li);});
-    d.append(s,ul);el.appendChild(d);});}
 // ---------- log ----------
 function renderLog(){const el=document.getElementById('log');el.innerHTML='';
   for(let i=0;i<14;i++){const dt=new Date(today.getTime()-i*DAY);const k=keyOf(dt);const d=days[k];if(dt<START&&!d)continue;
@@ -2099,13 +1847,12 @@ function renderLog(){const el=document.getElementById('log');el.innerHTML='';
     const v=d&&verdictOf(d.morning);
     const a=document.createElement('div');a.className='num';a.textContent=dt.toLocaleDateString(undefined,{month:'short',day:'numeric'});
     const b=document.createElement('div');
-    b.textContent=d?([(d.iso||isoPlanned(dt))?'press '+(d.iso||0)+'/'+isoPlanned(dt):'',(d.bfr?'BFR':''),(d.routine?'routine':''),(d.ankle?plural(d.ankle,'session'):''),(d.hingeSet!=null?'hinge → '+d.hingeSet+'°':''),((d.snacks||[]).length?'quick ones ×'+d.snacks.length:''),((d.ankleDone||[]).length?plural(d.ankleDone.length,'exercise'):''),((d.ankleSkip||[]).length?(d.ankleSkip||[]).length+' skipped':''),(d.imagery?'imagery ×'+d.imagery:''),(d.health&&d.health.steps!=null?Math.round(d.health.steps).toLocaleString()+' steps'+(d.health.asym!=null?', asym '+d.health.asym.toFixed(1)+'%':''):''),(d.gym&&d.gym.bike&&d.gym.bike.min?'bike '+d.gym.bike.min+'m':''),(d.legExt?'leg ext'+(d.gym&&d.gym.legExt&&d.gym.legExt.wt?' '+d.gym.legExt.wt+'lb':''):''),(d.aspirin&&d.aspirin.AM&&d.aspirin.PM?'aspirin ✓✓':d.aspirin&&(d.aspirin.AM||d.aspirin.PM)?'aspirin ✓':''),(d.notes?'“'+d.notes.slice(0,36)+(d.notes.length>36?'…':'')+'”':'')].filter(Boolean).join(' · ')):'—';
+    b.textContent=d?([(d.iso?plural(d.iso,'calf press').replace('presss','presses'):''),(d.bfr?'BFR':''),(d.routine?'routine':''),(d.ankle?plural(d.ankle,'session'):''),(d.hingeSet!=null?'hinge → '+d.hingeSet+'°':''),((d.snacks||[]).length?'quick ones ×'+d.snacks.length:''),((d.ankleDone||[]).length?plural(d.ankleDone.length,'exercise'):''),((d.ankleSkip||[]).length?(d.ankleSkip||[]).length+' skipped':''),(d.imagery?'imagery ×'+d.imagery:''),(d.health&&d.health.steps!=null?Math.round(d.health.steps).toLocaleString()+' steps'+(d.health.asym!=null?', asym '+d.health.asym.toFixed(1)+'%':''):''),(d.gym&&d.gym.bike&&d.gym.bike.min?'bike '+d.gym.bike.min+'m':''),(d.legExt?'leg ext'+(d.gym&&d.gym.legExt&&d.gym.legExt.wt?' '+d.gym.legExt.wt+'lb':''):''),(d.aspirin&&d.aspirin.AM&&d.aspirin.PM?'aspirin ✓✓':d.aspirin&&(d.aspirin.AM||d.aspirin.PM)?'aspirin ✓':''),(d.notes?'“'+d.notes.slice(0,36)+(d.notes.length>36?'…':'')+'”':'')].filter(Boolean).join(' · ')):'—';
     if(!d)b.className='muted';
     const c=document.createElement('span');c.className='dot'+(v?' '+v[0]:'');c.title=v?v[1]:'No morning check';
     r.append(a,b,c);el.appendChild(r);}
   if(!el.children.length){el.innerHTML='<div class="muted">Nothing here yet.</div>';}}
 
-document.getElementById('bw').addEventListener('change',e=>{settings.bodyWeight=parseFloat(e.target.value)||null;renderWB();saveSettings();});
 
 function renderNow(){preHint=null;_renderNow();prebuildNext();if(eveningIn()){renderSnackPick();return;}if(weekFor(today)){const bb=$('nowBtns');
   // Quick one is always one tap away, whatever else the day is asking for.
@@ -2139,33 +1886,18 @@ function _renderNow(){
   const txt=$('nowText'), btns=$('nowBtns'); btns.innerHTML='';
   const btn=(label,fn,primary)=>{const b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.onclick=fn;btns.appendChild(b);};
   const gymBtn=()=>btn('Log gym',openGym);
-  const asp=d.aspirin||{};
-  const showAsp=today<=ASPIRIN_END; $('aspirin').hidden=!showAsp;
-  ['AM','PM'].forEach(k=>{const b=$('asp'+k);b.className='pill'+(asp[k]?' on':'');b.textContent=(k==='AM'?'8 AM':'8 PM')+(asp[k]?' ✓':'');b.setAttribute('aria-pressed',String(!!asp[k]));
-    b.onclick=()=>{d.aspirin=Object.assign({},d.aspirin);d.aspirin[k]=!d.aspirin[k];renderNow();queueSave(TODAY);};});
-  const tb=$('thrice');tb.className='pill'+(thriceOn()?' on':'');tb.textContent='3/day'+(thriceOn()?' ✓':'');tb.setAttribute('aria-pressed',String(thriceOn()));
-  tb.onclick=()=>{settings.thrice=!thriceOn();saveSettings();renderAll();};
-  $('doseTxt').textContent=thriceNote(d);
-  {const nb=$('notchBanner');const b=bootFor(today);
-   if(b.changeToday&&b.cur.deg<30){const prevDeg=b.cur.deg+5;const done=d.hingeSet===b.cur.deg;nb.hidden=false;nb.className='notch'+(done?' done':'');
-     nb.innerHTML='<div class="deg">'+(done?b.cur.deg+'°':prevDeg+'°<small>→</small>'+b.cur.deg+'°')+'</div><div><div class="t">'+(done?'Hinge set to '+b.cur.deg+'°. Judge it tomorrow morning.':'Hinge day: down one notch to '+b.cur.deg+'°')+'</div><div class="d">'+(done?(b.next?'Next notch '+b.next.from.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'.':'That\'s neutral.'):'Only if this morning is quiet. If it\'s grumpy, hold a day or two; the ladder slides, it never skips.')+'</div>'+(done?'':'<button id="notchDone">Hinge set to '+b.cur.deg+'° ✓</button>')+'</div>';
-     if(!done){$('notchDone').onclick=()=>{d.hingeSet=b.cur.deg;queueSave(TODAY);renderNow();renderLog();speak('Hinge at '+b.cur.deg+' degrees.');};}}
-   else nb.hidden=true;}
-  $('doseRow').hidden=true;$('sFoot').classList.add('primary');
+  $('sFoot').classList.add('primary');
   $('todayList').hidden=true;$('nowh').textContent='Next up';$('nowh').classList.add('sronly');document.querySelector('.now').classList.remove('evening');
   if(!w){txt.textContent='The plan starts Oct 2.';return;}
   if(eveningIn()){chain=null;renderEvening(txt,btn);return;}
-  const v=verdictKind(TODAY); const isoLeft=isoTarget()-(d.iso||0); const rLeft=1-(d.routine||0);
+  const v=verdictKind(TODAY);
   const toMorning=()=>{const c=$('morningCard');const f=$('morningFold');f._prog=true;f.open=true;setTimeout(()=>{f._prog=false;},80);c.scrollIntoView({behavior:'smooth',block:'start'});};
   const bc='';
-  if(chain==='press'&&!(isoLeft>0&&!(v==='back'&&d.morning&&d.morning.inc==='new')))chain=null;
-  if(chain==='press'){txt.textContent='Morning check done. Calf press next: kneel on the couch, shin supported, front shell on.'+(bfrDay(today)&&isoTarget()>1?' Tonight is BFR.':'');
-    btn('Start calf press',()=>{chain=null;startSession(true,false);},true);btn('Later',()=>{chain=null;renderNow();});return;}
+  if(chain==='press')chain=null;
   if(chain==='home'){const HL=homeLeft(d).length;
     txt.textContent=HL+' exercises, about 18 minutes.'+(bfrPlanned()?' Strength and BFR tonight.':'');
     hint('home',false,false);btn('Start '+(()=>{const k=sessKind('morning');return k.t.toLowerCase()+(k.who?' · '+k.who:'');})(),()=>{chain=null;startSession(false,false,'home');},true);btn('Later',()=>{chain=null;renderNow();});return;}
-  if(chain==='gymnext'){const G=gymLeft(d);txt.textContent='Barefoot PT done. Boot-on PT whenever you\'re at the gym: '+G.length+' exercises, boot on. Skip or jump to fit them between sets.';
-    hint('gym',false,false);btn('Boot-on PT',()=>{chain=null;startSession(false,false,'gym');},true);return;}
+  if(chain==='gymnext')chain=null;
   if(chain==='bfr'){txt.textContent='Quiet morning. BFR first: cuff high on the thigh, seated calf raises 30/15/15/15, cuff off 2 min, knee-bent isometric 30/15/15/15. About 15 minutes, then Chris’s program.';
     btn('Start BFR',()=>{chain=null;startSession(false,false,'bfrpress');},true);btn('Skip BFR today',()=>{chain='foot';d.bfrSkip=1;renderNow();});return;}
   if(chain==='foot'){{const L=ankLeft(d).length,T=ankBases().length-1;txt.textContent=(isoTarget()>0?'Press done. ':(d.bfr>0?'BFR done. ':'Morning check done. '))+'Chris’s program next.'+(L<T?' '+L+' exercises left from earlier.':'');
@@ -2213,92 +1945,11 @@ function _renderNow(){
       if(due){txt.textContent='Time for a quick one.';hint('snack:'+sn,false,false);btn('Quick one · '+nm,()=>startSession(false,false,'snack:'+sn),true);img();return;}
       else{const last=snackLast();txt.textContent='Next quick one around '+new Date(last+55*60000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(rounds===1?'. Evening round '+fmtHM(prefs.evening)+'.':'.');btn('Quick one · '+nm,()=>startSession(false,false,'snack:'+sn));img();return;}}}
   }
-  const isoN=isoTarget(),isoK=d.iso||0;
-  const pressTime=isoN===1?h>=17:isoN===2?(isoK===0?h>=11:h>=17):(isoK===0?h>=7:isoK===1?h>=14:h>=19);
-  const bfrToday=bfrDay(today)&&!(d.bfr>0)&&v!=='back'&&(h>=17||isoTarget()===1);
-  if(isoLeft>0&&pressTime){
-    if(bfrToday){txt.textContent='BFR night. Cuff on, then seated and standing calf raises, 4 × 8 each. This counts as tonight\'s press slot.';btn('Start BFR calf',()=>startSession(true,false,'bfrpress'),true);btn('Plain calf press instead',()=>startSession(true,false));}
-    else{txt.textContent=(v==='back'?'Easy day: one press session only, no cuff. ':'')+'Time for the calf press. 4 × 30 s, about 12 minutes, fully guided.'+(isoN===3?' Third one tonight only if the afternoon one was before 3.':'');btn('Start calf press',()=>startSession(true,false),true);}
-    return;}
-  const extras=()=>{if(!d.foot&&h<23)btn('Chris’s program',()=>startSession(false,false,'ankle'));};
-  if(isoLeft>0){extras();txt.textContent='Calf press comes '+(isoN===1?'tonight.':isoN===2?(isoK===0?'late morning.':'tonight.'):(isoK===0?'right after the morning check.':isoK===1?'mid-afternoon, after 2.':'tonight, after 7.'));btn('Start calf press now',()=>startSession(true,false));return;}
-  if(!d.foot&&h<23){txt.textContent='Presses done. Chris’s program next: barefoot first.';btn((d.ankleDone||[]).length?'Resume Chris’s program':'Start Chris’s program',()=>startSession(false,false,'ankle'),true);if((d.imagery||0)<2)btn('Imagery',()=>startSession(false,false,'imagery'));return;}
-  if(false){txt.textContent=(d.imagery?'Bedtime imagery. ':'')+'Five minutes, eyes closed, voice-led. Good for the 1 a.m. wake-ups too.';hint('imagery',false,false);btn('Start imagery',()=>startSession(false,false,'imagery'),true);return;}
   txt.textContent='All done for today.';
 }
-function renderBoot(){const b=bootFor(today);
-  $('booth').textContent=b.cur.hinge; $('bootPad').textContent=b.cur.deg===30?'Fixed at 30° through Oct 15. First notch comes with full weight on Oct 16.':(b.next&&b.cur.deg>0?'One 5° notch every 3 days until neutral Fri Oct 30.':'');
-  const frac=(30-b.cur.deg)/30; const n=$('needle'), f=$('dialFill');
-  n.style.transformOrigin='56px 62px'; n.removeAttribute('transform');
-  if(!n.dataset.init){n.dataset.init='1';n.style.transform='rotate(-90deg)';f.style.strokeDashoffset='144.5';
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{n.style.transform='rotate('+(-90+180*frac)+'deg)';f.style.strokeDashoffset=String(144.5*(1-frac));}));}
-  else{n.style.transform='rotate('+(-90+180*frac)+'deg)';f.style.strokeDashoffset=String(144.5*(1-frac));}
-  $('bootNext').textContent=b.changeToday?('Today: '+b.cur.label+'. Judge it tomorrow morning.'):
-    (b.next?('Next: '+b.next.from.toLocaleDateString(undefined,{month:'short',day:'numeric'})+'.'):'Neutral. Wean is '+CONFIG.surgeon+'\'s call.');
-}
-function isoPlanned(d){if(d>=PRESS_END)return 0;const w=weekFor(d);if(!w||w.n===7)return w?2:0;return d>=TWICE_FROM?2:(w.iso||2);}
-const QUESTIONS=['Straight-knee calf holds: when?','Out-of-boot press into a scale once the hinge is at neutral?','Boot wean timeline, and heel lift in the shoe after?','Scar massage: okay to start?','PT flagged the soleus as the weak link after the non-op rehab. Bias strengthening to bent-knee work (seated calf raise) once cleared? When?','BFR: daily from Oct 15 (Chris), seated calf raise 30/15/15/15 + knee-bent isometric 4×8 under cuff; pressure not yet measured. Okay to continue daily?','Driving (automatic, left foot)?','Calf press in the splint instead of the boot, now that splint-on exercise is cleared?','Stop aspirin today?','Was the old non-op repair elongated, or mostly adhesions?'];
-function buildReport(){
-  const end=today<new Date(2026,9,30)?today:new Date(2026,9,29);
-  const list=[];for(let d=new Date(START);d<=end;d=new Date(d.getTime()+DAY))list.push(new Date(d));
-  let pressDone=0,pressPlanned=0,bfr=0,routine=0,legExt=0,quiet=0,held=0,back=0,checked=0,aspirin=0,aspirinDays=0,bikeMin=0,bikeDays=0,gymDays=0;
-  const flagged=[];
-  list.forEach(d=>{const k=keyOf(d),r=days[k]||{};pressDone+=r.iso||0;pressPlanned+=isoPlanned(d);bfr+=r.bfr||0;routine+=r.routine?1:0;legExt+=r.legExt?1:0;
-    if(d<=ASPIRIN_END){aspirinDays++;if(r.aspirin&&r.aspirin.AM&&r.aspirin.PM)aspirin++;}
-    const g=r.gym||{};if(g.bike&&g.bike.min){bikeMin+=g.bike.min;bikeDays++;} if(r.legExt||(g.bike&&g.bike.min))gymDays++;
-    const v=verdictKind(k);if(v){checked++;if(v==='go')quiet++;else if(v==='hold')held++;else back++;}
-    if(v==='back'||v==='hold'||r.notes)flagged.push({d,v,notes:r.notes,inc:r.morning&&r.morning.inc==='new'});});
-  const n=list.length;
-  return {list,n,pressDone,pressPlanned,bfr,routine,legExt,quiet,held,back,checked,aspirin,aspirinDays,flagged,end,bikeMin,bikeDays,gymDays};
-}
-function renderReport(){const r=buildReport();
-  $('rsub').textContent=CONFIG.repairLong.replace(/, \d{4}$/,'')+' · Day '+r.n+' of 28 since clearance · '+fmt(START)+' – '+fmt(r.end);
-  const st=$('rstats');st.innerHTML='';
-  const tile=(v,l,small)=>{const e=document.createElement('div');e.className='stat';e.innerHTML='<div class="v"></div><div class="l"></div>';e.querySelector('.v').innerHTML=v+(small?'<small>'+small+'</small>':'');e.querySelector('.l').textContent=l;st.appendChild(e);};
-  tile(r.pressDone,'calf press sessions','/'+r.pressPlanned);tile(r.bfr,'BFR sessions');tile(r.quiet,'quiet mornings',r.checked?'/'+r.checked:'');
-  tile(r.back,'backed-off days');tile(r.gymDays,'gym days',r.bikeMin?' · '+r.bikeMin+' min bike':'');tile(r.aspirin,'aspirin days complete','/'+r.aspirinDays);
-  const cal=$('rcal');cal.innerHTML='';
-  for(let i=0;i<42;i++){const d=new Date(START.getTime()+i*DAY);const k=keyOf(d);const rec=days[k];const v=verdictKind(k);
-    const e=document.createElement('div');e.className='d'+(v?' '+v:'')+(d>today?' future':'')+(k===TODAY?' today':'');e.textContent=d.getDate();
-    if(rec){const p=document.createElement('div');p.className='p';for(let j=0;j<(rec.iso||0);j++){const x=document.createElement('i');p.appendChild(x);}if(rec.bfr){const x=document.createElement('i');x.className='b';p.appendChild(x);}if(rec.routine){const x=document.createElement('i');x.className='r';p.appendChild(x);}if(rec.gym&&((rec.gym.bike&&rec.gym.bike.min)||rec.legExt)){const x=document.createElement('i');x.className='g';p.appendChild(x);}e.appendChild(p);}
-    e.title=fmt(d);cal.appendChild(e);}
-  const prog=$('rprog');prog.innerHTML='';
-  const row=(k,t)=>{const e=document.createElement('div');e.className='row';e.innerHTML='<div class="k"></div><div></div>';e.children[0].textContent=k;e.children[1].textContent=t;prog.appendChild(e);};
-  row('Weight','Cleared Oct 2: ramp to 50% through Oct 15, then full weight in the boot from Oct 16. Today\'s ceiling: '+ceilingToday()+'%'+(settings.bodyWeight?' (~'+Math.round(settings.bodyWeight*ceilingToday()/100)+' lb)':'')+'.');
-  const b=bootFor(today);row('Hinge','VACOped '+b.cur.hinge+'. Fixed at 30° through Oct 15; then 5° notches: 25° Oct 16, 20° Oct 18, 15° Oct 21, 10° Oct 24, 5° Oct 27, neutral Oct 30.');
-  row('Press','Isometric plantarflexion in the boot, knee bent, ~50% effort, 4 × 30 s, 3 s ramps. Once daily Oct 2–5; twice daily from Oct 6 when mornings were quiet; up to 3 from Oct 11. Dropped Oct 15 in favor of Chris\'s program (25% band isometrics, knee straight and bent).');
-  row('BFR','Thigh cuff (pressure not yet measured). Mon/Wed/Fri evenings Oct 5–14: 30/15/15/15 light in-boot plantarflexion squeezes. From Oct 15, per Chris: daily, mornings after a quiet check — seated calf raise 30/15/15/15, cuff off 2 min, knee-bent isometric 30/15/15/15 × 3 s squeezes, each block under 10 min.');
-  row('Foot / imagery','From Oct 11: foot intrinsics boot off in the splint (toe yoga, short-foot holds, toe spreads, towel scrunches), ~6 min, 5×/week ('+Object.values(days).filter(x=>x&&x.foot).length+' sessions). Motor imagery of calf raises and walking, 5 min, up to 2×/day ('+Object.values(days).reduce((a,x)=>a+((x&&x.imagery)||0),0)+' sessions).');
-  {const hs=r.list.map(d=>({d,h:(days[keyOf(d)]||{}).health})).filter(x=>x.h);if(hs.length){const f=hs[0],l=hs[hs.length-1];
-    const avg=k=>{const v=hs.map(x=>x.h[k]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;};
-    row('Walking (Apple Health)',hs.length+' days logged. Avg steps '+Math.round(avg('steps')||0).toLocaleString()+'. First ('+fmt(f.d)+'): '+hSummary(f.h)+'. Latest ('+fmt(l.d)+'): '+hSummary(l.h)+'. iPhone gait numbers in a boot and on crutches are noisy; trend matters more than value.');}}
-  {const hs=r.list.filter(d=>(days[keyOf(d)]||{}).hingeSet!=null).map(d=>fmt(d)+' → '+days[keyOf(d)].hingeSet+'°');if(hs.length)row('Hinge changes logged',hs.join('; ')+'.');}
-  row('Gym','Recumbent bike, easy, heel on pedal, 10–15 min as warm-up ('+r.bikeDays+' days, '+r.bikeMin+' min). Leg extensions with ankle pointed, boot on, 1–2×/week ('+r.legExt+' sessions).');
-  row('Also','Toe curls and wiggles; scar and nerve-spot desensitization once the incision sealed (from ~Oct 6). PT home program (brace, pelvic tilt, trunk rotation, towel-roll quad set, long-sitting hip rotation, glute set) Oct 12–15; from Oct 15 only the long-sitting hip rotation kept (internal-rotation deficit), now in Chris\'s program. Core, quad and glute covered by gym work 2×/week. No leg press, inversion/eversion, stretching, or dorsiflexion.');
-  const notes=$('rnotes');notes.innerHTML='';
-  if(!r.flagged.length){notes.innerHTML='<div class="muted" style="font-size:13.5px">No flagged mornings or notes yet.</div>';}
-  r.flagged.forEach(f=>{const e=document.createElement('div');e.className='row';e.innerHTML='<div class="k"></div><div></div>';e.children[0].textContent=f.d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
-    e.children[1].textContent=[f.v==='back'?'Backed off':f.v==='hold'?'Held':'',f.inc?'incision flagged':'',f.notes||''].filter(Boolean).join(' · ');notes.appendChild(e);});
-  const q=$('rq');q.innerHTML='';QUESTIONS.forEach(t=>{const li=document.createElement('li');li.textContent=t;q.appendChild(li);});
-  $('rfoot').textContent='Generated '+new Date().toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' from Achilló. Self-reported.';
-}
-function reportText(){const r=buildReport();const b=bootFor(today);
-  const L=[];L.push('ACHILLES RECOVERY REPORT — '+CONFIG.name);L.push(CONFIG.repairLong+' ('+CONFIG.surgeon+'). Covers '+fmt(START)+' – '+fmt(r.end)+' ('+r.n+' days).');L.push('');
-  L.push('SUMMARY');L.push('- Calf press sessions: '+r.pressDone+' of '+r.pressPlanned+' planned');L.push('- BFR sessions: '+r.bfr);L.push('- Morning checks: '+r.checked+' ('+r.quiet+' quiet, '+r.held+' held, '+r.back+' backed off)');
-  L.push('- Gym days: '+r.gymDays+'; bike '+r.bikeDays+' days / '+r.bikeMin+' min; leg extension sessions: '+r.legExt+'; routine days: '+r.routine);L.push('- Aspirin both doses: '+r.aspirin+' of '+r.aspirinDays+' days');L.push('- Weight ceiling today: '+ceilingToday()+'%; hinge: '+b.cur.hinge);L.push('');
-  L.push('PROTOCOL AS RUN');L.push('- Weight: ramp to 50% through Oct 15, then full weight in boot from Oct 16.');L.push('- Hinge: 30° fixed through Oct 15, then 5° notches: 25° Oct 16, 20° Oct 18, 15° Oct 21, 10° Oct 24, 5° Oct 27, neutral Oct 30.');
-  L.push('- Press: isometric plantarflexion in boot, knee bent, ~50% effort, 4x30s, 3s ramps. 1x/day Oct 2–5, 2x/day from Oct 6 when mornings quiet. Dropped Oct 15 for Chris\'s program.');L.push('- BFR: thigh cuff, Mon/Wed/Fri evenings Oct 5–14 (30/15/15/15 in-boot squeezes); daily mornings from Oct 15 per Chris: seated calf raise 30/15/15/15, cuff off 2 min, knee-bent isometric 30/15/15/15 x 3s squeezes. Pressure not yet measured.');L.push('- Also: quad sets, glute squeezes, SLR, side-lying abduction; leg extensions with ankle pointed. No leg press, inversion/eversion, stretching, dorsiflexion.');L.push('');
-  L.push('FLAGGED MORNINGS / NOTES');if(!r.flagged.length)L.push('- none');r.flagged.forEach(f=>L.push('- '+f.d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+': '+[f.v==='back'?'backed off':f.v==='hold'?'held':'',f.inc?'incision flagged':'',f.notes||''].filter(Boolean).join('; ')));L.push('');
-  L.push('DAY LOG');r.list.forEach(d=>{const k=keyOf(d),x=days[k]||{};const v=verdictKind(k);const gg=x.gym||{};L.push('- '+d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+': press '+(x.iso||0)+'/'+isoPlanned(d)+(x.bfr?', BFR':'')+(x.routine?', routine':'')+(gg.bike&&gg.bike.min?', bike '+gg.bike.min+'m'+(gg.bike.watts?' @'+gg.bike.watts+'W':''):'')+(x.legExt?', leg ext'+(gg.legExt&&gg.legExt.wt?' '+gg.legExt.wt+'lb':''):'')+(gg.notes?' ['+gg.notes+']':'')+(v?', morning '+v:'')+(x.notes?' — '+x.notes:''));});L.push('');
-  {const hs=r.list.filter(d=>(days[keyOf(d)]||{}).health);if(hs.length){L.push('WALKING (APPLE HEALTH)');hs.forEach(d=>L.push('- '+d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+': '+hSummary(days[keyOf(d)].health)));L.push('');}}
-  L.push('QUESTIONS');QUESTIONS.forEach(t=>L.push('- '+t));
-  return L.join('\n');}
-$('openReport').onclick=()=>{renderReport();document.querySelector('.wrap').classList.add('report-mode');window.scrollTo(0,0);};
-$('closeReport').onclick=()=>{document.querySelector('.wrap').classList.remove('report-mode');};
-$('copyReport').onclick=async e=>{const t=reportText();const b=e.currentTarget;try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(err){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');b.textContent='Copied';}catch(e2){b.textContent='Select and copy';ta.style.opacity='1';ta.style.inset='10% 5%';ta.style.width='90%';ta.style.height='70%';return;}document.body.removeChild(ta);}setTimeout(()=>b.textContent='Copy as text',1800);};
 function lastGym(key){for(let i=1;i<60;i++){const r=days[keyOf(new Date(today.getTime()-i*DAY))];if(r&&r.gym&&r.gym[key])return r.gym[key];}return null;}
 function renderGym(){const el=$('gym'); if(el.contains(document.activeElement))return; const d=day(); d.gym=d.gym||{}; const g=d.gym; el.innerHTML='';
-  const w=weekFor(today)||WEEKS[0];
+  const w=weekFor(today)||{n:1,legExt:2};
   let lx=0;for(let i=0;i<7;i++){const dt=new Date(today.getTime()-i*DAY);if(weekFor(dt)&&weekFor(dt).n!==w.n)break;const r=days[keyOf(dt)];if(r&&r.legExt)lx++;}
   const save=()=>{renderLog();queueSave(TODAY);};
   const rowEl=(title,sub)=>{const r=document.createElement('div');r.className='gymbig';r.innerHTML='<div><div class="t"></div><div class="s"></div></div><div class="ctl"></div>';r.querySelector('.t').textContent=title;r.querySelector('.s').textContent=sub;el.appendChild(r);return r.querySelector('.ctl');};
@@ -2359,7 +2010,6 @@ function renderSettings(){
   const pc=$('poolChk');pc.innerHTML='';SNACK_POOL.forEach(k=>{const def=ANK_DEF.find(x=>x[0]===k);const b=document.createElement('button');b.textContent=def?exShort(k):k;const on=(prefs.pool||SNACK_POOL).includes(k);b.className=on?'on':'';
     b.onclick=()=>{let pool=(prefs.pool||SNACK_POOL).slice();if(on){if(pool.length<=1)return;pool=pool.filter(x=>x!==k);}else pool.push(k);prefs.pool=pool;savePrefs();renderSettings();renderNow();};pc.appendChild(b);});
   // weight
-  const bw2=$('bw2');bw2.value=settings.bodyWeight||'';bw2.onchange=()=>{settings.bodyWeight=parseFloat(bw2.value)||null;$('bw').value=bw2.value;renderWB();saveSettings();};
   // diagnostics
   const diagText=()=>{const v=($('ver')||{}).textContent||'';return ['Achilló diagnostics',v,'UA: '+navigator.userAgent,'mode: '+(window.__nativeAudio?'native audio':'web audio')+(window.__nativeAudioMissing?' ('+window.__nativeAudioMissing+')':''),'prefs: '+JSON.stringify(prefs),'sound '+sound+' voice '+voice+' vol '+vol,'',...dbgBuf].join('\n');};
   $('diagView').onclick=()=>{const b=$('diagBox');b.hidden=!b.hidden;b.textContent=diagText();b.scrollTop=b.scrollHeight;};
@@ -2383,18 +2033,17 @@ function setTab(t){const w=document.querySelector('.wrap');
   curTab=t;w.dataset.tab=t==='settings'?'none':t;document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
   if(t!=='settings'){w.classList.remove('tabfade');void w.offsetWidth;w.classList.add('tabfade');}
   document.querySelectorAll('details.tabopen').forEach(d=>{d.open=true;});
-  window.scrollTo(0,0);if(t==='trends'){renderProgress();renderTrends();}}
+  window.scrollTo(0,0);if(t==='trends'){renderProgress();}}
 document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 document.querySelector('.wrap').dataset.tab='today';
 const _closeSettings=closeSettings;closeSettings=function(){_closeSettings();if(curTab==='settings')setTab('today');};
 $('setClose').onclick=()=>closeSettings();
-(function(){const v={eyebrow:CONFIG.side+' '+CONFIG.injury+' · '+CONFIG.repair,clinicPhone:CONFIG.clinicPhone,afterHoursPhone:CONFIG.afterHoursPhone,reportFor:'For '+CONFIG.surgeon};document.querySelectorAll('[data-cfg]').forEach(e=>{const t=v[e.dataset.cfg];if(t!=null)e.textContent=t;});})();
+(function(){const v={clinicPhone:CONFIG.clinicPhone,afterHoursPhone:CONFIG.afterHoursPhone};document.querySelectorAll('[data-cfg]').forEach(e=>{const t=v[e.dataset.cfg];if(t!=null)e.textContent=t;});})();
 function renderRings(){try{const d=day();const g=prefs.snackGoal||8;
   const v=[[Math.min(d.ankle||0,2),2,490],[Math.min((d.snacks||[]).length,g),g,371]];
   v.forEach(([n,max,c],i)=>{$('rg'+(i+1)).setAttribute('stroke-dasharray',(c*n/max).toFixed(1)+' '+c);$('rn'+(i+1)).innerHTML=n+'<small> / '+max+'</small>';});
   $('rings').setAttribute('aria-label','Today: '+v[0][0]+' of 2 rounds, '+v[1][0]+' of '+g+' quick ones');
-  const b=bootFor(today);const hc=$('hChip');const nx=b.next;
-  hc.innerHTML=b.cur&&nx?'<b>'+(d.hingeSet!=null&&b.changeToday?d.hingeSet:b.cur.deg)+'°</b>'+(nx?' <span>→ '+nx.deg+'° '+nx.from.toLocaleDateString(undefined,{weekday:'short'})+'</span>':''):'';}catch(e){}}
+}catch(e){}}
 $('nowText').onclick=()=>$('nowText').classList.toggle('open');
 $('audRetry').onclick=()=>{$('audWarn').hidden=true;$('audWarnT').textContent='Audio didn\'t start.';if(paused)$('tPause').click();stopTrack();startTrack();};
 $('shareLog2').onclick=()=>$('shareLog').click();
@@ -2568,10 +2217,8 @@ function textSize(){try{const p=document.createElement('span');p.style.cssText='
   const ts=Math.max(.9,Math.min(2,(px||17)/17));document.documentElement.style.setProperty('--ts',ts.toFixed(3));document.documentElement.classList.toggle('bigtype',ts>=1.35);}catch(e){}}
 textSize();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')textSize();});
 
-function renderAll(){envCheck();renderRings();renderProgress();renderTrends();renderNow();renderBoot();renderGym();renderHeader();renderWB();renderTasks();renderMorning();renderWeeks();renderLog();renderHealth();renderAnkle();}
+function renderAll(){envCheck();renderRings();renderProgress();renderNow();renderGym();renderHeader();renderTasks();renderMorning();renderLog();renderHealth();renderAnkle();}
 setInterval(()=>{if(!sess)renderNow();},600000);
-(function(){const g=$('dialTicks');for(let k=0;k<=6;k++){const a=Math.PI-(Math.PI*k/6);const x1=56+40*Math.cos(a),y1=62-40*Math.sin(a),x2=56+45*Math.cos(a),y2=62-45*Math.sin(a);
-  const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);g.appendChild(l);}})();
 // load local first
 settings=local.get('settings')||{};
 for(let i=0;i<40;i++){const k=keyOf(new Date(today.getTime()-i*DAY));const v=local.get('day:'+k);if(v)days[k]=v;}
@@ -2584,7 +2231,7 @@ resumeSession();
   mode='db';setStatus('Synced to your log.');
   db.collection('days').onSnapshot(snap=>{snap.docs.forEach(doc=>{if(!doc.exists)return; if(doc.metadata&&doc.metadata.hasPendingWrites)return; const remote=JSON.parse(JSON.stringify(doc.data())); days[doc.id]=doc.id===TODAY?mergeDay(days[TODAY],remote):remote;});renderAll();},
     e=>setStatus('Live sync stopped. Reload to reconnect.'));
-  db.doc('settings/profile').onSnapshot(s=>{if(s.exists){settings=Object.assign({},s.data());renderWB();}},()=>{});
+  db.doc('settings/profile').onSnapshot(s=>{if(s.exists){settings=Object.assign({},s.data());}},()=>{});
 })();
 })();
 </script>
