@@ -278,7 +278,7 @@ window.__shareDiag = async (text) => {
 async function shareLog() {
   const st = await askState();
   if (!st) return;
-  const payload = { exported: new Date().toISOString(), app: 'Achilles Rebuild Log (iOS)', days: st.log };
+  const payload = { exported: new Date().toISOString(), app: 'Achilles Rebuild Log (iOS)', days: st.log, sessions: st.sessions || {} };
   const name = `achilles-log-${st.today}.json`;
   try {
     const f = await Filesystem.writeFile({ path: name, data: JSON.stringify(payload, null, 1), directory: Directory.Cache, encoding: Encoding.UTF8 });
@@ -316,7 +316,8 @@ whenReady(async () => {
     .then((r) => { if (!r || !r.ok) { hapNote('basic taps only (' + pattern + ': ' + ((r && r.error) || 'Core Haptics unavailable') + ')'); fallback(pattern); } else hapNote(r.retried ? 'full patterns (engine restarted)' : 'full patterns'); })
     .catch((e) => { hapNote('basic taps only (' + ((e && (e.message || e.code)) || 'native module missing') + ')'); fallback(pattern); });
   window.__buzz = buzz;
-  window.addEventListener('ach:done', () => { if (prefs().haptics) buzz('success'); });
+  let doneAt = 0;
+  window.addEventListener('ach:done', () => { doneAt = Date.now(); if (prefs().haptics) buzz('success'); });
   document.addEventListener('click', (e) => { if (prefs().haptics && e.target.closest && e.target.closest('button') && !e.target.closest('.hapBtns')) Haptics.impact({ style: ImpactStyle.Light }).catch(() => {}); }, true);
 
   await registerActions();
@@ -336,7 +337,7 @@ whenReady(async () => {
     const d = e.detail || {}; keep(true);
     if (d.quiet || !prefs().haptics) return;
     const k = d.kind, s = d.secs || 1;
-    if (k === 'setup') buzz('setup');
+    if (k === 'setup') { if (Date.now() - doneAt > 400) buzz('setup'); }
     else if (d.rest) buzz('rest');
     else if (d.first && d.reps > 1 && d.rep === d.reps - 1) { buzz('lastrep'); setTimeout(() => buzz(k === 'up' ? 'up' : k, Math.max(0.3, s - 0.3)), 280); }
     else if (k === 'up') buzz('up', s);
@@ -353,7 +354,7 @@ whenReady(async () => {
     if ((d.rest || d.kind === 'setup') && d.left >= 1 && d.left <= 3) buzz('tick');
     if (d.cuff != null) { const lvl = d.cuff >= 600 ? 2 : d.cuff >= 480 ? 1 : 0; if (lvl > cuffWarned) { cuffWarned = lvl; buzz('warn'); } }
   });
-  window.addEventListener('ach:session', (e) => { if (e.detail && e.detail.active === false) { cuffWarned = 0; buzz('stop'); } });
+  window.addEventListener('ach:session', (e) => { if (e.detail && e.detail.active === false) { cuffWarned = 0; if (!e.detail.complete) buzz('stop'); } });
   window.addEventListener('ach:paused', () => buzz('stop'));
   window.addEventListener('ach:session', (e) => { if (e.detail && e.detail.active === false) keep(false); });
 

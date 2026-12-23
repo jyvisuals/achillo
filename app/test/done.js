@@ -9,7 +9,7 @@ console.log('focus:',await p.evaluate(()=>document.querySelector('.wrap').classL
 await p.evaluate(()=>{__t.sess.doneEx.push("bev_1");}); // one exercise actually done, the rest skipped
 for(let i=0;i<1500;i++){const h=await p.evaluate(()=>document.getElementById("sRun").hidden);if(h)break;await p.evaluate(()=>document.getElementById('tSkip').click());await p.waitForTimeout(15);}
 await p.waitForTimeout(2200);
-console.log('done screen:',await p.evaluate(()=>document.querySelector('.wrap').classList.contains('donemode')),await p.textContent('#doneH'),'|',await p.textContent('#doneSub'),'| rounds',await p.textContent('#dRounds'));
+console.log('done screen:',await p.evaluate(()=>document.querySelector('.wrap').classList.contains('donemode')),await p.textContent('#doneH'),'|',await p.textContent('#doneSub'),'| rounds',await p.evaluate(()=>__t.day().ankle));
 await p.screenshot({path:'test/out/s7-done.png'});
 await p.click('#doneOk');await p.waitForTimeout(300);console.log('ring1:',await p.getAttribute('#rg1','stroke-dasharray'),errs);
 await b.close();})();

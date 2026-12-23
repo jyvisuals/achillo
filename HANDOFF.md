@@ -32,7 +32,7 @@ node test/<name>.js      # run one test
 
 The tests load `file:///home/claude/achilles-app/test/out/index.html` and use Chromium at `/opt/pw-browsers/chromium`. Elsewhere, symlink `/home/claude/achilles-app` to `app/`, or change those two paths.
 
-These tests already failed before recent work, so don't chase them: `away`, `bake`, `bookends`, `pocket`, `ring2`, `settings`.
+These tests already failed before recent work, so don't chase them: `away`, `bake`, `pocket`, `ring2`, `settings`.
 
 Good tests to run after most changes: `newplan`, `missnight`, `eveonly`, `noimagery`, `plan`, `hips`, `map`, `mapview`, `seed`, `done`, `hap`.
 
@@ -71,3 +71,9 @@ The version is frozen at `1.2.119` in `ci_post_clone.sh`, so external testers on
 
 - `PLAN.md`: how to edit the program file.
 - "Achilló for PT practices: full plan" (Claude doc, Dec 18 2026): pilot plan for Chris's practice. https://claude.ai/artifact/DfWUkRGsNFVE885iVnGczo
+
+## Finishing and progress (branch `finish-design`)
+- Session records are new and separate: `ach:sx:YYYY-MM-DD` holds a list of `{id, at, kind, title, min, full, ex:[{g,n,s,of,u}]}`. Day records (`ach:day:*`) keep their old shape and are never rewritten.
+- `ach:undo` holds the last session's before/after counters for the Undo on Today. `SESS_FIELDS` lists what undo may touch.
+- Bookends (morning prompts, delights, readings) was removed from the app. Old entries stay in `day.be` and still export.
+- `node test/finish.js` covers it on fake data; shots land in `test/out/fin/`.

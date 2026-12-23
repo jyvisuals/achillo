@@ -7,5 +7,5 @@ await p.goto('file://'+process.cwd()+'/test/out/index.html');await p.waitForTime
 await p.evaluate(()=>document.querySelector('#nowBtns button.primary').click());await p.waitForTimeout(300);
 for(let i=0;i<120;i++){const h=await p.evaluate(()=>document.getElementById('sRun').hidden);if(h)break;await p.evaluate(()=>{window.__off+=20000;});await p.waitForTimeout(120);}
 await p.waitForTimeout(2300);
-console.log('done screen:',await p.evaluate(()=>document.querySelector('.wrap').classList.contains('donemode')),await p.textContent('#doneH'),'|',await p.textContent('#doneSub'),'|',await p.textContent('#dEx'),'ex',await p.textContent('#dMin'),'min | rounds',await p.textContent('#dRounds'),errs);
+console.log('done screen:',await p.evaluate(()=>document.querySelector('.wrap').classList.contains('donemode')),await p.textContent('#doneH'),'|',await p.textContent('#doneSub'),'|',await p.textContent('#doneList'),'ex',await p.textContent('#doneList'),'min | rounds',await p.textContent('#doneList'),errs);
 await p.screenshot({path:'test/out/s7-done.png'});await b.close();})();
