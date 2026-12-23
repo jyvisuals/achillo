@@ -46,7 +46,7 @@ section{background:var(--surface);border:1px solid var(--line);border-radius:var
 .row2 h2{font-size:17px}
 .row2 .muted{font-size:12.5px;line-height:1.35}
 /* hero */
-header.hero{background:var(--hero);color:var(--hero-ink);border-radius:var(--r);padding:14px 16px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+header.hero{background:var(--hero);color:var(--hero-ink);border-radius:var(--r);padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
 header.hero .eyebrow{color:var(--hero-muted)}
 .dayline{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .daynum{font-family:var(--display);font-weight:800;font-size:46px;line-height:.9;letter-spacing:-.03em}
@@ -303,7 +303,7 @@ html.tabs .wrap:not(.focus) #audRow{display:none}
 :root{--ts:1}
 .sronly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .undorow{min-height:20px;display:flex;align-items:center;justify-content:center;width:100%}
-.undochip:not([hidden]){margin:-6px 0}.undorow:has(.undochip:not([hidden])) #sStep{position:absolute;opacity:0}
+.undochip:not([hidden]){margin:-6px 0}.undorow:has(.undochip:not([hidden])) #sStep{display:none}
 .xtext{position:absolute;left:0;right:0;top:0;display:none;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:calc(16px*var(--ts))}
 .xtext b{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.08;letter-spacing:-.02em;margin-top:28px}
 .wrap.focus.xflash .xtext{display:flex}.wrap.focus.xflash :is(.undorow,#sName,#tCue,#sNext,#tHelp){visibility:hidden}
@@ -576,7 +576,7 @@ pre.rtext{display:none}
     </div>
     <div class="strip" id="strip" aria-hidden="true"></div>
     <div class="striplabels"><span style="left:0">Oct 2</span><span style="left:33.3%">50%</span><span style="left:50%">100%</span><span style="left:76%">neutral</span><span style="left:100%">Nov 12</span></div>
-    <div class="status" id="status">Loading your log…</div>
+    <div class="status" id="status" hidden></div>
     <button id="shareLog" class="pill" hidden style="margin-top:6px">Share log</button>
   </header>
 
@@ -594,8 +594,7 @@ pre.rtext{display:none}
   </section>
 
   <section aria-labelledby="nowh" class="now" data-t="today">
-    <div class="eyebrow">Right now</div>
-    <h2 id="nowh">Next up</h2>
+    <h2 id="nowh" class="sronly">Next up</h2>
     <div class="verdict go" id="nowDone" hidden></div>
     <div class="notch" id="notchBanner" hidden></div>
     <div id="nowText" class="cue"></div>
@@ -620,7 +619,7 @@ pre.rtext{display:none}
   </section>
   <section id="quietCard" data-t="trends" aria-labelledby="quietH" hidden><h2 id="quietH">Mornings you marked quiet</h2><div id="quietBars"></div></section>
 
-  <div class="row2" data-t="trends">
+  <div class="row2" data-t="trends" id="gauges">
   <section aria-labelledby="wbh">
     <div class="eyebrow">Weight ceiling</div>
     <div class="big num" id="wbPct">—</div>
@@ -650,10 +649,9 @@ pre.rtext{display:none}
   </div>
 
   <section aria-labelledby="isoh" id="sessionCard" data-t="today">
-    <div class="eyebrow" id="sEyebrow">Guided session</div>
     <h2 id="isoh">Start a session</h2>
     <div class="btns" id="sPick">
-      <button id="sBfrPress">BFR calf (seated + standing, 4 × 8)</button>
+      <button id="sBfrPress">BFR calf</button>
       <button id="sBfrQuad">BFR quad set</button>
       <button id="sFoot">Next round</button>
 
@@ -661,9 +659,9 @@ pre.rtext{display:none}
       <button id="sHips">Hips (16 min)</button>
 
     </div>
-    <details class="ankpick" id="ankPick"><summary>Program · pick any exercise</summary><div id="ankList"></div></details>
+    <details class="ankpick" id="ankPick"><summary>All exercises</summary><div id="ankList"></div></details>
     <div class="envnote" id="envNote" hidden></div>
-    <div class="muted" id="sPickNote" style="font-size:12.5px">Guided, with voice and beeps. Checks itself off. BFR daily from Oct 15, first thing after a quiet morning check (seated calf raise 30/15/15/15, cuff off 2 min, knee-bent isometric 30/15/15/15); Chris’s program then skips those two. BFR quad is a separate cuff bout for gym days. Barefoot PT (boot off: BFR calf raises → scar massage → BFR isometric → the rest) in the morning. Stop anytime; it picks up where you left off. Imagery: after a press and at bedtime.</div>
+    <div class="muted" id="sPickNote" style="font-size:12.5px"></div>
     <div class="timer" id="sRun" hidden>
       <div class="cmap" id="cmap" aria-hidden="true">
           <svg viewBox="0 0 220 320" id="cmapSvg">
@@ -747,7 +745,7 @@ pre.rtext{display:none}
         <div class="cue" id="tCue"></div>
         <div class="reps" id="reps" aria-label="Reps done"></div>
         <div class="muted" style="font-size:13px" id="sNext"></div>
-        <div class="resumecard" id="resumeCard" hidden><div class="rc-t">Picking up where you stopped</div><div class="rc-b" id="rcBody"></div><div class="rc-btns"><button id="rcResume" class="pill go">Resume</button><button id="rcRestart" class="pill">Restart this exercise</button><button id="rcEnd" class="pill">End session</button></div></div><div class="sctl" id="ctlRow">
+        <div class="resumecard" id="resumeCard" hidden><div class="rc-t">Session paused</div><div class="rc-b" id="rcBody"></div><div class="rc-btns"><button id="rcResume" class="pill go">Resume</button><button id="rcRestart" class="pill">Restart this exercise</button><button id="rcEnd" class="pill">End session</button></div></div><div class="sctl" id="ctlRow">
           <button id="tPause" class="ctlb"><i class="ic ic-pause"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></i><i class="ic ic-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg></i><span class="l">Pause</span></button>
           <button id="tSkip" class="ctlb go"><i class="ic"><svg viewBox="0 0 24 24"><path d="M6 5.5v13l8.5-6.5z"/><rect x="16" y="5" width="2.5" height="14" rx="1"/></svg></i><span class="l">Skip</span></button>
           <button id="tJump" class="ctlb"><i class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="2.4" rx="1.2"/><rect x="4" y="11" width="11" height="2.4" rx="1.2"/><rect x="4" y="16" width="14" height="2.4" rx="1.2"/></svg></i><span class="l">Jump</span></button>
@@ -764,18 +762,17 @@ pre.rtext{display:none}
   </section>
 
   <section aria-labelledby="todoh" data-t="log">
-    <div class="eyebrow" id="todoEyebrow">This week's dose</div>
-    <h2 id="todoh">Today's checklist</h2>
+    <h2 id="todoh">Today</h2>
     <div class="tasks" id="tasks"></div>
   </section>
 
   <section aria-labelledby="gymh" id="gymCard" data-t="log">
-    <div class="rhead"><div><div class="eyebrow">Gym · left leg</div><h2 id="gymh">Gym</h2></div><div class="btns"><button id="gymClose" hidden>Done</button></div></div>
+    <div class="rhead"><div><h2 id="gymh">Gym, left leg</h2></div><div class="btns"><button id="gymClose" hidden>Done</button></div></div>
     <div id="gym"></div>
   </section>
 
   <section aria-labelledby="mh" id="morningCard" data-t="today">
-    <details class="fold" id="morningFold" open><summary><span><span class="eyebrow">First thing each morning</span><br><span style="font-family:var(--display);font-weight:700;font-size:19px" id="mh">Morning check</span></span></summary><div class="body">
+    <details class="fold" id="morningFold" open><summary><span><span style="font-family:var(--display);font-weight:700;font-size:19px" id="mh">Morning check</span></span></summary><div class="body">
     <div class="q"><div class="muted" style="font-size:13px">Swelling vs. yesterday</div>
       <div class="seg" id="qSwell"></div></div>
     <div class="q"><div class="muted" style="font-size:13px">Incision</div>
@@ -783,16 +780,16 @@ pre.rtext{display:none}
     <div class="q"><div class="muted" style="font-size:13px">Pain after yesterday's work</div>
       <div class="seg" id="qPain"></div></div>
     <label for="notes" class="muted" style="font-size:13px" hidden>Notes</label>
-    <textarea id="notes" placeholder="Notes: anything new, how the press felt."></textarea>
-    <div class="aspirin" id="healthRow"><button id="hPaste" class="pill">Paste Health</button><span class="muted" id="hTxt" style="font-size:12.5px">From your morning Shortcut</span></div>
-    <textarea id="hBox" hidden placeholder="Long-press here and tap Paste" style="min-height:44px"></textarea>
+    <textarea id="notes" placeholder="Notes"></textarea>
+    <div class="aspirin" id="healthRow"><button id="hPaste" class="pill">Paste Health</button><span class="muted" id="hTxt" style="font-size:12.5px"></span></div>
+    <textarea id="hBox" hidden placeholder="Paste here" style="min-height:44px"></textarea>
     </div></details>
-    <div class="verdict" id="verdict">Answer the three questions to get today's call.</div>
+    <div class="verdict" id="verdict" hidden></div>
   </section>
 
-  <section aria-labelledby="planh" data-t="trends"><details class="fold"><summary><span><span class="eyebrow">Oct 2 – Nov 12 · next visit Oct 30, 1:15 PM</span><br><span style="font-family:var(--display);font-weight:700;font-size:21px" id="planh">Six-week map and limits</span></span></summary><div class="body">
+  <section aria-labelledby="planh" data-t="trends"><details class="fold"><summary><span><span style="font-family:var(--display);font-weight:700;font-size:21px" id="planh">Limits and red flags</span></span></summary><div class="body">
     <div class="weeks" id="weeks"></div>
-    <div class="eyebrow" style="margin-top:4px">Still off-limits</div>
+    <div class="eyebrow" style="margin-top:4px">Off-limits</div>
     <div class="never">
       <span>Cuff over 10 min</span><span>BFR if the calf is hot, red or newly swollen</span><span>Leg press</span><span>Inversion / eversion holds</span><span>Straight-knee calf holds</span><span>Any calf stretch</span><span>Toes pulled back on leg ext.</span><span>Soaking</span>
     </div>
@@ -807,7 +804,7 @@ pre.rtext{display:none}
 
   <section data-t="trends" id="mapCard" aria-label="Calf map"><div class="trend" id="trendMap"></div></section>
 
-  <section aria-labelledby="logh" data-t="log"><details class="fold tabopen"><summary><span><span class="eyebrow">Last 14 days</span><br><span style="font-family:var(--display);font-weight:700;font-size:21px" id="logh">Log</span></span></summary><div class="body">
+  <section aria-labelledby="logh" data-t="log"><details class="fold tabopen"><summary><span><span style="font-family:var(--display);font-weight:700;font-size:21px" id="logh">Last 14 days</span></span></summary><div class="body">
     <div class="btns"><button class="primary" id="openReport">Open visit report</button><button id="shareLog2" class="native-only">Share log</button></div>
     <div class="log" id="log"></div>
   </div></details></section>
@@ -834,23 +831,23 @@ pre.rtext{display:none}
     <div class="dfoot"><button class="primary" id="doneOk">Done</button><button class="dquiet" id="doneBack">Not finished? Go back</button></div>
   </section>
   <section id="setCard" aria-labelledby="seth" data-t="settings" hidden>
-    <div class="rhead"><div><div class="eyebrow">Achilló</div><h2 id="seth">Settings</h2></div><div class="btns"><button id="setClose" class="primary">Done</button></div></div>
+    <div class="rhead"><div><h2 id="seth">Settings</h2></div><div class="btns"><button id="setClose" class="primary">Done</button></div></div>
 
     <div class="sgrp"><h3>Voice</h3>
       <div class="srow"><label for="voiceSel">Voice</label><select id="voiceSel"><option value="">System default</option></select></div>
       <div class="srow stack"><span>Speed</span><div class="seg" id="rateSeg" data-pref="rate"><button data-v="0.9">Slow</button><button data-v="1.02">Normal</button><button data-v="1.15">Brisk</button><button data-v="1.3">Fast</button></div></div>
       <div class="srow"><span></span><button id="voiceTry" class="pill">Hear it</button></div>
-      <div class="shint">More voices: iOS Settings → Accessibility → Spoken Content → Voices → English. Downloaded voices show up here.</div>
+      <div class="shint">More voices: iOS Settings → Accessibility → Spoken Content → Voices</div>
     </div>
 
     <div class="sgrp"><h3>Cues</h3>
       <div class="srow"><span>Sound cues</span><div class="seg" id="soundSeg" data-pref="sound"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
       <div class="srow"><span>Volume</span><div class="seg" id="volSeg" data-pref="vol"><button data-v="0.5">Soft</button><button data-v="1">Normal</button><button data-v="1.8">Loud</button></div></div>
       <div class="srow stack native-only"><span>Vibrations</span><div class="seg" id="hapSeg" data-pref="haptics"><button data-v="0">Off</button><button data-v="0.55">Subtle</button><button data-v="0.8">Normal</button><button data-v="1">Strong</button></div></div>
-      <div class="native-only hapTry"><div class="muted" style="font-size:13px">Feel each one, so you can follow a session with the phone in your pocket:</div><div class="hapBtns">
-        <button data-p="up" data-s="3">Push / up<small>swells</small></button><button data-p="hold" data-s="6">Hold<small>thud, heartbeat, 3 ticks</small></button><button data-p="down" data-s="3">Lower<small>beats that slow and fade</small></button>
-        <button data-p="down" data-s="2">Let go<small>after a hold · same as lower</small></button><button data-p="lastrep" data-s="3">Last rep<small>triple tap</small></button><button data-p="rest">Rest starts<small>crisp double-click, then still</small></button>
-        <button data-p="tick">Rest ending<small>3 sharp ticks</small></button><button data-p="setup">Get set<small>one firm tap</small></button><button data-p="warn">Cuff 8 / 10 min<small>three long buzzes</small></button></div><div class="muted" id="hapState" style="font-size:12px"></div></div>
+      <div class="native-only hapTry"><div class="muted" style="font-size:13px">Try each one</div><div class="hapBtns">
+        <button data-p="up" data-s="3">Push / up</button><button data-p="hold" data-s="6">Hold</button><button data-p="down" data-s="3">Lower</button>
+        <button data-p="down" data-s="2">Let go</button><button data-p="lastrep" data-s="3">Last rep</button><button data-p="rest">Rest starts</button>
+        <button data-p="tick">Rest ending</button><button data-p="setup">Get set</button><button data-p="warn">Cuff 8 / 10 min</button></div><div class="muted" id="hapState" style="font-size:12px"></div></div>
     </div>
 
     <div class="sgrp native-only"><h3>Reminders</h3>
@@ -860,29 +857,25 @@ pre.rtext{display:none}
       <div class="srow"><label for="tLast">Last quick one</label><select id="tLast" data-pref="lastHour" class="tpick"><option value="15">3 PM</option><option value="16">4 PM</option><option value="17">5 PM</option><option value="18">6 PM</option><option value="19">7 PM</option><option value="20">8 PM</option><option value="21">9 PM</option><option value="22">10 PM</option><option value="23">11 PM</option></select></div>
       <div class="srow"><label for="tEve">Evening round</label><input type="time" id="tEve" data-pref="evening" class="tpick"></div>
       
-      <div class="shint">Reminders rebuild themselves whenever you log something, so anything already done stays quiet.</div>
     </div>
 
     <div class="sgrp"><h3>Quick-one drills</h3>
       <div class="chk" id="poolChk"></div>
-      <div class="shint">Each hour picks the drill you've done least recently from the ones ticked.</div>
     </div>
 
-    <div class="sgrp"><h3>You</h3>
+    <div class="sgrp" id="youGrp"><h3>You</h3>
       <div class="srow"><label for="bw2">Weight</label><span><input id="bw2" type="number" inputmode="decimal" min="80" max="400" placeholder="lbs" style="width:72px;padding:6px 8px"> lbs</span></div>
-      <div class="shint">Used for the weight-bearing ceiling on the home screen.</div>
     </div>
 
     <div class="sgrp"><h3>Data</h3>
       <div class="btns"><button id="expBtn">Export log</button><button id="impBtn">Import log</button></div>
-      <textarea id="impBox" hidden placeholder="Paste a log export here, then tap Import again." style="min-height:90px;margin-top:8px"></textarea>
+      <textarea id="impBox" hidden placeholder="Paste a log export" style="min-height:90px;margin-top:8px"></textarea>
       <div class="shint" id="dataHint"></div>
     </div>
 
     <div class="sgrp"><h3>Diagnostics</h3>
       <div class="btns"><button id="diagShare">Share diagnostics</button><button id="diagView">Show</button><button id="diagClear">Clear</button></div>
       <pre id="diagBox" hidden style="max-height:260px;overflow:auto;font-size:11px;line-height:1.35;white-space:pre-wrap;background:var(--sunk);padding:10px;border-radius:10px;margin:8px 0 0"></pre>
-      <div class="shint">A running record of audio and session events on this phone. Send it to Claude when something misbehaves.</div>
     </div>
   </section>
   <div class="ver" id="ver" data-t="settings">Achilló · web</div>
@@ -1012,7 +1005,7 @@ let saveKey=null;
 function queueSave(k){dirty=true;saveKey=k;try{local.set('day:'+k,days[k]);}catch(e){}clearTimeout(saveTimer);saveTimer=setTimeout(()=>{saveTimer=null;save(k);},600);}
 function flushSave(){if(saveTimer){clearTimeout(saveTimer);saveTimer=null;if(saveKey)save(saveKey);}}
 window.addEventListener('pagehide',flushSave);
-function setStatus(t){document.getElementById('status').textContent=t;}
+function setStatus(t){const e=document.getElementById('status');e.textContent=t;e.hidden=/^(Saved on|Saving on|Synced|Loading)/.test(t);}   // only speaks up when something is wrong
 function day(){return days[TODAY]||(days[TODAY]={iso:0,routine:0,legExt:false});}
 
 // ---------- header ----------
@@ -1047,7 +1040,6 @@ function renderWB(){
 function renderTasks(){
   const w=weekFor(today)||WEEKS[0]; const d=day();
   const isoN=isoTarget();
-  document.getElementById('todoEyebrow').textContent=w.n===7?'Hold the week-6 dose until new orders':'Week '+w.n+' dose';
   const el=document.getElementById('tasks'); el.innerHTML='';
   const row=(title,desc,count,key,max,tap)=>{
     const r=document.createElement('div');r.className='task';
@@ -1064,11 +1056,11 @@ function renderTasks(){
     r.append(l,t);el.appendChild(r);
   };
   if(isoN>0)row('Calf press','4 × 30 s at ~50%. '+(isoN===1?'Once, at night.':isoN===2?'Twice, 6–8 h apart.':'Three today: morning, mid-afternoon, night.')+' Tap to log one done off-app.',d.iso||0,'iso',isoN,true);
-  {const L=ankLeft(d).length,T=ankBases().length,str=strengthDay(today);row(eveOff(today)&&(d.homeN||0)>=1?'Tonight is off':'Next: '+homeKind().t+(homeKind().who?' · '+homeKind().who:''),'Mobility every morning; Chris\'s strength with BFR every other evening; David\'s isometrics and step work on the nights between. '+(L<T&&L>0?(T-L)+' of '+T+' done this round; picks up where you left off.':(d.ankle===1?(str?'Strength round still to do tonight.':'Evening round still to do.'):'')),d.ankle||0,'ankle',2,true);}
-  row('Quick ones','One boot-on drill, all its sets, every hour or so between rounds. Logs itself.',(d.snacks||[]).length,'snackN',8,false);
-  row('Stretching','Optional. 90/90, glute, hip flexors, ITB, adductor. About 16 min.',d.hips||0,'hips',1,true);
+  {const L=ankLeft(d).length,T=ankBases().length,str=strengthDay(today);row(eveOff(today)&&(d.homeN||0)>=1?'Tonight is off':'Next: '+homeKind().t,(L<T&&L>0?(T-L)+' of '+T+' done':''),d.ankle||0,'ankle',2,true);}
+  row('Quick ones','',(d.snacks||[]).length,'snackN',8,false);
+  row('Stretching','Optional, 16 min',d.hips||0,'hips',1,true);
   if(false)row('Finisher','Optional, after the evening round: eyes-closed balance, a walk around the house, bridges, clamshells. About 12 min.',d.fin||0,'fin',1,false);
-  if(bfrDay(today))row('BFR',(verdictKind(TODAY)==='back'?'Skipped today: back-off morning. ':'With tonight\'s strength round: ')+'seated calf raise 4 × 8 under the cuff, cuff off 2 minutes, weighted standing calf raise 4 × 8.',d.bfr||0,'bfr',1,true);
+  if(bfrDay(today))row('BFR',verdictKind(TODAY)==='back'?'Not today: back-off morning':'Tonight, with strength',d.bfr||0,'bfr',1,true);
 
 }
 // ---------- guided session ----------
@@ -1080,7 +1072,7 @@ const EX={
  bfrq15b:{name:'BFR quad set 3 of 4 · 15 reps',reps:15,setup:0,phases:[['up','Lift',2,'Lift.'],['down','Lower',2,'Lower.']],rest:0},
  bfrq15c:{name:'BFR quad set 4 of 4 · 15 reps',reps:15,setup:0,phases:[['up','Lift',2,'Lift.'],['down','Lower',2,'Lower.']],rest:0},
  srest:{name:'Between sets',reps:1,setup:0,phases:[['rest','Rest',30,'Cuff stays on. Thirty seconds.']],rest:0},
- deflatex:{name:'Deflate',reps:1,setup:0,phases:[['rest','Deflate',20,'Cuff all the way down and off. Wiggle the toes. That\'s the round.']],rest:0},
+ deflatex:{name:'Deflate',reps:1,setup:0,phases:[['rest','Deflate',20,'Cuff all the way down and off.']],rest:0},
  deflate:{name:'Deflate',reps:1,setup:0,phases:[['rest','Deflate',20,'Cuff all the way down and off. Wiggle the toes. The rest is no-cuff.']],rest:0},
  imagery:{name:'Motor imagery',reps:1,setup:0,speakCue:true,phases:[
   ['rest','Settle',30,'Eyes closed. Feel the weight of both legs. You\'re rehearsing from inside your body, not watching yourself from outside.'],
@@ -1095,33 +1087,33 @@ const ROUTINE=[]; // PT home program retired Oct 15 (gym covers core/quad/glute)
 // Chris (Achilles Rebuild) daily ankle program, Oct 15. Boot-off work first, in-boot work last.
 // [key, sets, name, reps, setup, setupCue, phases, inBoot]
 const ANK_DEF=[
- ['scar',1,'Scar massage',1,15,'Boot off. Foot on a pillow or in your lap.',[['rest','Massage',180,'Gentle circles and lengthwise strokes along and around the scar, firm enough to move the skin. Include the puncture spots on the outside of the ankle.']],false],
- ['pump',1,'Ankle pumps · in a left hamstring stretch',20,15,'Boot off. Lie back, left leg up, knee straight, strap behind the heel or lower calf, never the ball of the foot. Ease in until you feel the back of the thigh. Then pump slowly.',[['up','Point',2,'Point the foot down slowly.'],['down','Back',2,'Back up only to {HINGE}, where the boot is set today. Never past flat. No bouncing.']],false],
- ['dance',1,'Seated ankle dance',30,10,'Boot off. Sit with the foot flat on the floor. Roll around the foot slowly: heel up, onto the outside edge, toes up, onto the inside edge. Small, smooth circles; stretch stays at 2 to 3 out of 10.',[['up','Around',4,'Heel, outside, toes, inside. Smooth.']],false],
+ ['scar',1,'Scar massage',1,15,'Foot on a pillow or in your lap.',[['rest','Massage',180,'Gentle circles and lengthwise strokes along and around the scar, firm enough to move the skin. Include the puncture spots on the outside of the ankle.']],false],
+ ['pump',1,'Ankle pumps · in a left hamstring stretch',20,15,'Lie back, left leg up, knee straight, strap behind the heel or lower calf, never the ball of the foot. Ease in until you feel the back of the thigh. Then pump slowly.',[['up','Point',2,'Point the foot down slowly.'],['down','Back',2,'Back up only to {HINGE}. Never past flat. No bouncing.']],false],
+ ['dance',1,'Seated ankle dance',30,10,'Sit with the foot flat on the floor. Roll around the foot slowly: heel up, onto the outside edge, toes up, onto the inside edge. Small, smooth circles; stretch stays at 2 to 3 out of 10.',[['up','Around',4,'Heel, outside, toes, inside. Smooth.']],false],
  ['subtalar',1,'Subtalar mobilization · self',1,15,'Sit and cross the left ankle over the right knee. One hand cups the heel, the other holds just above the ankle bone. Rock the heel gently side to side, small and easy, no pain.',[['rest','Rock the heel',90,'Small, easy side-to-side rocking of the heel.']],false],
- ['pfwall',4,'Plantarflexion isometric · ball into wall',1,10,'Boot off. Sit up tall, leg out straight, a ball between the ball of your foot and the wall, foot pointed. Set the distance so the foot never comes up past {HINGE}. Leg relaxed, foot doesn\'t roll to either side.',[['up','Press',2,'Ease the ball of the foot into the ball.'],['hold','Hold',30,'Hold it. Gentle and steady, two or three out of ten the whole way. Don\'t let it creep up.'],['down','Release',2,'Ease off slowly.']],false],
+ ['pfwall',4,'Plantarflexion isometric · ball into wall',1,10,'Sit up tall, leg out straight, a ball between the ball of your foot and the wall, foot pointed. Set the distance so the foot never comes up past {HINGE}. Leg relaxed, foot doesn\'t roll to either side.',[['up','Press',2,'Ease the ball of the foot into the ball.'],['hold','Hold',30,'Hold. Two or three out of ten the whole way.'],['down','Release',2,'Ease off slowly.']],false],
  ['calfman',3,'Seated calf raise · manual resistance',8,8,'Sit, knee bent, ball of the foot on the floor, heel on a book so it never drops below the forefoot. Hands on top of the knee for light resistance, 2 to 3 out of 10.',[['up','Up',2,'Rise onto the ball of the foot, pushing up into your hands.'],['hold','Top',3,'Hold at the top.'],['down','Down',2,'Lower slowly to the book.']],false],
  ['wallcalf',3,'Calf raise · lying, feet on the wall',8,15,'Lie on your back, hips near the wall, both feet flat on the wall, knees soft. Push through the balls of both feet so the heels lift off the wall, then lower slowly.',[['up','Up',2,'Both heels lift off the wall.'],['down','Down',3,'Lower slowly.']],false],
  ['wcalf',3,'Seated calf raise · Tindeq',8,20,'Seated, Tindeq set up. Push at 5 to 6 out of 10, rise onto the ball of the foot, hold three seconds at the top, lower with control.',[['up','Up',1,'Up.'],['hold','Hold',3,'Hold at the top.'],['down','Down',2,'Lower with control.']],false],
  ['standcalf',4,'Calf raise · standing, weighted',8,15,'Sneakers on. Stand by the wall, feet hip-width. Weight in one hand, the other hand on the wall for balance. Heels go straight up and straight down.',[['up','Up',2,'Rise evenly on both feet.'],['down','Down',3,'Lower slowly, even.']],false],
- ['bandsup',1,'Band superset · out, in, point',12,8,'Boot off, band around the forefoot, foot pointed a little. Small, slow arcs. The ankle never comes up toward you.',[['up','Out',2,'Turn the sole out against the band.'],['down','Back',2,'Back slowly.']],false],
+ ['bandsup',1,'Band superset · out, in, point',12,8,'Band around the forefoot, foot pointed a little. Small, slow arcs. The ankle never comes up toward you.',[['up','Out',2,'Turn the sole out against the band.'],['down','Back',2,'Back slowly.']],false],
  ['tib',3,'Tibialis raise · dumbbell, both feet',8,15,'Sit with the legs out, a pillow or foam roller under the knees, a light dumbbell held between the feet. Pull the toes up toward you, then lower slowly. Stop at {HINGE}; no stretch past it.',[['up','Toes up',2,'Pull the toes up, only to {HINGE}.'],['down','Down',3,'Lower slowly.']],false],
- ['invwall',5,'Inversion isometric · ball at the wall',1,12,'Sit up tall, left leg out straight, the other knee bent. A ball between the inside edge of your left foot and the wall. Back straight.',[['up','Press',2,'Ease the inside of the foot into the ball.'],['hold','Hold',45,'Hold it. Gentle and steady. Leg relaxed, back tall.'],['down','Release',2,'Ease off slowly.'],['rest','Rest',15,'Rest.']],false],
+ ['invwall',5,'Inversion isometric · ball at the wall',1,12,'Sit up tall, left leg out straight, the other knee bent. A ball between the inside edge of your left foot and the wall. Back straight.',[['up','Press',2,'Ease the inside of the foot into the ball.'],['hold','Hold',45,'Hold gently. Leg relaxed, back tall.'],['down','Release',2,'Ease off slowly.'],['rest','Rest',15,'Rest.']],false],
  ['stepdown',3,'Lateral step-down · standing on the left',8,15,'Sneakers on. Stand on a step on the left foot, the right foot hanging off the side. A hand near the wall or rail. Knee tracks over the second toe; no leaning toward the standing leg.',[['down','Lower',3,'Sit back into the hip and lower. Tap the right heel, no weight on it.'],['hold','Hold',2,'Hold. Knee over the second toe.'],['up','Up',2,'Press back up tall.']],false],
  ['stepheel',1,'Heel raise on a step · hold',10,15,'Sneakers on. Balls of both feet on the edge of a step, heels hanging off, a hand on the rail. Rise only until the feet are level and hold there.',[['up','Up',2,'Rise until the feet are level.'],['hold','Hold',10,'Hold level. Even on both feet.'],['down','Down',2,'Lower slowly.'],['rest','Rest',4,'Rest.']],false],
  ['balance',1,'Single-leg balance with clock reach · left',10,15,'Sneakers on, heel lift in. At the counter, fingertips on the edge. Stand on the left foot. Reach the right foot out to points on a clock around you, tap lightly, come back to center. Stay tall over the left foot.',[['up','Reach',2,'Reach the right foot out, tap lightly.'],['down','Center',2,'Back to center, tall on the left.']],false],
  ['wshift',2,'Weight shift · in a sneaker',15,15,'Sneaker on the left foot with a heel lift in it, shoe on the right. Stand at the counter, feet hip-width, hands light on the edge. Shift your weight side to side, slow and even.',[['up','Left',2,'Ease onto the left foot, as much as feels fine.'],['down','Back',2,'Back to the middle, then onto the right.']],false],
  ['march',1,'Walking march · in a sneaker',10,10,'Still in sneakers, heel lift in. Along the counter. Walk slowly, lifting each knee to hip height and holding it for two seconds before you step down. Heel down on every step.',[['up','Knee up',1,'Lift the knee.'],['hold','Hold',2,'Hold, stand tall on the other leg.'],['down','Step',2,'Step down, heel first.']],false],
  ['steps',2,'Step-through · gait',12,15,'Sneakers on, heel lift in. Along the counter. Step the right foot forward past the left, rolling over the left foot heel to toe, then step back. Slow and even.',[['up','Step',2,'Right foot steps through, roll over the left.'],['down','Back',2,'Step back.']],false],
- ['kneewall',1,'Knee-to-wall stretch · standing',15,10,'Boot off, sneakers on. Face a wall, left foot forward a few inches from it, hands on the wall. Keeping the left heel flat, bend the knee forward toward the wall, hold, ease back. Gentle: a stretch of 2 to 3 out of 10 in the calf, never sharp at the repair.',[['up','Knee in',2,'Knee toward the wall, heel stays down.'],['hold','Hold',5,'Hold. Gentle stretch only.'],['down','Back',2,'Ease back.']],false],
+ ['kneewall',1,'Knee-to-wall stretch · standing',15,10,'Sneakers on. Face a wall, left foot forward a few inches from it, hands on the wall. Keeping the left heel flat, bend the knee forward toward the wall, hold, ease back. Gentle: a stretch of 2 to 3 out of 10 in the calf, never sharp at the repair.',[['up','Knee in',2,'Knee toward the wall, heel stays down.'],['hold','Hold',5,'Hold. Gentle stretch only.'],['down','Back',2,'Ease back.']],false],
  ['rdlbox',3,'Balance · RDL to box, left leg',8,15,'Sneakers on, heel lift in. Stand on the left foot, a low box or step in front of you. Hinge at the hips, right leg reaching back, and touch the box with your fingertips, then stand tall. Slow; the left knee stays soft.',[['down','Hinge',3,'Hinge forward, touch the box.'],['up','Stand',2,'Stand tall on the left.']],false],
  ['kbhand',3,'Balance · kettlebell hand-offs, left leg',1,15,'Sneakers on, heel lift in. Stand on the left foot near the counter, a light kettlebell in one hand. Pass it hand to hand around your waist, slow and steady.',[['hold','Pass',30,'Pass the bell around your waist. Stay tall on the left.']],false],
  ['midfoot',1,'Midfoot mobilization',1,12,'Sit with the left foot within reach. Hand positions as in Chris\'s video. Small, easy movements through the middle of the foot, no pain.',[['rest','Mobilize',60,'Small, easy movements through the middle of the foot.']],false],
  ['cuboid',1,'Cuboid self-mobilization',1,10,'Same seat. Hand positions as in Chris\'s video, on the outer side of the foot. Small and gentle, no pain.',[['rest','Mobilize',60,'Small, gentle movements on the outer side of the foot.']],false],
  ['dfglide',1,'Ankle dorsiflexion · lateral glide',12,15,'Set up as in Chris\'s video. Left heel stays flat. Ease the knee forward over the toes, hold, come back. Gentle stretch, 2 to 3 out of 10.',[['up','Knee forward',2,'Knee forward, heel stays down.'],['hold','Hold',5,'Hold. Gentle.'],['down','Back',2,'Ease back.']],false],
  ['pfpa',1,'Ankle plantarflexion · P>A mobilization',1,12,'Set up as in Chris\'s video. Small, easy movements as the foot points, no pain.',[['rest','Mobilize',60,'Small, easy movements. No pain.']],false],
- ['ecc',3,'Calf raise · slow lowering, both feet',8,15,'Sneakers on, by the wall. Rise on both feet, then take five full seconds to lower. Slow and controlled.',[['up','Up',1.5,'Up on both feet.'],['down','Lower',5,'Five seconds down.']],false],
- ['tiptoe',2,'Tip-toe march in place',1,10,'Sneakers on, near the counter. Up on your toes and march in place. Slow and controlled; fight for height.',[['hold','March',45,'March on your toes. Stay tall, fight for height.']],false],
+ ['ecc',3,'Calf raise · slow lowering, both feet',8,15,'Sneakers on, by the wall. Rise on both feet, then take five full seconds to lower.',[['up','Up',1.5,'Up on both feet.'],['down','Lower',5,'Five seconds down.']],false],
+ ['tiptoe',2,'Tip-toe march in place',1,10,'Sneakers on, near the counter. Up on your toes and march in place. Slow and controlled; fight for height.',[['hold','March',45,'On your toes. Fight for height.']],false],
  ['cshift',3,'Calf raise weight shift · knees straight',8,15,'Sneakers on. At the counter, feet hip-width, knees straight. Rise onto both feet, then shift as much weight onto the left as you can without the heel dropping, and hold.',[['up','Up',2,'Rise on both feet.'],['hold','Shift and hold',5,'Shift onto the left. Heel stays high.'],['down','Down',2,'Back to both feet, lower slowly.']],false],
  ['bootback',1,'Boot back on',1,0,'',[['rest','Boot on',25,'Boot back on, front shell on.']],true]];
 
@@ -1136,7 +1128,7 @@ const MAP_LIST=[];
 MAP_M.forEach(x=>{
   const ph=[['up','Find it',1,x.find],['hold','Feel it',4,x.feel],['rest','Let go',3,'Let it go. Feel it soften.']];
   EX['map_'+x.m+'_R']={name:x.name+' · right',reps:5,setup:12,setupCue:'Right leg first. '+x.pos+' '+x.touch,phases:ph,rest:0,base:'map_'+x.m,muscle:x.m,side:'R'};
-  EX['map_'+x.m+'_L']={name:x.name+' · left',reps:5,setup:12,setupCue:'Now the left, boot off. Same position; the foot never comes up past {HINGE}. '+x.touch,phases:ph,rest:0,base:'map_'+x.m,muscle:x.m,side:'L'};
+  EX['map_'+x.m+'_L']={name:x.name+' · left',reps:5,setup:12,setupCue:'Now the left. Same position; the foot never comes up past {HINGE}. '+x.touch,phases:ph,rest:0,base:'map_'+x.m,muscle:x.m,side:'L'};
   EX['map_'+x.m+'_rate']={name:x.name+' · how clear?',reps:1,setup:0,phases:[['rest','Rate it',12,'How clearly did you feel it on the left? Tap 0 to 3.']],rest:0,base:'map_'+x.m,rate:x.m,muscle:x.m,side:'L'};
   MAP_LIST.push('map_'+x.m+'_R','map_'+x.m+'_L','map_'+x.m+'_rate');});
 EX.arest={name:'Rest between sets',reps:1,setup:0,phases:[['rest','Rest',15,'Fifteen seconds.']],rest:0};
@@ -1151,7 +1143,7 @@ ANK_DEF.forEach(([k,sets,name,reps,setup,setupCue,phases,inBoot])=>{ANK_KEYS[k]=
 // Chris's superset: band eversion then band inversion, three rounds, rest between rounds.
 (function(){const ph=(dir,cue)=>[['up',dir,2,cue],['down','Back',2,'Back slowly.']];const base={reps:12,rest:0,base:'bandsup',inBoot:false};
   for(let r=1;r<=3;r++){
-    EX['bev_'+r]=Object.assign({},base,{name:'Band eversion · round '+r+' of 3',setup:r===1?8:0,setupCue:'Boot off, band around the forefoot, anchored to the inside so you pull outward. Foot pointed a little. Small, slow arcs; the ankle never comes up toward you.',phases:ph('Out','Turn the sole out against the band.')});
+    EX['bev_'+r]=Object.assign({},base,{name:'Band eversion · round '+r+' of 3',setup:r===1?8:0,setupCue:'Band around the forefoot, anchored to the inside so you pull outward. Foot pointed a little. Small, slow arcs; the ankle never comes up toward you.',phases:ph('Out','Turn the sole out against the band.')});
     EX['binv_'+r]=Object.assign({},base,{name:'Band inversion · round '+r+' of 3',setup:6,setupCue:'Switch the band anchor to the outside so you pull inward.',phases:ph('In','Turn the sole in against the band.')});
     EX['bpf_'+r]=Object.assign({},base,{name:'Band plantarflexion · round '+r+' of 3',setup:6,setupCue:'Band around the ball of the foot, ends in your hands. Point the foot down against it; on the way back the foot never comes up past {HINGE}.',reps:12,phases:[['up','Point',2,'Point the foot down against the band.'],['hold','Hold',2,'Hold the point.'],['down','Back',2,'Back slowly, only to {HINGE}.']]});}
   EX.brest={name:'Rest between rounds',reps:1,setup:0,phases:[['rest','Rest',10,'Ten seconds.']],rest:0};
@@ -1168,7 +1160,7 @@ ANK_DEF.forEach(([k,sets,name,reps,setup,setupCue,phases,inBoot])=>{ANK_KEYS[k]=
   EX.pfrest2={name:'Rest',reps:1,setup:0,phases:[['rest','Rest',120,'Two minutes. Leg relaxed. Foot back on the ball when it ends.']],rest:0};
   for(let i=1;i<=4;i++)EX['pfwall_'+i].name='Plantarflexion isometric · 30 s hold '+i+' of 4';
   // Chris's version: 3 sets of 3 × 15 s holds at 3–4/10.
-  for(let i=1;i<=3;i++)EX['pfc_'+i]={name:'Plantarflexion isometric · 15 s holds · set '+i+' of 3',reps:3,setup:i===1?10:0,setupCue:'Boot off. Sit, knee slightly bent, a ball between the ball of your foot and the wall, foot pointed. Set the distance so the foot never comes up past {HINGE}.',phases:[['up','Press',2,'Press the ball of the foot into the ball.'],['hold','Hold',15,'Hold it. Three or four out of ten.'],['down','Release',2,'Ease off.'],['rest','Rest',8,'Rest.']],rest:0,base:'pfwall',inBoot:false};
+  for(let i=1;i<=3;i++)EX['pfc_'+i]={name:'Plantarflexion isometric · 15 s holds · set '+i+' of 3',reps:3,setup:i===1?10:0,setupCue:'Sit, knee slightly bent, a ball between the ball of your foot and the wall, foot pointed. Set the distance so the foot never comes up past {HINGE}.',phases:[['up','Press',2,'Press the ball of the foot into the ball.'],['hold','Hold',15,'Hold it. Three or four out of ten.'],['down','Release',2,'Ease off.'],['rest','Rest',8,'Rest.']],rest:0,base:'pfwall',inBoot:false};
   const DAVID=['pfwall_1','circ_cw','pfrest','pfwall_2','circ_ccw','pfrest','pfwall_3','circ_cw','pfrest','pfwall_4']/* the gap before hold 4 gets circles too, like the others */,CHRIS=['pfc_1','arest','pfc_2','arest','pfc_3'];
   const evening=()=>{try{return (day().homeN||0)>=1;}catch(e){return false;}};
   // Morning round gets Chris's version, evening round gets David's.
@@ -1212,12 +1204,12 @@ const HELP=(()=>{const L=(a)=>a.map(([x1,y1,x2,y2,c])=>'<line x1="'+x1+'" y1="'+
   /* side view of the lower leg and foot, toes to the right */
   const foot='<path d="M52 8 L52 60 Q50 92 70 94 L150 94 Q166 90 150 80 L94 60 L86 8"/>';
   const lunge=L([[98,22,92,58],[92,58,140,72],[140,72,124,100],[124,100,146,100],[92,58,66,82],[66,82,52,100],[52,100,64,100]])+H(99,13);
-  const typ='Typical version of this one. If Chris\'s video shows it differently, go by the video.';
+  const typ='If Chris\'s video differs, follow the video.';
   return {
    scar:{how:['Foot on a pillow or in your lap, skin dry or with a little lotion.','Two fingertips on the scar. Small circles, then short strokes along it and across it.','Press firmly enough that the skin moves over what\'s underneath, not just your fingers over the skin.','Work the whole length, plus the small puncture spots on the outside of the ankle.'],feel:'Pulling and pressure are fine. Sharp pain is not; ease off.'},
    pump:{how:['Lie on your back, left leg up, knee straight. Strap behind the heel or lower calf, never around the ball of the foot.','Ease the leg toward you until you feel the back of the thigh.','Hold that stretch and pump the ankle: point the foot slowly, then bring it back.','No bouncing.'],feel:'Stretch in the back of the thigh, easy movement at the ankle.'},
    dance:{how:['Sit with the left foot flat on the floor.','Roll slowly around the foot: heel lifts, weight onto the outside edge, toes lift, weight onto the inside edge.','Keep the circles small and smooth. Thirty times around.'],feel:'A light stretch, 2 to 3 out of 10, moving around the ankle.'},
-   subtalar:{how:['Sit and cross the left ankle over the right knee. The drawing shows the heel from behind.','One hand holds the leg just above the ankle bones and keeps it still.','The other hand cups the heel bone.','Rock the heel gently side to side, tilting it in and out. Small and easy; the shin does not move.'],feel:'Movement under the ankle, at the heel. No pain.'},
+   subtalar:{how:['Sit and cross the left ankle over the right knee.','One hand holds the leg just above the ankle bones and keeps it still.','The other hand cups the heel bone.','Rock the heel gently side to side, tilting it in and out. Small and easy; the shin does not move.'],feel:'Movement under the ankle, at the heel. No pain.'},
    midfoot:{how:['Sit and cross the left ankle over the right knee.','One hand wraps the heel and ankle and holds them still.','The other hand wraps the middle of the foot, just in front of the ankle.','Gently twist the front of the foot in and out, like wringing a towel, then glide it up and down. Small, slow movements.'],feel:'Looseness through the arch and the top of the foot. No pain.',note:typ},
    cuboid:{how:['Same position, ankle across the knee, so you can see the outer edge of the foot.','Find the cuboid: on the outer edge, about a thumb-width in front of the heel bone, just behind the bony bump halfway along that edge.','Thumb underneath on the sole, fingers on top.','Press the thumb up into the bone while you gently point and relax the foot. Easy, repeated pulses.'],feel:'Firm pressure under the outer edge of the foot. No sharp pain.',note:typ},
    kneewall:{how:['Face a wall, left foot forward a few inches from it, hands on the wall.','Keep the left heel flat on the floor.','Bend the left knee forward toward the wall, over the middle of the foot. Hold five seconds, ease back.','If the heel wants to lift, move the foot closer to the wall.'],feel:'A gentle stretch low in the calf, 2 to 3 out of 10. Never sharp at the repair.'},
@@ -1333,7 +1325,7 @@ function eveSlot(dt){const k=keyOf(dt),n=Math.round((new Date(dt.getFullYear(),d
   const m=n<0?0:missedList().filter(x=>x<k&&x>=keyOf(STRENGTH_START)).length;const L=PATTERN.length;return PATTERN[(((n-m)%L)+L)%L];}
 function setMissed(k,on){const L=missedList().filter(x=>x!==k);if(on)L.push(k);prefs.missed=L.sort();try{savePrefs();}catch(e){}try{window.dispatchEvent(new Event('ach:state?'));}catch(e){}}
 /* What the next Start will run, in plain words. */
-function sessKind(id){const S=SESS[id]||SESS.off;return {id,t:S.title,who:clinName(S.by),say:S.say||S.title};}
+function sessKind(id){const S=SESS[id]||SESS.off;return {id,t:S.title,who:'',say:S.say||S.title};}
 function homeKind(){const d=day();return sessKind((d.homeN||0)<1?'morning':eveSlot(today));}
 function ankBases(){const d=day();
   /* BFR covers the seated and standing calf raises on strength nights; without the cuff (back-off day, or skipped) the plain ones come back. */
@@ -1376,7 +1368,7 @@ function nextUpLine(){const n=snackNextAt();return (snackDue()||!n?'Quick one is
 function snackNext(){const d=day();const a=d.snacks||[];const last={};a.forEach(x=>{last[x.k]=x.t;});
   const y=days[keyOf(new Date(today.getTime()-DAY))];(y&&y.snacks||[]).forEach(x=>{if(!last[x.k])last[x.k]=x.t;});
   const pool=SNACK_POOL.filter(k=>(prefs.pool||SNACK_POOL).includes(k));return (pool.length?pool:SNACK_POOL).slice().sort((p,q)=>(last[p]||0)-(last[q]||0))[0];}
-function snackBtn(btn){const sn=snackNext();if(sn&&snackDue())btn('Quick one · '+ANK_DEF.find(x=>x[0]===sn)[2].split(' · ')[0],()=>startSession(false,false,'snack:'+sn));}
+function snackBtn(btn){const sn=snackNext();if(sn&&snackDue())btn('Quick one · '+exShort(sn),()=>startSession(false,false,'snack:'+sn));}
 function homeLeft(d){return ankBases().filter(k=>isHome(k)&&!(d.ankleDone||[]).includes(k));}
 function gymLeft(d){return ankBases().filter(k=>isGym(k)&&!(d.ankleDone||[]).includes(k));}
 let preAssume=false; // while pre-rendering audio before the morning check, assume it will be quiet
@@ -1424,11 +1416,11 @@ function beep(f,ms){if(!sound||trackOn)return;try{ac=ac||new (window.AudioContex
 function speak(t){if(!voice||!t)return;if(window.__nativeSpeak&&!window.__nativeSpeakBroken){window.__nativeSpeak(t,{rate:prefs.rate,voice:prefs.voice}).then(ok=>{if(!ok){window.__nativeSpeakBroken=true;speak(t);}});return;}try{const u=new SpeechSynthesisUtterance(t);u.rate=prefs.rate||1.02;const pv=pickVoice();if(pv)u.voice=pv;u.onend=u.onerror=()=>{setTimeout(syncTrack,150);};speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 // Voice only for instructions; the rhythm is carried by sound cues (see buildTrack).
 function stepSpeech(steps,list,i){const s=steps[i];const e=EX[s.ex];if(!e)return '';
-  if(s.kind==='setup')return e.name.split(' · set')[0].replace(/\(\d of \d\)/,'')+'. '+(s.cue||'');
+  if(s.kind==='setup')return exTitle(s.ex)+'. '+(s.cue||'');
   if(e.speakCue)return s.cue||'';
   if(e.timed&&s.rep===0&&s.kind==='hold')return e.name+'. '+s.cue;
-  if(/^(cuffdown|cuffoff|deflate|bootback)$/.test(s.ex)){const nxt=list[s.ei+1];const nn=nxt&&EX[nxt]?EX[nxt].name.split(' · ')[0].replace(/\(\d of \d\)/,''):'';
-    return (/^deflatex?$/.test(s.ex)?'Cuff off. ':s.ex==='bootback'?'Boot back on. ':'Cuff off for now. ')+(nn?'Next: '+nn+'.':'That\'s the block.');}
+  if(/^(cuffdown|cuffoff|deflate|bootback)$/.test(s.ex)){const nxt=list[s.ei+1];const nn=nxt&&EX[nxt]?exTitle(nxt):'';
+    return (/^deflatex?$/.test(s.ex)?'Cuff off. ':s.ex==='bootback'?'Boot back on. ':'Cuff off for now. ')+(nn?'Next: '+nn+'.':'');}
   return '';}
 // The spoken lines laid out on the track's timeline, so the app can record them into the audio file.
 // Each line ends where the next line starts or the next exercise begins, so a skip never lands in the middle of an old sentence.
@@ -1507,7 +1499,7 @@ document.querySelectorAll('.hapBtns button').forEach(b=>b.addEventListener('clic
   if(p==='tick'){[0,1000,2000].forEach(t=>setTimeout(()=>window.__buzz('tick'),t));return;}if(p==='lastrep'){window.__buzz('lastrep');setTimeout(()=>window.__buzz('up',2.5),280);return;}window.__buzz(p,+b.dataset.s||1);}));
 // ---- pocket mode: a black screen that keeps the app in front (so vibrations keep working) and ignores stray touches.
 (function(){const pk=document.createElement('div');pk.id='pocket';pk.hidden=true;
-  pk.innerHTML='<div class="pk-ring"></div><div class="pk-x" id="pkX"></div><div class="pk-n" id="pkN"></div><div class="pk-t" id="pkT"></div><div class="pk-h">Pocket mode · touches are ignored<br>Press and hold anywhere for 1 second to come back</div>';document.body.appendChild(pk);
+  pk.innerHTML='<div class="pk-ring"></div><div class="pk-x" id="pkX"></div><div class="pk-n" id="pkN"></div><div class="pk-t" id="pkT"></div><div class="pk-h">Hold for 1 second to exit</div>';document.body.appendChild(pk);
   let timer=null;const stop=e=>{e.preventDefault();e.stopPropagation();};
   const down=e=>{stop(e);pk.classList.add('holding');clearTimeout(timer);timer=setTimeout(()=>{pk.classList.remove('holding');setPocket(false);if(window.__buzz)window.__buzz('setup');},1200);};
   const up=e=>{stop(e);pk.classList.remove('holding');clearTimeout(timer);};
@@ -1518,7 +1510,7 @@ document.querySelectorAll('.hapBtns button').forEach(b=>b.addEventListener('clic
   setInterval(()=>{if(pk.hidden)return;if(!sess){setPocket(false);return;}$('pkN').innerHTML=$('tCount').innerHTML;$('pkT').textContent=$('tPhase').textContent;
     // what to switch to: during setup the exercise you're starting, during rests the one coming up; brighter for a few seconds when it changes
     const st=sess.steps[sess.i];const between=st.kind==='setup'||REST_KEY.test(st.ex);
-    let t=between&&REST_KEY.test(st.ex)?($('sNext').dataset.keep||$('sNext').textContent).replace(/^.*Up next:\s*/,'Next: ').replace(/^Last exercise$/,'Last one'):$('sName').textContent;
+    let t=between&&REST_KEY.test(st.ex)?(sess.nextName?'Next: '+sess.nextName:''):$('sName').textContent;
     t=t.replace(/\s*·\s*set \d+ of \d+$/i,'').replace(/\s*\(\d+ of \d+\)$/,'');
     const x=$('pkX');if(x.textContent!==t){x.textContent=t;x.classList.add('fresh');clearTimeout(x.__t);x.__t=setTimeout(()=>x.classList.remove('fresh'),5000);}
     x.classList.toggle('between',between);},500);})();
@@ -1531,7 +1523,7 @@ function drawStrip(pos){const el=$('sessStrip');if(!el||!sess)return;const k=ses
     const total=Math.max(1,stripParts.reduce((a,p)=>a+(p.t1-p.t0),0));
     stripParts.forEach(p=>{const s=document.createElement('span');if(p.rest)s.className='rest';s.style.flex=Math.max(0.6,100*(p.t1-p.t0)/total)+' 1 0';const f=document.createElement('i');s.appendChild(f);el.appendChild(s);p.el=s;p.fill=f;});}
   stripParts.forEach(p=>{const f=Math.max(0,Math.min(1,(pos-p.t0)/Math.max(0.01,p.t1-p.t0)));const w=(f*100).toFixed(1)+'%';if(p.w!==w){p.w=w;p.fill.style.width=w;}p.el.classList.toggle('now',f>0&&f<1);});
-  const tm=$('sessTime');if(tm){const tot=stripParts.length?stripParts[stripParts.length-1].t1:0,left=Math.max(0,Math.round(tot-pos));const t=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' left · '+Math.round(tot/60)+' min';if(tm.textContent!==t)tm.textContent=t;}}
+  const tm=$('sessTime');if(tm){const tot=stripParts.length?stripParts[stripParts.length-1].t1:0,left=Math.max(0,Math.round(tot-pos));const t=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' left';if(tm.textContent!==t)tm.textContent=t;}}
 
 // ---- Calf map model: the target muscle glows with effort (brightens on the press, full on the hold, fades on let-go)
 const CM_DOT={sol:[116,210],mg:[70,84],tp:[148,272],lg:[78,70],per:[116,120]};
@@ -1567,7 +1559,7 @@ document.querySelectorAll('#cmRate button').forEach(b=>b.addEventListener('click
 function renderMapTrend(){const el=$('trendMap');if(!el)return;$('mapCard').hidden=!mapLog.length;if(!mapLog.length){el.innerHTML='';return;}
   const rows=MAP_M.map(x=>{const v=mapLog.filter(r=>r.m===x.m).slice(-3);const avg=v.length?v.reduce((a,r)=>a+r.v,0)/v.length:null;
     return '<div class="mb"><span>'+x.name+'</span><div class="bar"><i style="width:'+(avg==null?0:Math.round(avg/3*100))+'%"></i></div><span class="v">'+(avg==null?'—':avg.toFixed(1))+'</span></div>';}).join('');
-  el.innerHTML='<div class="eyebrow">Calf map · left leg, last 3 sessions (0–3)</div><div class="mapbars">'+rows+'</div>';}
+  el.innerHTML='<div class="eyebrow">Calf map, left, 0–3</div><div class="mapbars">'+rows+'</div>';}
 renderMapTrend();
 window.__t={recs:()=>allRecs(),undo:()=>doUndo(),pause:()=>$('tPause').click(),day:()=>day(),gymBases:()=>ankBases().filter(isGym),start:(...a)=>startSession(...a),jump:i=>jumpTo(i),get sess(){return sess;},ex:k=>EX[k],recordDone:k=>recordDone(k),finish:c=>finish(c),renderNow:()=>renderNow(),allDays:()=>allDays(),mergeDay:(a,b)=>mergeDay(a,b),get today(){return TODAY;},queue:()=>queueSave(TODAY)};
 (function loop(){try{if(sess&&document.visibilityState==='visible')drawSegs();}catch(e){}requestAnimationFrame(loop);})();
@@ -1597,8 +1589,8 @@ function show(){renderUndo();const s=sess.steps[sess.i]; const e=EX[s.ex];
   const prevEx=$('sName').textContent;
   const swap=el=>{el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');};
   {const bl=[];let cur=0;sess.list.forEach((k,j)=>{if(REST_KEY.test(k)||!EX[k])return;const bb=groupOf(k);if(!bl.includes(bb))bl.push(bb);if(j<=s.ei)cur=bl.indexOf(bb)+1;});
-   $('sStep').textContent=bl.length?'Exercise '+Math.max(1,cur)+' of '+bl.length:'';}
-  if($('sName').textContent!==e.name){$('sName').textContent=e.name;swap($('sName'));swap($('sStep'));}
+   const so=REST_KEY.test(s.ex)?null:setOf(s.ex);$('sStep').textContent=(bl.length?'Exercise '+Math.max(1,cur)+' of '+bl.length:'')+(so&&so[1]>1?' · Set '+so[0]+' of '+so[1]:'');}
+  const ttl=REST_KEY.test(s.ex)?(/^cuff|^deflate/.test(s.ex)?e.name:'Rest'):exTitle(s.ex);if($('sName').textContent!==ttl){$('sName').textContent=ttl;swap($('sName'));swap($('sStep'));}
   // What's big: the rep you're on when reps are quick (the beeps carry the seconds); the seconds when you're holding, resting or getting set.
   const isRestS=s.kind==='setup'||s.kind==='rest'||s.long||REST_KEY.test(s.ex);
   const repMode=!isRestS&&!e.speakCue&&e.reps>1&&s.secs<10;
@@ -1614,14 +1606,14 @@ function show(){renderUndo();const s=sess.steps[sess.i]; const e=EX[s.ex];
   if(repMode)cnt.innerHTML=(s.rep+1)+'<span class="of">/'+e.reps+'</span>';
   else cnt.textContent=s.long||sess.left>=100?(Math.floor(sess.left/60)+':'+pad(sess.left%60)):sess.left;
   if(cnt.textContent!==prevC&&(repMode||s.kind!=='hold'&&!s.long)){cnt.classList.remove('tick');void cnt.offsetWidth;cnt.classList.add('tick');}
-  if($('tCue').textContent!==s.cue){$('tCue').textContent=s.cue;swap($('tCue'));}
+  const cue=cueText(s.cue);if($('tCue').textContent!==(cue||'')){$('tCue').textContent=cue||'';swap($('tCue'));}
   const doneReps=s.kind==='setup'?0:(s.rep+(s.kind==='rest'&&!s.long&&false?1:0));
   drawReps(e.reps,doneReps);
   { // outer ring: progress through this exercise group (all its sets), by time
     const g=groupOf(s.ex); let g0=-1,g1=-1; sess.steps.forEach((st,k)=>{if(st.kind==='mark')return;if(groupOf(st.ex)===g||(REST_KEY.test(st.ex)&&g0>=0&&g1<0&&k<sess.steps.length-1&&groupOf(sess.steps[k+1]&&sess.steps[k+1].ex||'')===g)){if(g0<0)g0=k;g1=k;}});
     const offs=stepOffsets(); const t0=offs[g0]||0, t1=(offs[g1]||0)+(sess.steps[g1]?sess.steps[g1].secs:0); const span=Math.max(1,t1-t0);
     const fr=Math.max(0,Math.min(1,(posSeconds()-t0)/span)); arcEx.style.strokeDashoffset=String(CEX*(1-fr)); }
-  const nxt=sess.list[s.ei+1]; let nx=nxt?'Up next: '+EX[nxt].name:'Last exercise';
+  const nk=sess.list.slice(s.ei+1).find(k=>EX[k]&&!REST_KEY.test(k));sess.nextName=nk?exTitle(nk):'';let nx=nk&&(REST_KEY.test(s.ex)||groupOf(nk)!==groupOf(s.ex))?'Next: '+exTitle(nk):'';
   if(sess.mode&&(sess.mode.startsWith('bfr')||sess.mode==='home')&&/^(bcr|bpi|srest)/.test(s.ex)){const offs=stepOffsets();let st0=0;for(let j=0;j<=sess.i;j++){if(sess.steps[j].ex==='cuffoff'||sess.steps[j].ex==='cuffdown'||sess.steps[j].kind==='setup'||!/^(bcr|bpi|srest)/.test(sess.steps[j].ex))st0=j+1;}const cuffOn=offs[Math.min(st0,sess.steps.length-1)]||0;sess.cuffOn=(s.ex!=='deflate'&&s.ex!=='cuffoff'&&s.kind!=='setup')?cuffOn:null;const cuff=Math.max(0,posSeconds()-cuffOn);
     sess.cuffT=(s.ex!=='deflate'&&s.ex!=='cuffoff'&&s.kind!=='setup')?cuff:null; if(cuff>600)nx='Over 10 minutes under the cuff. Deflate now. '+nx;} else {sess.cuffT=null;sess.cuffOn=null;}
   if(!$('sNext').dataset.keep)$('sNext').textContent=nx; else $('sNext').dataset.keep=nx;
@@ -1796,7 +1788,7 @@ window.addEventListener('ach:open',e=>{const k=e.detail&&e.detail.kind;if(sess||
 let autoPaused=false;
 // ---- Apple Watch: the phone sends the whole plan; the watch runs the same timeline and taps your wrist.
 function watchSend(o){try{nativeEvt('watch',{json:JSON.stringify(o)});}catch(e){}}
-let __menuLast='';function watchMenu(){try{if(sess)return;const sn=snackNext();const nx=snackNextAt();const o={type:'menu',snack:sn?ANK_DEF.find(x=>x[0]===sn)[2].split(' · ')[0]:'',due:!!(sn&&snackDue()),next:nx&&!snackDue()?fmtClock(nx):''};const j=JSON.stringify(o);if(j===__menuLast)return;__menuLast=j;watchSend(o);}catch(e){}}
+let __menuLast='';function watchMenu(){try{if(sess)return;const sn=snackNext();const nx=snackNextAt();const o={type:'menu',snack:sn?exShort(sn):'',due:!!(sn&&snackDue()),next:nx&&!snackDue()?fmtClock(nx):''};const j=JSON.stringify(o);if(j===__menuLast)return;__menuLast=j;watchSend(o);}catch(e){}}
 setInterval(watchMenu,60000);setTimeout(watchMenu,1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){__menuLast='';setTimeout(watchMenu,300);}});
 function planOf(stepsIn,title,pos,isPaused,mode){const idx={},ex=[];
   const steps=stepsIn.map(st=>{const k=st.ex;if(idx[k]==null){idx[k]=ex.length;const e=EX[k]||{};const nm=(e.name||k);const m=nm.match(/(\d+) of (\d+)\)?$/);
@@ -1847,7 +1839,7 @@ window.addEventListener('ach:interrupt',e=>{const began=!!(e.detail&&e.detail.be
   else if(autoPaused){autoPaused=false;if(sess&&paused)$('tPause').click();}});
 window.addEventListener('ach:markRound',()=>{const d=day();if((d.ankle||0)>=2)return;d.ankle=(d.ankle||0)+1;d.homeN=Math.min((d.homeN||0)+1,2);d.ankleDone=[];d.foot=1;queueSave(TODAY);renderAll();setStatus('Round logged from the reminder.');});
 window.addEventListener('ach:seed',e=>{const sd=e.detail&&e.detail.days;if(!sd)return;if(local.get('seeded'))return;local.set('seeded',1);let n=0;Object.keys(sd).forEach(k=>{const before=JSON.stringify(days[k]||null);days[k]=mergeDay(JSON.parse(JSON.stringify(sd[k])),days[k]);if(JSON.stringify(days[k])!==before){local.set('day:'+k,days[k]);n++;}});if(n){renderAll();setStatus('Imported '+n+' day'+(n>1?'s':'')+' from the web log.');}});
-window.addEventListener('ach:state?',()=>{const d=day();const b=bootFor(today);nativeEvt('state',{today:TODAY,missed:missedList(),eveTitles:(()=>{const o={};for(let i=0;i<10;i++){const dt=new Date(today.getTime()+i*DAY),id=eveSlot(dt);o[keyOf(dt)]=[sessKind(id).t+(sessKind(id).who?' · '+sessKind(id).who:''),id==='strength'&&SESS.strength.bfr?'Strength round, then BFR calf raises.':(SESS[id]||{}).say||''];}return o;})(),eveDone:eveOff(today)||((d.homeN||0)>=2&&!bfrPending()),rounds:d.ankle||0,partial:(d.ankleDone||[]).length,imagery:d.imagery||0,bfr:d.bfr||0,snackLast:snackLast(),snackName:(()=>{const s=snackNext();return s?ANK_DEF.find(x=>x[0]===s)[2].split(' · ')[0]:'';})(),hingeToday:b.changeToday&&b.cur.deg<30?b.cur.deg:null,hingeSet:d.hingeSet||null,hingeNext:b.next?{date:keyOf(b.next.from),deg:b.next.deg}:null,checked:!!verdictKind(TODAY),log:allDays(),sessions:allRecs()});});
+window.addEventListener('ach:state?',()=>{const d=day();const b=bootFor(today);nativeEvt('state',{today:TODAY,missed:missedList(),eveTitles:(()=>{const o={};for(let i=0;i<10;i++){const dt=new Date(today.getTime()+i*DAY),id=eveSlot(dt);o[keyOf(dt)]=[sessKind(id).t+(sessKind(id).who?' · '+sessKind(id).who:''),id==='strength'&&SESS.strength.bfr?'Strength, then BFR.':(SESS[id]||{}).say||''];}return o;})(),eveDone:eveOff(today)||((d.homeN||0)>=2&&!bfrPending()),rounds:d.ankle||0,partial:(d.ankleDone||[]).length,imagery:d.imagery||0,bfr:d.bfr||0,snackLast:snackLast(),snackName:(()=>{const s=snackNext();return s?exShort(s):'';})(),hingeToday:b.changeToday&&b.cur.deg<30?b.cur.deg:null,hingeSet:d.hingeSet||null,hingeNext:b.next?{date:keyOf(b.next.from),deg:b.next.deg}:null,checked:!!verdictKind(TODAY),log:allDays(),sessions:allRecs()});});
 function advance(quiet){
   let i=sess.i+1; const snap=undoSnap(); let last=null;
   while(i<sess.steps.length&&sess.steps[i].kind==='mark'){const k=sess.steps[i].ex;if(!sess.doneEx.includes(k)){sess.doneEx.push(k);recordDone(k);if(!REST_KEY.test(k)&&isLastOf(k))last=k;}i++;}
@@ -1903,7 +1895,7 @@ function resumeSession(){
 function showResumeCard(){if(!sess)return;if(!paused){pSrc='resume';$('tPause').click();}
   const st=sess.steps[sess.i];const e=EX[st.ex]||{};const left=Math.max(0,Math.ceil((sess.stepEnd-(pauseStart||Date.now()))/1000));
   const bl=[];sess.list.forEach(k=>{if(REST_KEY.test(k)||!EX[k])return;const g=groupOf(k);if(!bl.includes(g))bl.push(g);});const cur=bl.indexOf(groupOf(st.ex))+1;
-  $('rcBody').textContent=(e.name||st.ex)+(cur?' · exercise '+cur+' of '+bl.length:'')+' · '+(st.label||st.kind)+', '+left+' s left';
+  $('rcBody').textContent=exTitle(st.ex)+(cur?' · exercise '+cur+' of '+bl.length:'')+' · '+(st.label||st.kind)+', '+left+' s left';
   $('resumeCard').hidden=false;$('sNext').textContent='';dbg('resume card shown at',st.ex,st.kind);}
 function hideResumeCard(){$('resumeCard').hidden=true;}
 $('rcResume').onclick=()=>{hideResumeCard();if(paused){pSrc='resume';$('tPause').click();}};
@@ -1940,20 +1932,20 @@ function finish(complete,opt){const fin=finSnap(complete,opt);clearFlash();try{d
   const msg=complete?('Session done. '+(parts.length?parts.join(', ')+' checked off for today.':'')):(parts.length?('Ended early. Checked off: '+parts.join(', ')+'.'):'Ended early. Nothing checked off.')+(complete||!sess?'':'');
   $('sDone').textContent=msg;$('sDone').hidden=true; setRing(0);
   if(complete||!fin)$('nowDone').textContent=msg;
-  if(parts.length||snackDone){dirty=true;renderAnkle();renderTasks();renderLog();renderNow();save(TODAY);} beep(880,400); speak(complete?('Session done. Nice work.'+(chain==='gymnext'?' Barefoot PT done. Boot-on PT waits for the gym.':chain==='foot'?' Chris’s program next, when you\'re ready.':chain==='imagery'?' Imagery next, when you\'re ready.':'')):'Session ended.');
+  if(parts.length||snackDone){dirty=true;renderAnkle();renderTasks();renderLog();renderNow();save(TODAY);} beep(880,400); speak(complete?('Session done.'+(chain==='gymnext'?'':chain==='foot'?' Chris’s program next, when you\'re ready.':chain==='imagery'?' Imagery next, when you\'re ready.':'')):'Session ended.');
 }
 $('sBfrPress').onclick=()=>startSession(true,false,'bfrpress');
 $('sBfrQuad').onclick=()=>startSession(false,false,'bfrquad');
 $('sFoot').onclick=()=>startSession(false,false,'home');
 if($('sGym'))$('sGym').onclick=()=>startSession(false,false,'gym');
 function renderAnkle(){const el=$('ankList');if(!el)return;el.innerHTML='';const d=day();const done=d.ankleDone||[];const bases=ankBases();
-  const left=ankLeft(d).length;$('ankPick').querySelector('summary').textContent=homeKind().t+' · '+(d.ankle?'round '+(d.ankle+1)+' · ':'')+(bases.length-1-left)+' of '+(bases.length-1)+' done · pick any';
+  const left=ankLeft(d).length;$('ankPick').querySelector('summary').textContent='All exercises · '+(bases.filter(k=>k!=='bootback').length-left)+' of '+bases.filter(k=>k!=='bootback').length+' done';
   let shownBoot=false;
   bases.forEach(k=>{if(k==='bootback')return;const def=ANK_DEF.find(x=>x[0]===k);
     
-    if(!def[7]&&!el.childElementCount){const h=document.createElement('div');h.className='ankh';h.textContent='Barefoot PT · home';el.appendChild(h);}
+    if(!def[7]&&!el.childElementCount){const h=document.createElement('div');h.className='ankh';h.remove();}
     const skipped=(d.ankleSkip||[]).includes(k)&&done.includes(k);const r=document.createElement('div');r.className='ankrow'+(done.includes(k)?' done':'');
-    const t=document.createElement('span');t.textContent=(skipped?'↷ skipped · ':done.includes(k)?'✓ ':'')+def[2]+' · '+(def[1]>1?def[1]+'×':'')+(def[3]>1?def[3]:'')+(k==='scar'?'3 min':'');
+    const t=document.createElement('span');t.textContent=(skipped?'Skipped · ':done.includes(k)?'✓ ':'')+exShort(k)+' · '+(def[1]>1?def[1]+'×':'')+(def[3]>1?def[3]:'')+(k==='scar'?'3 min':'');
     const b=document.createElement('button');b.className='pill';b.textContent=done.includes(k)?'Again':'Go';b.onclick=()=>startSession(false,false,'ankle:'+k);
     r.append(t,b);el.appendChild(r);});}
 
@@ -2036,11 +2028,11 @@ function verdictOf(m){if(!m||!m.swell||!m.inc||!m.pain)return null;
   if(m.inc==='new')return['back','Something changed at the incision. Skip today\'s press and walking progression, and send a MyChart photo or call the clinic.'];
   if(m.swell==='more'||m.pain==='lingering')return['back','Back off today: drop to one press session and walk less than yesterday. Recheck tomorrow.'];
   if(m.swell==='same'&&m.pain==='mild')return['hold','Hold. Same dose as yesterday, no step up.'];
-  return['go','Quiet morning. Follow today\'s plan, including the step up.'];}
+  return['go','Quiet morning. Carry on as planned.'];}
 function renderMorning(){seg('qSwell','swell');seg('qInc','inc');seg('qPain','pain');
   const v=verdictOf(day().morning);
 const el=document.getElementById('verdict');
-  el.className='verdict'+(v?' '+v[0]:'');el.textContent=v?v[1]:'Answer the three questions to get today\'s call.';
+  el.className='verdict'+(v?' '+v[0]:'');el.textContent=v?v[1]:'';el.hidden=!v;
   const mc=$('morningCard'); mc.classList.remove('go','hold','back'); if(v)mc.classList.add(v[0]);
   const fold=$('morningFold'); const want=!v; if(!fold.dataset.user&&fold.open!==want){fold._prog=true;fold.open=want;setTimeout(()=>{fold._prog=false;},80);}
   const n=document.getElementById('notes'); if(document.activeElement!==n)n.value=day().notes||'';}
@@ -2052,12 +2044,12 @@ function parseHealth(t){if(!t||!/steps\s*=/i.test(t))return null;const o={};
   HKEYS.forEach(([k])=>{const m=t.match(new RegExp(k+'\\s*=\\s*([0-9][0-9.,]*)','i'));if(m){const v=parseFloat(m[1].replace(/,/g,''));if(!isNaN(v))o[k]=v;}});
   const dm=t.match(/date\s*=\s*(\d{4}-\d{2}-\d{2})/i);o.date=dm?dm[1]:keyOf(new Date(today.getTime()-DAY));return o;}
 function hSummary(h){if(!h)return '';return HKEYS.filter(([k])=>h[k]!=null).map(([k,l,dp])=>(k==='steps'?Math.round(h[k]).toLocaleString():h[k].toFixed(dp))+' '+l).join(' · ');}
-function applyHealth(t){const h=parseHealth(t);if(!h){$('hTxt').textContent='That didn\'t look like the Shortcut\'s text. Run it again, then paste.';return false;}
+function applyHealth(t){const h=parseHealth(t);if(!h){$('hTxt').textContent='That isn\'t the Shortcut\'s text. Run it again and paste.';return false;}
   const k=h.date;delete h.date;days[k]=days[k]||{iso:0,routine:0,legExt:false};days[k].health=h;queueSave(k);
   $('hBox').hidden=true;$('hBox').value='';$('hTxt').textContent=(k===TODAY?'Today':new Date(k+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))+': '+hSummary(h);renderLog();return true;}
 function renderHealth(){let k=null;for(let i=0;i<3&&!k;i++){const kk=keyOf(new Date(today.getTime()-i*DAY));if(days[kk]&&days[kk].health)k=kk;}
   if(k&&!$('hBox').contains(document.activeElement))$('hTxt').textContent=(k===TODAY?'Today':new Date(k+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))+': '+hSummary(days[k].health);}
-$('hPaste').onclick=()=>{const b=$('hBox');b.hidden=false;$('hTxt').textContent='Tap Paste if it pops up, or long-press the box and paste.';
+$('hPaste').onclick=()=>{const b=$('hBox');b.hidden=false;$('hTxt').textContent='';
   try{navigator.clipboard.readText().then(t=>{if(!b.hidden&&/steps\s*=/i.test(t))applyHealth(t);}).catch(()=>b.focus());}catch(e){b.focus();}};
 $('hBox').addEventListener('input',e=>{if(/steps\s*=/i.test(e.target.value))applyHealth(e.target.value);});
 
@@ -2075,8 +2067,8 @@ function renderTrends(){
    let dots='';const col={go:'var(--ok)',hold:'var(--hold)',back:'var(--warn)'};
    dates.forEach((d,i)=>{if(i>todayI)return;const v=verdictKind(keyOf(d));if(!v)return;dots+=`<circle class="ms" cx="${x(i).toFixed(1)}" cy="${(bot+8).toFixed(1)}" r="4" fill="${col[v]}"><title>${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}: ${v==='go'?'quiet':v}</title></circle>`;});
    const grid=[30,15,0].map(g=>`<line class="grid" x1="${PL}" x2="${W-PR}" y1="${y(g).toFixed(1)}" y2="${y(g).toFixed(1)}"/><text class="tl" x="${PL-4}" y="${(y(g)+3.5).toFixed(1)}" text-anchor="end">${g}°</text>`).join('');
-   $('trendHinge').innerHTML=`<h4>Hinge angle · plan (dashed) and done · morning check dots</h4><svg viewBox="0 0 ${W} ${H+20}">${grid}${todayLine(H)}<path class="plan" d="${path}"/><path class="line" d="${donePath}"/>${dots}${tick(H+20)}</svg>
-     <div class="lg" style="font-size:11px;color:var(--muted);margin-top:2px"><span style="color:var(--ok)">●</span> quiet &nbsp; <span style="color:var(--hold)">●</span> hold &nbsp; <span style="color:var(--warn)">●</span> back off &nbsp; · today is the dotted line</div>`;}
+   $('trendHinge').innerHTML=`<h4>Hinge angle and morning checks</h4><svg viewBox="0 0 ${W} ${H+20}">${grid}${todayLine(H)}<path class="plan" d="${path}"/><path class="line" d="${donePath}"/>${dots}${tick(H+20)}</svg>
+     <div class="lg" style="font-size:11px;color:var(--muted);margin-top:2px"><span style="color:var(--ok)">●</span> quiet &nbsp; <span style="color:var(--hold)">●</span> hold &nbsp; <span style="color:var(--warn)">●</span> back off</div>`;}
   // 2. Work done per day: calf press (through Oct 14), Chris's program rounds, BFR
   {const H=72,top=8,bot=H-18,y=v=>bot-(bot-top)*Math.min(1,v/3);const bw=Math.max(3,(W-PL-PR)/N-2);
    let bars='';dates.forEach((d,i)=>{if(i>todayI)return;const r=days[keyOf(d)];if(!r)return;const work=(r.iso||0)+(r.ankle||0)*1.5+((r.ankleDone||[]).length?0.5:0);const b=r.bfr?1:0;
@@ -2085,15 +2077,15 @@ function renderTrends(){
    $('trendDone').innerHTML=`<h4>Sessions per day · <span style="color:var(--hold)">▬</span> BFR</h4><svg viewBox="0 0 ${W} ${H+12}"><line class="grid" x1="${PL}" x2="${W-PR}" y1="${bot}" y2="${bot}"/>${todayLine(H)}${bars}${tick(H+12)}</svg>`;}
   // 3. Apple Health walking asymmetry (only when there is data)
   {const pts=dates.map((d,i)=>{const r=days[keyOf(d)];return r&&r.health&&r.health.asym!=null?{i,v:r.health.asym,d}:null;}).filter(Boolean);
-   const el=$('trendWalk');if(pts.length<2){el.innerHTML=pts.length?'<div class="lg" style="font-size:12px;color:var(--muted)">Walking asymmetry: one day logged so far. The trend starts at two.</div>':'';return;}
+   const el=$('trendWalk');if(pts.length<2){el.innerHTML=pts.length?'<div class="lg" style="font-size:12px;color:var(--muted)">Walking asymmetry: one day logged.</div>':'';return;}
    const H=80,top=8,bot=H-18,mx=Math.max(20,...pts.map(p=>p.v)),y=v=>bot-(bot-top)*(v/mx);
    let path='';pts.forEach((p,k)=>{path+=(k?'L':'M')+x(p.i).toFixed(1)+' '+y(p.v).toFixed(1)+' ';});
    const dots=pts.map(p=>`<circle class="ms" cx="${x(p.i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4" fill="var(--accent)"><title>${p.d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}: ${p.v.toFixed(1)}%</title></circle>`).join('');
    const last=pts[pts.length-1];
-   el.innerHTML=`<h4>Walking asymmetry % (Apple Health) · lower is better</h4><svg viewBox="0 0 ${W} ${H+12}"><line class="grid" x1="${PL}" x2="${W-PR}" y1="${bot}" y2="${bot}"/><text class="tl" x="${PL-4}" y="${top+4}" text-anchor="end">${Math.round(mx)}%</text><text class="tl" x="${PL-4}" y="${bot+3}" text-anchor="end">0</text>${todayLine(H)}<path class="line" d="${path}"/>${dots}<text class="tv" x="${(x(last.i)+6).toFixed(1)}" y="${(y(last.v)+4).toFixed(1)}">${last.v.toFixed(1)}%</text>${tick(H+12)}</svg>`;}
+   el.innerHTML=`<h4>Walking asymmetry, %</h4><svg viewBox="0 0 ${W} ${H+12}"><line class="grid" x1="${PL}" x2="${W-PR}" y1="${bot}" y2="${bot}"/><text class="tl" x="${PL-4}" y="${top+4}" text-anchor="end">${Math.round(mx)}%</text><text class="tl" x="${PL-4}" y="${bot+3}" text-anchor="end">0</text>${todayLine(H)}<path class="line" d="${path}"/>${dots}<text class="tv" x="${(x(last.i)+6).toFixed(1)}" y="${(y(last.v)+4).toFixed(1)}">${last.v.toFixed(1)}%</text>${tick(H+12)}</svg>`;}
 }
 // ---------- weeks ----------
-function renderWeeks(){const el=document.getElementById('weeks');el.innerHTML='';const cur=weekFor(today);
+function renderWeeks(){{const w=weekFor(today),past=!!w&&w.n===7;$('gauges').hidden=past;$('youGrp').hidden=past;$('weeks').hidden=past;}const el=document.getElementById('weeks');el.innerHTML='';const cur=weekFor(today);
   const order=cur&&cur.n<7?[cur].concat(WEEKS.filter(x=>x.n!==cur.n)):WEEKS;
   order.forEach(w=>{const d=document.createElement('details');d.className='wk'+(cur&&cur.n===w.n?' now':'');if(cur&&cur.n===w.n)d.open=true;
     const s=document.createElement('summary');s.innerHTML='<span></span><span class="muted num"></span>';
@@ -2107,11 +2099,11 @@ function renderLog(){const el=document.getElementById('log');el.innerHTML='';
     const v=d&&verdictOf(d.morning);
     const a=document.createElement('div');a.className='num';a.textContent=dt.toLocaleDateString(undefined,{month:'short',day:'numeric'});
     const b=document.createElement('div');
-    b.textContent=d?([(d.iso||isoPlanned(dt))?'press '+(d.iso||0)+'/'+isoPlanned(dt):'',(d.bfr?'BFR':''),(d.routine?'routine':''),(d.ankle?'rounds ×'+d.ankle:''),(d.hingeSet!=null?'hinge → '+d.hingeSet+'°':''),((d.snacks||[]).length?'quick ones ×'+d.snacks.length:''),((d.ankleDone||[]).length?(d.ankleDone||[]).length+' Chris exercises':''),((d.ankleSkip||[]).length?(d.ankleSkip||[]).length+' skipped':''),(d.imagery?'imagery ×'+d.imagery:''),(d.health&&d.health.steps!=null?Math.round(d.health.steps).toLocaleString()+' steps'+(d.health.asym!=null?', asym '+d.health.asym.toFixed(1)+'%':''):''),(d.gym&&d.gym.bike&&d.gym.bike.min?'bike '+d.gym.bike.min+'m':''),(d.legExt?'leg ext'+(d.gym&&d.gym.legExt&&d.gym.legExt.wt?' '+d.gym.legExt.wt+'lb':''):''),(d.aspirin&&d.aspirin.AM&&d.aspirin.PM?'aspirin ✓✓':d.aspirin&&(d.aspirin.AM||d.aspirin.PM)?'aspirin ✓':''),(d.notes?'“'+d.notes.slice(0,36)+(d.notes.length>36?'…':'')+'”':'')].filter(Boolean).join(' · ')):'Nothing logged';
+    b.textContent=d?([(d.iso||isoPlanned(dt))?'press '+(d.iso||0)+'/'+isoPlanned(dt):'',(d.bfr?'BFR':''),(d.routine?'routine':''),(d.ankle?plural(d.ankle,'session'):''),(d.hingeSet!=null?'hinge → '+d.hingeSet+'°':''),((d.snacks||[]).length?'quick ones ×'+d.snacks.length:''),((d.ankleDone||[]).length?plural(d.ankleDone.length,'exercise'):''),((d.ankleSkip||[]).length?(d.ankleSkip||[]).length+' skipped':''),(d.imagery?'imagery ×'+d.imagery:''),(d.health&&d.health.steps!=null?Math.round(d.health.steps).toLocaleString()+' steps'+(d.health.asym!=null?', asym '+d.health.asym.toFixed(1)+'%':''):''),(d.gym&&d.gym.bike&&d.gym.bike.min?'bike '+d.gym.bike.min+'m':''),(d.legExt?'leg ext'+(d.gym&&d.gym.legExt&&d.gym.legExt.wt?' '+d.gym.legExt.wt+'lb':''):''),(d.aspirin&&d.aspirin.AM&&d.aspirin.PM?'aspirin ✓✓':d.aspirin&&(d.aspirin.AM||d.aspirin.PM)?'aspirin ✓':''),(d.notes?'“'+d.notes.slice(0,36)+(d.notes.length>36?'…':'')+'”':'')].filter(Boolean).join(' · ')):'—';
     if(!d)b.className='muted';
     const c=document.createElement('span');c.className='dot'+(v?' '+v[0]:'');c.title=v?v[1]:'No morning check';
     r.append(a,b,c);el.appendChild(r);}
-  if(!el.children.length){el.innerHTML='<div class="muted">Your days show up here once you start logging.</div>';}}
+  if(!el.children.length){el.innerHTML='<div class="muted">Nothing here yet.</div>';}}
 
 document.getElementById('bw').addEventListener('change',e=>{settings.bodyWeight=parseFloat(e.target.value)||null;renderWB();saveSettings();});
 
@@ -2119,10 +2111,10 @@ function renderNow(){preHint=null;_renderNow();prebuildNext();if(eveningIn()){re
   // Quick one is always one tap away, whatever else the day is asking for.
   const sn=snackNext(),h=new Date().getHours();
   if(sn&&h>=7&&h<23&&verdictKind(TODAY)!=='back'&&![...bb.children].some(x=>/^Quick one/.test(x.textContent))){
-    const q=document.createElement('button');const nm=ANK_DEF.find(x=>x[0]===sn)[2].split(' · ')[0];
+    const q=document.createElement('button');const nm=exShort(sn);
     q.textContent='Quick one · '+nm;q.title=snackDue()?'All sets, a few minutes.':'Next one around '+new Date(snackLast()+snackCad()*60000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
     q.onclick=()=>startSession(false,false,'snack:'+sn);bb.appendChild(q);}
-  if(h>=7&&h<23){const pk=document.createElement('button');pk.textContent='Pick a quick one';pk.onclick=toggleSnackPick;bb.appendChild(pk);}
+  if(h>=7&&h<23){const pk=document.createElement('button');pk.textContent=[...bb.children].some(x=>/^Quick one/.test(x.textContent))?'Pick another':'Pick a quick one';pk.onclick=toggleSnackPick;bb.appendChild(pk);}
   const b=document.createElement('button');b.textContent='Log gym';b.onclick=openGym;bb.appendChild(b);
   renderSnackPick();}}
 // ---- quick-one picker: every drill, sorted by what's most overdue, split by boot on / boot off ----
@@ -2137,9 +2129,9 @@ function renderSnackPick(){let el=$('snackPick');
   const ago=t=>{if(!t)return 'not yet';const m=Math.round((now-t)/60000);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago';};
   // priority: never done first, then oldest; drills in your rotation edge ahead of the rest
   const score=k=>(last[k]||0)-(pool.includes(k)?3600000:0);
-  const sec=(title,list)=>{if(!list.length)return '';return '<div class="ankh">'+title+'</div>'+list.sort((a,b)=>score(a)-score(b)).map(k=>{const d=ANK_DEF.find(x=>x[0]===k);
-    return '<div class="ankrow"><span>'+d[2]+' <small class="muted">· '+d[1]+' set'+(d[1]>1?'s':'')+' · '+ago(last[k])+'</small></span><button class="pill" data-k="'+k+'">Go</button></div>';}).join('');};
-  el.innerHTML=sec('Boot on',keys.filter(k=>ANK_DEF.find(x=>x[0]===k)[7]))+sec('Boot off',keys.filter(k=>!ANK_DEF.find(x=>x[0]===k)[7]))+'<div class="btns" style="margin-top:8px"><button id="snackPickClose">Close</button></div>';
+  const sec=(title,list)=>{if(!list.length)return '';return (title?'<div class="ankh">'+title+'</div>':'')+list.sort((a,b)=>score(a)-score(b)).map(k=>{const d=ANK_DEF.find(x=>x[0]===k);
+    return '<div class="ankrow"><span>'+exShort(k)+' <small class="muted">'+plural(d[1],'set')+' · '+ago(last[k])+'</small></span><button class="pill" data-k="'+k+'">Go</button></div>';}).join('');};
+  el.innerHTML=sec('',keys)+'<div class="btns" style="margin-top:8px"><button id="snackPickClose">Close</button></div>';
   el.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{snackPickOpen=false;el.hidden=true;startSession(false,false,'snack:'+b.dataset.k);});
   $('snackPickClose').onclick=toggleSnackPick;}
 function _renderNow(){
@@ -2157,10 +2149,10 @@ function _renderNow(){
   {const nb=$('notchBanner');const b=bootFor(today);
    if(b.changeToday&&b.cur.deg<30){const prevDeg=b.cur.deg+5;const done=d.hingeSet===b.cur.deg;nb.hidden=false;nb.className='notch'+(done?' done':'');
      nb.innerHTML='<div class="deg">'+(done?b.cur.deg+'°':prevDeg+'°<small>→</small>'+b.cur.deg+'°')+'</div><div><div class="t">'+(done?'Hinge set to '+b.cur.deg+'°. Judge it tomorrow morning.':'Hinge day: down one notch to '+b.cur.deg+'°')+'</div><div class="d">'+(done?(b.next?'Next notch '+b.next.from.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'.':'That\'s neutral.'):'Only if this morning is quiet. If it\'s grumpy, hold a day or two; the ladder slides, it never skips.')+'</div>'+(done?'':'<button id="notchDone">Hinge set to '+b.cur.deg+'° ✓</button>')+'</div>';
-     if(!done){$('notchDone').onclick=()=>{d.hingeSet=b.cur.deg;queueSave(TODAY);renderNow();renderLog();speak('Hinge at '+b.cur.deg+' degrees. Nice.');};}}
+     if(!done){$('notchDone').onclick=()=>{d.hingeSet=b.cur.deg;queueSave(TODAY);renderNow();renderLog();speak('Hinge at '+b.cur.deg+' degrees.');};}}
    else nb.hidden=true;}
   $('doseRow').hidden=true;$('sFoot').classList.add('primary');
-  $('todayList').hidden=true;$('nowh').textContent='Next up';document.querySelector('.now').classList.remove('evening');
+  $('todayList').hidden=true;$('nowh').textContent='Next up';$('nowh').classList.add('sronly');document.querySelector('.now').classList.remove('evening');
   if(!w){txt.textContent='The plan starts Oct 2.';return;}
   if(eveningIn()){chain=null;renderEvening(txt,btn);return;}
   const v=verdictKind(TODAY); const isoLeft=isoTarget()-(d.iso||0); const rLeft=1-(d.routine||0);
@@ -2170,7 +2162,7 @@ function _renderNow(){
   if(chain==='press'){txt.textContent='Morning check done. Calf press next: kneel on the couch, shin supported, front shell on.'+(bfrDay(today)&&isoTarget()>1?' Tonight is BFR.':'');
     btn('Start calf press',()=>{chain=null;startSession(true,false);},true);btn('Later',()=>{chain=null;renderNow();});return;}
   if(chain==='home'){const HL=homeLeft(d).length;
-    txt.textContent=(v==='go'?'Quiet morning. ':'Morning check done. ')+'Morning mobility: '+HL+' exercises, about 18 minutes.'+(bfrPlanned()?' Strength and BFR tonight.':'');
+    txt.textContent=HL+' exercises, about 18 minutes.'+(bfrPlanned()?' Strength and BFR tonight.':'');
     hint('home',false,false);btn('Start '+(()=>{const k=sessKind('morning');return k.t.toLowerCase()+(k.who?' · '+k.who:'');})(),()=>{chain=null;startSession(false,false,'home');},true);btn('Later',()=>{chain=null;renderNow();});return;}
   if(chain==='gymnext'){const G=gymLeft(d);txt.textContent='Barefoot PT done. Boot-on PT whenever you\'re at the gym: '+G.length+' exercises, boot on. Skip or jump to fit them between sets.';
     hint('gym',false,false);btn('Boot-on PT',()=>{chain=null;startSession(false,false,'gym');},true);return;}
@@ -2183,10 +2175,10 @@ function _renderNow(){
     hint('imagery',false,false);btn('Start imagery',()=>{chain=null;startSession(false,false,'imagery');},true);btn('Skip',()=>{chain=null;renderNow();});return;}
   {const yd=new Date(today.getTime()-DAY),yk=keyOf(yd),y=days[yk];
    if(yd>=new Date(2026,11,16)&&!eveOff(yd)&&!(y&&((y.homeN||0)>=2||y.eveLet))&&!d.eveAsked&&!justFinished()){const was=strengthDay(yd)?'strength round':'off-night round';
-    txt.textContent='Last night\'s '+was+' didn\'t get logged. Move it to tonight, so the schedule slides a day? Or let it go and stay on the calendar.';
+    txt.textContent='Last night\'s '+was+' wasn\'t logged. Move it to tonight and slide the schedule a day?';
     btn('Move it to tonight',()=>{setMissed(yk,true);d.eveAsked=1;queueSave(TODAY);renderAll();renderAnkle();renderNow();},true);
     btn('Let it go',()=>{d.eveAsked=1;queueSave(TODAY);renderNow();});return;}}
-  if(!v&&(h<14||(!(d.ankleDone||[]).length&&!d.bfr))){txt.textContent='Quick check before you start: anything new with the ankle this morning? More swelling, something at the incision, pain that stuck around?'+bc;
+  if(!v&&(h<14||(!(d.ankleDone||[]).length&&!d.bfr))){txt.textContent='Anything new this morning? More swelling, a change at the incision, or pain that stuck around?'+bc;
     hint('home',false,false);btn('All good, start',()=>{d.morning={swell:'same',inc:'clean',pain:'none',quick:1};chain=isoTarget()>0?'press':((d.ankle||0)<1&&(homeLeft(d).length||bfrPending())?'home':null);queueSave(TODAY);renderAll();renderAnkle();},true);
     btn('Something\'s off',toMorning);return;}
   if(v==='back'&&verdictOf(d.morning)&&d.morning.inc==='new'){txt.textContent='Something changed at the incision. Skip the press today and send the clinic a photo through MyChart, or call '+CONFIG.clinicPhone+'.';return;}
@@ -2195,16 +2187,16 @@ function _renderNow(){
     const rounds=d.ankle||0, partial=(d.ankleDone||[]).length, L=ankLeft(d).length;
     /* Evening, and the morning round never got credited: don't hold the night's work hostage to it. */
     const eveH=Math.min(16,parseInt(prefs.evening)||16);
-    if(eveOff(today)){txt.textContent='Tonight is off. '+(strengthDay(today)?'The strength round':'The off-night round')+' moves to tomorrow and everything after it slides a day.'+(rounds===0&&homeLeft(d).length?' Morning mobility is still there if you want it.':'');
+    if(eveOff(today)){txt.textContent='Tonight is off. '+(strengthDay(today)?'Strength night':'Off night')+' moves to tomorrow.';
       btn('Undo',()=>{setMissed(TODAY,false);renderAll();renderAnkle();renderNow();});if(rounds===0&&(d.homeN||0)===0&&homeLeft(d).length)btn('Morning mobility',()=>startSession(false,false,'home'));img();return;}
     const missBtn=()=>btn('Can\'t tonight',()=>{setMissed(TODAY,true);renderAll();renderAnkle();renderNow();});
     if(rounds===0&&(d.homeN||0)===0&&h>=eveH&&h<23&&v!=='back'){const str=strengthDay(today);const skipAM=()=>{d.homeN=1;d.ankleDone=(d.ankleDone||[]).filter(k=>!isHome(k));queueSave(TODAY);};
-      if(str){txt.textContent='Strength night: '+ROUND_STR.filter(k=>!((bfrPlanned()||d.bfr>0)&&k==='standcalf')).length+' exercises'+(bfrPlanned()&&!(d.bfr>0)?', then BFR calf raises under the cuff. About 40 minutes.':'.')+' Morning mobility wasn\'t logged today.';
+      if(str){txt.textContent=ROUND_STR.filter(k=>!((bfrPlanned()||d.bfr>0)&&BFR_KEYS.includes(k))).length+' exercises'+(bfrPlanned()&&!(d.bfr>0)?', then BFR. About 40 minutes.':'.');
         hint('home',false,false);btn('Start '+sessKind('strength').t.toLowerCase()+(sessKind('strength').who?' · '+sessKind('strength').who:''),()=>{skipAM();startSession(false,false,'home');},true);btn('Morning mobility instead',()=>startSession(false,false,'home'));missBtn();img();return;}
-      txt.textContent='Off night: David\'s isometrics, clock reach, step-down and heel-raise hold. About 23 minutes. Morning mobility wasn\'t logged today.';
+      txt.textContent=ROUND_OFF.length+' exercises, about 23 minutes.';
       hint('home',false,false);btn('Start '+sessKind('off').t.toLowerCase()+(sessKind('off').who?' · '+sessKind('off').who:''),()=>{skipAM();startSession(false,false,'home');},true);btn('Morning mobility instead',()=>startSession(false,false,'home'));missBtn();img();return;}
     if(rounds===0&&homeLeft(d).length&&h<23){const started=partial;
-      txt.textContent='Morning mobility: '+homeLeft(d).length+' exercises'+(started?' left':', about 18 minutes')+'.'+(bfrPlanned()?' Strength and BFR tonight.':'')+(started?' Picks up where you stopped.':'');
+      txt.textContent=homeLeft(d).length+' exercises'+(started?' left':', about 18 minutes')+'.'+(bfrPlanned()?' Strength and BFR tonight.':'');
       hint('home',false,false);btn((started?'Resume':'Start')+' '+(()=>{const k=sessKind('morning');return k.t.toLowerCase()+(k.who?' · '+k.who:'');})(),()=>startSession(false,false,'home'),true);img();return;}
     if(rounds===0&&gymLeft(d).length&&h<23){const G=gymLeft(d);txt.textContent='Boot-on PT at the gym: '+G.length+' left, boot on. Skip or jump to fit them between sets.';
       hint('gym',false,false);btn('Boot-on PT',()=>startSession(false,false,'gym'),true);img();return;}
@@ -2212,14 +2204,14 @@ function _renderNow(){
     if(rounds===0&&h<23){txt.textContent=(partial?'Chris’s program, '+L+' exercises left. Picks up where you stopped.':'Chris’s program. About 35 minutes; stop anytime.')+(v==='back'?' Easy day: one round only, lighter effort.':'')+(bfrPlanned()&&v==='go'?' BFR covers the calf raise and knee-bent isometric today.':v&&v!=='go'&&bfrDay(today)?' No BFR today (morning wasn\'t quiet); the calf raise and knee-bent isometric are back in, no cuff.':'');
       btn(partial?'Resume Chris’s program':'Start Chris’s program',()=>startSession(false,false,'ankle'),true);img();return;}
     if((d.homeN||0)===1&&h>=eveH&&h<23&&v!=='back'&&(homeLeft(d).length||bfrPending())){const HL=homeLeft(d).length,str=strengthDay(today),bp=bfrPending();
-      txt.textContent=(str?'Strength night: '+HL+' exercises'+(bp?', then BFR calf raises under the cuff. About 40 minutes.':'.'):'Off night: David\'s isometrics, clock reach, step-down and heel-raise hold. '+HL+' exercises'+(partial?' left.':', about 23 minutes.'))+(partial?' Picks up where you stopped.':'');
+      txt.textContent=HL+' exercises'+(partial?' left':'')+(str?(bp?', then BFR.'+(partial?'':' About 40 minutes.'):'.'):partial?'.':', about 23 minutes.');
       hint('home',false,false);btn((partial?'Resume ':'Start ')+(()=>{const k=homeKind();return k.t.toLowerCase()+(k.who?' · '+k.who:'');})(),()=>startSession(false,false,'home'),true);if(bp)btn('Skip BFR tonight',()=>{d.bfrSkip=1;queueSave(TODAY);renderAnkle();renderNow();});if(!partial)missBtn();snackBtn(btn);img();return;}
-    if((d.homeN||0)>=2&&bfrPending()&&h<23){txt.textContent='Strength round done; the BFR calf raises are still to do, under the cuff.';
+    if((d.homeN||0)>=2&&bfrPending()&&h<23){txt.textContent='BFR calf raises are still to do.';
       hint('home',false,false);btn('Finish BFR',()=>startSession(false,false,'home'),true);btn('Skip BFR tonight',()=>{d.bfrSkip=1;queueSave(TODAY);renderAnkle();renderNow();});img();return;}
     // between rounds: one quick exercise an hour, rotating
-    if(rounds>=1&&h>=7&&h<23){const sn=snackNext();if(sn){const due=snackDue();const nm=ANK_DEF.find(x=>x[0]===sn)[2].split(' · ')[0];
-      if(due){txt.textContent=(rounds>=2?'Both rounds done. ':(h<16?'Morning round done. ':''))+'Quick one: '+nm+', all sets, a few minutes. '+nextUpLine()+'.';hint('snack:'+sn,false,false);btn('Quick one · '+nm,()=>startSession(false,false,'snack:'+sn),true);img();return;}
-      else{const last=snackLast();txt.textContent=(rounds>=2?'Both rounds done. ':'')+'Next quick one around '+new Date(last+55*60000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(rounds===1?'; evening round '+fmtHM(prefs.evening)+'.':'.');btn('Quick one · '+nm,()=>startSession(false,false,'snack:'+sn));img();return;}}}
+    if(rounds>=1&&h>=7&&h<23){const sn=snackNext();if(sn){const due=snackDue();const nm=exShort(sn);
+      if(due){txt.textContent='Time for a quick one.';hint('snack:'+sn,false,false);btn('Quick one · '+nm,()=>startSession(false,false,'snack:'+sn),true);img();return;}
+      else{const last=snackLast();txt.textContent='Next quick one around '+new Date(last+55*60000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(rounds===1?'. Evening round '+fmtHM(prefs.evening)+'.':'.');btn('Quick one · '+nm,()=>startSession(false,false,'snack:'+sn));img();return;}}}
   }
   const isoN=isoTarget(),isoK=d.iso||0;
   const pressTime=isoN===1?h>=17:isoN===2?(isoK===0?h>=11:h>=17):(isoK===0?h>=7:isoK===1?h>=14:h>=19);
@@ -2232,7 +2224,7 @@ function _renderNow(){
   if(isoLeft>0){extras();txt.textContent='Calf press comes '+(isoN===1?'tonight.':isoN===2?(isoK===0?'late morning.':'tonight.'):(isoK===0?'right after the morning check.':isoK===1?'mid-afternoon, after 2.':'tonight, after 7.'));btn('Start calf press now',()=>startSession(true,false));return;}
   if(!d.foot&&h<23){txt.textContent='Presses done. Chris’s program next: barefoot first.';btn((d.ankleDone||[]).length?'Resume Chris’s program':'Start Chris’s program',()=>startSession(false,false,'ankle'),true);if((d.imagery||0)<2)btn('Imagery',()=>startSession(false,false,'imagery'));return;}
   if(false){txt.textContent=(d.imagery?'Bedtime imagery. ':'')+'Five minutes, eyes closed, voice-led. Good for the 1 a.m. wake-ups too.';hint('imagery',false,false);btn('Start imagery',()=>startSession(false,false,'imagery'),true);return;}
-  txt.textContent='All done for today. Keep the leg up when you can and judge it tomorrow morning.';
+  txt.textContent='All done for today.';
 }
 function renderBoot(){const b=bootFor(today);
   $('booth').textContent=b.cur.hinge; $('bootPad').textContent=b.cur.deg===30?'Fixed at 30° through Oct 15. First notch comes with full weight on Oct 16.':(b.next&&b.cur.deg>0?'One 5° notch every 3 days until neutral Fri Oct 30.':'');
@@ -2315,20 +2307,20 @@ function renderGym(){const el=$('gym'); if(el.contains(document.activeElement))r
   const doneBtn=(on,fn)=>{const b=document.createElement('button');b.className='done'+(on?' on':'');b.textContent=on?'Done ✓':'Done';b.onclick=()=>{fn(!on);renderGym();save();};return b;};
   // Bike: one tap logs the default, stepper adjusts
   const lb=lastGym('bike')||{min:15,watts:85}; const bike=g.bike||{};
-  const c1=rowEl('Recumbent bike',bike.min?(bike.min+' min · '+(bike.watts||lb.watts||85)+' W'):'Easy, heel on pedal. Tap Done for '+(lb.min||15)+' min');
+  const c1=rowEl('Recumbent bike',bike.min?(bike.min+' min · '+(bike.watts||lb.watts||85)+' W'):'Easy, heel on pedal · '+(lb.min||15)+' min');
   if(bike.min){c1.appendChild(stepper(bike.min,5,5,60,v=>v+' min',v=>{g.bike=Object.assign({},g.bike,{min:v});}));}
   else c1.appendChild(doneBtn(false,()=>{g.bike={min:lb.min||15,watts:lb.watts||85};}));
-  if(bike.min){const c1b=rowEl('Watts','Average');c1b.appendChild(stepper(bike.watts||lb.watts||85,5,30,200,v=>v+' W',v=>{g.bike=Object.assign({},g.bike,{watts:v});}));}
+  if(bike.min){const c1b=rowEl('Average watts','');c1b.appendChild(stepper(bike.watts||lb.watts||85,5,30,200,v=>v+' W',v=>{g.bike=Object.assign({},g.bike,{watts:v});}));}
   // Leg extensions: Done + weight stepper, prefilled from last time
   const ll=lastGym('legExt')||{wt:20,sets:3,reps:10}; const le=g.legExt||{};
   const c2=rowEl('Leg extensions',lx+'/'+(w.legExt||2)+' this week · 3 s up, 3 s down, ankle pointed');
   c2.appendChild(doneBtn(!!d.legExt,v=>{d.legExt=v;if(v&&!g.legExt)g.legExt={wt:ll.wt,sets:ll.sets,reps:ll.reps};}));
-  if(d.legExt){const c2b=rowEl('Load','Weight');c2b.appendChild(stepper(le.wt||ll.wt||20,5,0,300,v=>v+' lb',v=>{g.legExt=Object.assign({sets:3,reps:10},g.legExt,{wt:v});}));
+  if(d.legExt){const c2b=rowEl('Weight','');c2b.appendChild(stepper(le.wt||ll.wt||20,5,0,300,v=>v+' lb',v=>{g.legExt=Object.assign({sets:3,reps:10},g.legExt,{wt:v});}));
     const c2c=rowEl('Sets × reps','Slow tempo');const sr=document.createElement('div');sr.style.display='flex';sr.style.gap='6px';
     sr.appendChild(stepper(le.sets||3,1,1,6,v=>v+' sets',v=>{g.legExt=Object.assign({reps:10},g.legExt,{sets:v});}));
     sr.appendChild(stepper(le.reps||10,1,4,20,v=>v+' reps',v=>{g.legExt=Object.assign({sets:3},g.legExt,{reps:v});}));c2c.appendChild(sr);}
   // Right leg
-  const n=document.createElement('textarea');n.placeholder='Ankle after? Anything to ask about?';n.value=g.notes||'';n.style.minHeight='40px';n.style.marginTop='8px';n.addEventListener('input',()=>{g.notes=n.value;queueSave(TODAY);});el.appendChild(n);
+  const n=document.createElement('textarea');n.placeholder='Notes';n.value=g.notes||'';n.style.minHeight='40px';n.style.marginTop='8px';n.addEventListener('input',()=>{g.notes=n.value;queueSave(TODAY);});el.appendChild(n);
 }
 function openGym(){renderGym();document.querySelector('.wrap').classList.add('gym-mode');$('gymClose').hidden=false;window.scrollTo(0,0);}
 $('gymClose').onclick=()=>{document.querySelector('.wrap').classList.remove('gym-mode');$('gymClose').hidden=true;renderAll();};
@@ -2364,7 +2356,7 @@ function renderSettings(){
   sel.onchange=()=>{prefs.voice=sel.value;savePrefs();speak('This is how I\'ll sound.');};
   $('voiceTry').onclick=()=>{const on=voice;voice=true;speak('Seated ankle dance. Heel, outside, toes, inside. Smooth.');voice=on;};
   // quick-one pool
-  const pc=$('poolChk');pc.innerHTML='';SNACK_POOL.forEach(k=>{const def=ANK_DEF.find(x=>x[0]===k);const b=document.createElement('button');b.textContent=def?def[2]:k;const on=(prefs.pool||SNACK_POOL).includes(k);b.className=on?'on':'';
+  const pc=$('poolChk');pc.innerHTML='';SNACK_POOL.forEach(k=>{const def=ANK_DEF.find(x=>x[0]===k);const b=document.createElement('button');b.textContent=def?exShort(k):k;const on=(prefs.pool||SNACK_POOL).includes(k);b.className=on?'on':'';
     b.onclick=()=>{let pool=(prefs.pool||SNACK_POOL).slice();if(on){if(pool.length<=1)return;pool=pool.filter(x=>x!==k);}else pool.push(k);prefs.pool=pool;savePrefs();renderSettings();renderNow();};pc.appendChild(b);});
   // weight
   const bw2=$('bw2');bw2.value=settings.bodyWeight||'';bw2.onchange=()=>{settings.bodyWeight=parseFloat(bw2.value)||null;$('bw').value=bw2.value;renderWB();saveSettings();};
@@ -2376,7 +2368,7 @@ function renderSettings(){
   // data
   $('expBtn').onclick=()=>{if(window.__nativeApp&&!$('shareLog').hidden){$('shareLog').click();return;}
     const blob=new Blob([JSON.stringify({exported:new Date().toISOString(),app:'Achilló',days:allDays(),sessions:allRecs(),settings,prefs},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='achillo-log-'+TODAY+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);$('dataHint').textContent='Exported.';};
-  $('impBtn').onclick=()=>{const box=$('impBox');if(box.hidden){box.hidden=false;box.focus();$('dataHint').textContent='Paste the export, then tap Import again.';return;}
+  $('impBtn').onclick=()=>{const box=$('impBox');if(box.hidden){box.hidden=false;box.focus();$('dataHint').textContent='Paste, then tap Import again.';return;}
     try{const j=JSON.parse(box.value);const src=j.days||j;let n=0;Object.keys(src).forEach(k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return;const before=JSON.stringify(days[k]||null);days[k]=mergeDay(days[k],src[k]);if(JSON.stringify(days[k])!==before){local.set('day:'+k,days[k]);if(db)save(k);n++;}});
       let extra='';{const m=mergeRecs(j.sessions);if(m)extra+=', '+m+' session'+(m===1?'':'s');}if(j.prefs&&typeof j.prefs==='object'){Object.assign(prefs,j.prefs);try{local.set('prefs',prefs);}catch(e){}extra+=', preferences';}
       if(j.settings&&typeof j.settings==='object'){Object.assign(settings,j.settings);try{local.set('settings',settings);}catch(e){}extra+=', settings';}
@@ -2402,7 +2394,7 @@ function renderRings(){try{const d=day();const g=prefs.snackGoal||8;
   v.forEach(([n,max,c],i)=>{$('rg'+(i+1)).setAttribute('stroke-dasharray',(c*n/max).toFixed(1)+' '+c);$('rn'+(i+1)).innerHTML=n+'<small> / '+max+'</small>';});
   $('rings').setAttribute('aria-label','Today: '+v[0][0]+' of 2 rounds, '+v[1][0]+' of '+g+' quick ones');
   const b=bootFor(today);const hc=$('hChip');const nx=b.next;
-  hc.innerHTML=b.cur?'<b>'+(d.hingeSet!=null&&b.changeToday?d.hingeSet:b.cur.deg)+'°</b>'+(nx?' <span>→ '+nx.deg+'° '+nx.from.toLocaleDateString(undefined,{weekday:'short'})+'</span>':''):'';}catch(e){}}
+  hc.innerHTML=b.cur&&nx?'<b>'+(d.hingeSet!=null&&b.changeToday?d.hingeSet:b.cur.deg)+'°</b>'+(nx?' <span>→ '+nx.deg+'° '+nx.from.toLocaleDateString(undefined,{weekday:'short'})+'</span>':''):'';}catch(e){}}
 $('nowText').onclick=()=>$('nowText').classList.toggle('open');
 $('audRetry').onclick=()=>{$('audWarn').hidden=true;$('audWarnT').textContent='Audio didn\'t start.';if(paused)$('tPause').click();stopTrack();startTrack();};
 $('shareLog2').onclick=()=>$('shareLog').click();
@@ -2415,7 +2407,7 @@ function prevEx(){if(!sess)return;const g=groupOf(sess.steps[sess.i].ex);let j=s
   card.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0];const dx=t.clientX-x0,dy=t.clientY-y0;x0=null;card.__moved=Math.max(Math.abs(dx),Math.abs(dy));
     if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-t0<700){if(dx<0)$('tSkip').click();else prevEx();e.preventDefault();}},{passive:false});
   card.addEventListener('click',e=>{if(!document.querySelector('.wrap').classList.contains('focus')||!sess)return;if(e.target.closest('button,a,summary,details,input,select,textarea,.jumplist'))return;if((card.__moved||0)>12){card.__moved=0;return;}if(!paused)tapPauseAt=Date.now();pSrc='tap';$('tPause').click();});
-  const h=document.createElement('div');h.className='swipehint';h.textContent='Tap anywhere to pause · swipe ← to skip';$('ctlRow').after(h);})();
+  const h=document.createElement('div');h.className='swipehint';h.textContent='Tap to pause · swipe ← to skip';if(Object.values(allDays()).filter(didPT).length<3)$('ctlRow').after(h);})();
 // sheet for the quick-one picker
 const _renderSnackPick=renderSnackPick;renderSnackPick=function(){_renderSnackPick();const el=$('snackPick');if(!el)return;
   if(el.parentElement!==document.body)document.body.appendChild(el);el.classList.add('sheet');$('sheetBack').hidden=el.hidden;
@@ -2429,8 +2421,11 @@ function putDay(d,o){SESS_FIELDS.forEach(k=>{if(o&&o[k]!==undefined)d[k]=JSON.pa
 const EX_SHORT={rdlbox:'RDL to box',kbhand:'Kettlebell hand-offs',wallcalf:'Wall calf raise',ecc:'Slow lowering calf raise',standcalf:'Standing calf raise',wcalf:'Seated calf raise',tiptoe:'Tip-toe march',bfrA:'Seated calf raise, cuff on',bfrB:'Standing calf raise, cuff on',
   pfwall:'Ball press into wall',invwall:'Inversion hold at wall',subtalar:'Subtalar mobilization',balance:'Balance with clock reach',stepheel:'Heel raise hold on step',dfglide:'Dorsiflexion glide',pfpa:'Plantarflexion mobilization',bandsup:'Band superset'};
 function exShort(g){return EX_SHORT[g]||String(groupName(g)||g).replace(/ · set.*$/,'').split(' · ')[0];}
+const EX_LEFT=/^(rdlbox|kbhand|stepdown|balance)$/;   // these stay marked as left-leg work
+function exTitle(k){const g=groupOf(k),n=(EX[k]||{}).name||'';if(/^circ_/.test(k)||!(ANK_DEF.some(x=>x[0]===g)||/^bfr[AB]$/.test(g))||g==='bandsup')return n.replace(/ · (set|round) \d+ of \d+$/,'');return exShort(g)+(EX_LEFT.test(g)?', left':'');}
+function cueText(t){const w=(sess.homeTitle||'').split(' · ')[0];return w&&t&&t.startsWith(w+'. ')?t.slice(w.length+2):t;}
 function setOf(k){const m=((EX[k]||{}).name||'').match(/(\d+) of (\d+)\)?$/);return m?[+m[1],+m[2]]:null;}
-function skipName(k){const n=setOf(k);return exShort(groupOf(k))+(n?', set '+n[0]:'');}
+function skipName(k){const n=setOf(k);return n?'set '+n[0]:exShort(groupOf(k));}
 function isLastOf(k){const g=groupOf(k);let l=null;sess.list.forEach(x=>{if(!REST_KEY.test(x)&&groupOf(x)===g)l=x;});return l===k;}
 function firstStepOf(k){return Math.max(0,sess.steps.findIndex(st=>st.ex===k&&st.kind!=='setup'));}
 function undoSnap(){return {day:snapDay(day()),doneEx:sess.doneEx.slice(),ankNew:sess.ankNew||0,bfrCounted:!!sess.bfrCounted,ankRound:!!sess.ankRound};}
@@ -2518,7 +2513,7 @@ function eveningRec(){return joinRecs(recsOf(TODAY)).find(r=>/^(strength|off)$/.
 function eveningIn(){try{return !sess&&(day().homeN||0)>=2&&!bfrPending()&&!!eveningRec();}catch(e){return false;}}
 function justFinished(){return recsOf(TODAY).some(r=>Date.now()-r.at<2*3600e3);}
 function renderEvening(txt,btn){const J=joinRecs(recsOf(TODAY)).filter(r=>!/^snack/.test(r.kind)),d=day(),u=lastUndo();document.querySelector('.now').classList.add('evening');
-  $('nowh').textContent='That’s it for today';txt.textContent='Tomorrow starts with '+sessKind('morning').t+'.';
+  $('nowh').textContent='That’s it for today';$('nowh').classList.remove('sronly');txt.textContent='Tomorrow starts with '+sessKind('morning').t+'.';
   if(u)btn('Undo '+u.title,undoLast);btn('Pick a quick one',toggleSnackPick);
   const q=(d.snacks||[]).length;$('todayList').innerHTML=J.map(r=>rowHTML(r.title,fmtClock(new Date(r.at)))).join('')+(q?rowHTML('Quick ones',String(q)):'');$('todayList').hidden=false;}
 // ---- the weeks

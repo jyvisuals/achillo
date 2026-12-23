@@ -225,7 +225,7 @@ async function reschedule(reason) {
 
     // Morning: check-in then Barefoot PT
     if (rounds === 0 && !(isToday && st.checked))
-      note(L, at(dk, mH, mM), 'Morning check', 'All good? Then morning mobility.', 'round');
+      note(L, at(dk, mH, mM), 'Morning check', 'Then morning mobility.', 'round');
 
     // Hinge day
     const h = LADDER.find((x) => x[0] === dk);
@@ -243,7 +243,7 @@ async function reschedule(reason) {
       const end = at(dk, lastH, 5).getTime();
       let first = true;
       while (t.getTime() <= end) {
-        note(L, new Date(t), 'Quick one', first && isToday && st.snackName ? `${st.snackName}: all sets, a few minutes.` : 'One drill, all sets, a few minutes.', 'snack');
+        note(L, new Date(t), 'Quick one', first && isToday && st.snackName ? st.snackName : 'A few minutes.', 'snack');
         t = new Date(t.getTime() + cad * 60000);
         first = false;
       }
@@ -252,7 +252,7 @@ async function reschedule(reason) {
     // Evening round
     if (rounds < 2 && !(isToday && st.eveDone)) {
       { const miss = Array.isArray(st.missed) ? st.missed : []; const T = (st.eveTitles || {})[dk] || ['Evening round', '']; if (!miss.includes(dk)) note(L, at(dk, eH, eM), T[0], T[1], 'round'); }
-      { const n2 = new Date(at(dk, eH, eM).getTime() + 90 * 60000); if (n2.getHours() < 23 && !(Array.isArray(st.missed) && st.missed.includes(dk))) note(L, n2, 'Evening round', 'Still time for tonight\'s round.', 'round'); }
+      { const n2 = new Date(at(dk, eH, eM).getTime() + 90 * 60000); if (n2.getHours() < 23 && !(Array.isArray(st.missed) && st.missed.includes(dk))) note(L, n2, 'Evening round', 'Still time tonight.', 'round'); }
     }
     // Imagery
     if (false) note(L, at(dk, iH, iM), 'Evening imagery', 'Five minutes, eyes closed, voice-led.', 'imagery');
@@ -305,7 +305,7 @@ whenReady(async () => {
   const share = document.getElementById('shareLog');
   if (share) { share.hidden = false; share.onclick = shareLog; }
   const status = document.getElementById('status');
-  if (status) setTimeout(() => { if (/device only/i.test(status.textContent)) status.textContent = 'Saved on this phone. Share log sends it along.'; }, 1200);
+  if (status) setTimeout(() => { if (/device only/i.test(status.textContent)) status.hidden = true; }, 1200);
 
   window.addEventListener('ach:saved', () => scheduleSoon('saved'));
   // Core Haptics patterns from the native plugin; plain taps if it isn't there.

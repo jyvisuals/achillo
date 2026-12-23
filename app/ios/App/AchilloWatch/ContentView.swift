@@ -202,7 +202,7 @@ struct StartView: View {
                     .tint(amber)
                 }
                 Button { m.start("home") } label: {
-                    Text("Barefoot PT").font(.system(size: 16, weight: .bold)).frame(maxWidth: .infinity)
+                    Text("PT").font(.system(size: 16, weight: .bold)).frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(teal)

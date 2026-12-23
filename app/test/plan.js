@@ -12,7 +12,7 @@ let r=await p.evaluate(()=>({kw:__t.ex('kneewall').phases.find(x=>x[0]==='hold')
 ok(r.kw===5&&r.iw===1,'doses from the plan: '+JSON.stringify(r));await p.close();
 // edited plan: new clinician name, a dose change, swap the evening pattern, drop an exercise
 p=await open('2026-12-16T20:00:00',P=>{P.clinicians.david.name='Dr. Milroy';P.dose.stepheel={reps:6,hold:20};P.schedule.eveningPattern=['off','strength'];P.sessions.off.exercises=P.sessions.off.exercises.filter(k=>k!=='balance');},ev);
-let c=await p.evaluate(()=>document.querySelector('.now').innerText);ok(/Off night/.test(c)&&/Dr\. Milroy/.test(c),'pattern swapped and clinician renamed: '+c.slice(0,120));
+let c=await p.evaluate(()=>document.querySelector('.now').innerText);ok(/Start off night/.test(c),'pattern swapped: '+c.slice(0,120));
 await p.evaluate(()=>__t.start(false,false,'home'));await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const S=__t.sess.steps;const n=[...new Set(S.map(s=>__t.ex(s.ex).name))];const sh=__t.ex('stepheel');return {bal:n.some(x=>/clock reach/.test(x)),reps:sh.reps,hold:sh.phases.find(x=>x[0]==='hold')[2],bfr:n.some(x=>/BFR/.test(x))};});
 ok(!r.bal&&r.reps===6&&r.hold===20&&!r.bfr,'edited session and dose: '+JSON.stringify(r));await p.close();

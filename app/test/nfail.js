@@ -5,7 +5,7 @@ await p.addInitScript(()=>{window.__failNative=true;});
 await p.clock.install({time:new Date('2026-10-16T14:00:00')});await p.goto('file://'+process.cwd()+'/test/out/index.html');await p.waitForTimeout(500);
 await p.evaluate(()=>{const a=window.__aa;});
 await p.waitForTimeout(1500);
-await p.evaluate(()=>[...document.querySelectorAll('#nowBtns button')].find(b=>b.textContent==='Pick a quick one').click());await p.waitForTimeout(200);
+await p.evaluate(()=>[...document.querySelectorAll('#nowBtns button')].find(b=>/^Pick/.test(b.textContent)).click());await p.waitForTimeout(200);
 await p.click('#snackPick button[data-k="tib"]');await p.waitForTimeout(4000);
 console.log('fallback element playing:',await p.evaluate(()=>!document.getElementById('track').paused),'| warn hidden:',await p.evaluate(()=>document.getElementById('audWarn').hidden),'|',await p.textContent('#audWarnT'),errs);
 await b.close();})();

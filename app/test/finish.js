@@ -33,7 +33,7 @@ ok((await p.evaluate(()=>__t.day().ankleDone)).includes('wallcalf'),'credited');
 await p.click('#undoB');await p.waitForTimeout(300);ok(!(await p.evaluate(()=>__t.day().ankleDone||[])).includes('wallcalf'),'undo takes the credit back');ok(await p.evaluate(()=>__t.sess.steps[__t.sess.i].ex)==='wallcalf_3','and returns to that set');
 // skip undo: exactly where you were
 const before=await p.evaluate(()=>[__t.sess.i,Math.round((__t.sess.stepEnd-Date.now())/100),JSON.stringify(__t.day())]);await p.evaluate(()=>document.getElementById('tSkip').click());await p.waitForTimeout(100);
-ok(/^Skipped Wall calf raise, set 3/.test(await T(p,'#undoT')),'skip says what was skipped');await p.evaluate(()=>document.getElementById('undoB').click());
+ok(/^Skipped set 3/.test(await T(p,'#undoT')),'skip says what was skipped');await p.evaluate(()=>document.getElementById('undoB').click());
 const aft=await p.evaluate(()=>[__t.sess.i,Math.round((__t.sess.stepEnd-Date.now())/100),JSON.stringify(__t.day())]);ok(aft[0]===before[0]&&Math.abs(aft[1]-before[1])<=4&&aft[2]===before[2],'undoing a skip lands on the same second');
 // ---- partial
 await p.evaluate(()=>{const s=__t.sess;s.t0=Date.now()-9*60000;s.pausedMs=0;});await p.evaluate(()=>document.getElementById('tPause').click());await p.evaluate(()=>document.getElementById('tStop').click());await p.waitForTimeout(500);
@@ -48,7 +48,7 @@ const sets=await p.evaluate(()=>{const r=Object.values(__t.recs())[0][0];return 
 const dd=await p.evaluate(()=>__t.day());ok(dd.ankle===2&&dd.homeN===2&&dd.bfr===1,'the day counts exactly as before');
 await p.click('#doneBack');await p.waitForTimeout(400);ok(await p.evaluate(()=>!!__t.sess&&__t.day().bfr===undefined),'Go back reopens the last set and takes the credit back');await toEnd(p);await p.waitForTimeout(1100);
 const d2=await p.evaluate(()=>__t.day());ok(d2.ankle===2&&d2.homeN===2&&d2.bfr===1,'finishing again counts once');
-await p.click('#doneOk');await p.waitForTimeout(500);ok(await T(p,'#nowh')==='That’s it for today'&&!/didn.t get logged/.test(await T(p,'.now')),'Today is settled');await shot(p,'6-today');
+await p.click('#doneOk');await p.waitForTimeout(500);ok(await T(p,'#nowh')==='That’s it for today'&&!/wasn.t logged/.test(await T(p,'.now')),'Today is settled');await shot(p,'6-today');
 await p.click('text=Undo Strength night');await p.waitForTimeout(300);ok(await p.evaluate(()=>JSON.stringify(__t.day()))===start,'undo session puts the day back exactly');
 await p.click('text=Put it back');await p.waitForTimeout(300);ok((await p.evaluate(()=>__t.day())).ankle===2&&await T(p,'#nowh')==='That’s it for today','and it can be put back');
 // ---- progress
@@ -66,7 +66,7 @@ p=await open('2026-12-22T20:10',eve);await p.evaluate(()=>__t.start(false,false,
 // ---- stopped at once, quick one, morning nag
 p=await open('2026-12-22T20:10',eve);await p.evaluate(()=>__t.start(false,false,'home'));await p.evaluate(()=>__t.finish(false));await p.waitForTimeout(200);ok(/Stopped before the first set/.test(await T(p,'#nowDone')),'stopping at once stays on Today with Keep going');await p.click('#nowDone button');await p.waitForTimeout(200);ok(await p.evaluate(()=>!!__t.sess),'Keep going works there too');
 p=await open('2026-12-22T14:10',eve);await p.evaluate(()=>__t.start(false,false,'snack:dance'));await toEnd(p);await p.waitForTimeout(1000);ok(/done\./.test(await T(p,'#nowDone'))&&(await p.evaluate(()=>__t.day().snacks.length))===2,'quick one: a line, no extra screen');await p.click('#nowDone button');await p.waitForTimeout(200);ok((await p.evaluate(()=>__t.day().snacks.length))===1,'quick one undo');
-const nag=Object.assign({},H,{'ach:day:2026-12-21':one()});p=await open('2026-12-22T08:00',nag);ok(/didn.t get logged/.test(await T(p,'#nowText')),'next morning it still asks about last night');await p.click('text=Let it go');await p.evaluate(()=>{delete __t.day().eveAsked;__t.start(false,false,'home');});await toEnd(p);await p.waitForTimeout(1000);await p.click('#doneOk');await p.waitForTimeout(300);ok(!/didn.t get logged/.test(await T(p,'#nowText')),'but not right after finishing');
+const nag=Object.assign({},H,{'ach:day:2026-12-21':one()});p=await open('2026-12-22T08:00',nag);ok(/wasn.t logged/.test(await T(p,'#nowText')),'next morning it still asks about last night');await p.click('text=Let it go');await p.evaluate(()=>{delete __t.day().eveAsked;__t.start(false,false,'home');});await toEnd(p);await p.waitForTimeout(1000);await p.click('#doneOk');await p.waitForTimeout(300);ok(!/wasn.t logged/.test(await T(p,'#nowText')),'but not right after finishing');
 // ---- reload mid-session keeps undo and the note of what is done
 p=await open('2026-12-22T20:10',eve);await p.evaluate(()=>__t.start(false,false,'home'));await toEnd(p,'wallcalf_2');await p.reload();await p.waitForTimeout(900);await p.evaluate(()=>__t.finish(false));await p.waitForTimeout(300);ok(/Wall calf raise\s+1 set\b/.test(await T(p,'#doneList')),'a reload keeps the done sets');
 // ---- brand new
