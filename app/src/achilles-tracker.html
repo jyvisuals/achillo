@@ -81,7 +81,7 @@ textarea{width:100%;min-height:48px;padding:10px;border:1px solid var(--line);bo
 @keyframes notchIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
 .envnote{font-size:12.5px;line-height:1.35;padding:8px 10px;border-radius:10px;background:var(--tint);border:1px solid var(--line);margin:6px 0 2px}.envnote a{color:var(--accent);font-weight:600}
 .sctl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:360px;margin-left:auto;margin-right:auto}
-.resumecard{margin:6px 0 10px;padding:12px 14px;border-radius:14px;background:var(--tint);border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.resumecard .rc-t{font-weight:700;margin-bottom:4px}.resumecard .rc-b{color:var(--muted);font-size:14px;margin-bottom:10px}.resumecard .rc-btns{display:flex;gap:8px;flex-wrap:wrap}.resumecard .pill.go{background:var(--accent);color:#07110d}
+.resumecard{margin:6px 0 10px;padding:12px 14px;border-radius:14px;background:var(--tint);border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.resumecard .rc-t{font-weight:700;margin-bottom:4px}.resumecard .rc-b{color:var(--muted);font-size:14px;margin-bottom:10px}.resumecard .rc-btns{display:flex;gap:8px;flex-wrap:wrap}.resumecard .pill.go{background:var(--accent);color:var(--accent-ink)}
 .sctl .ctlb{min-height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:6px}
 .sctl .ctlb .l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sctl .ic{display:block;width:26px;height:26px}.sctl .ic svg{width:26px;height:26px;fill:currentColor}.sctl.aud #tAud .ic{width:auto}.sctl.aud #tAud .ic svg{width:auto;height:26px}.sctl .ic-play{display:none}.sctl.paused #tPause .ic-pause{display:none}.sctl.paused #tPause .ic-play{display:block}
@@ -93,7 +93,7 @@ textarea{width:100%;min-height:48px;padding:10px;border:1px solid var(--line);bo
 .sctl.aud[hidden],.wrap.focus .sctl.aud[hidden]{display:none!important}.audtog{display:flex;justify-content:center;margin-top:6px}.audtog .ctlb{min-height:38px;padding:4px 14px;border-radius:999px;gap:8px;font-size:13px;color:var(--muted)}.audtog .ctlb .ic,.audtog .ctlb .ic svg{width:18px;height:18px}.audtog .ctlb.open{color:var(--ink,inherit)}
 .sctl.aud{grid-template-columns:repeat(5,1fr);max-width:330px;margin-top:6px;margin-left:auto;margin-right:auto}.sctl.aud .ctlb{min-height:44px}.sctl.aud .ctlb.off{opacity:.55}
 .snackpick{margin:8px 0 2px;font-size:14px}.snackpick small{font-size:12px}
-.jumplist{display:flex;flex-direction:column;gap:6px;max-height:42vh;overflow:auto;width:100%}.jumprow{text-align:left;width:100%}.jumprow.done{opacity:.55}.jumprow.now{border-color:var(--hold)}
+.jumplist{display:flex;flex-direction:column;gap:6px;max-height:42vh;overflow:auto;width:100%}.jumprow{text-align:left;width:100%;flex:none}.jumprow.done{opacity:.55}.jumprow.now{border-color:var(--hold)}
 .reps i.done{background:var(--hold)}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 button{font:inherit;font-weight:600;border-radius:12px;padding:9px 14px;min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .08s ease,background .15s ease}
@@ -234,7 +234,7 @@ html.tabs .wrap:not(.focus) #audRow{display:none}
 .audwarn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--warn) 18%,var(--surface));font-size:14px}.audwarn[hidden]{display:none}
 .breathc{position:absolute;inset:16%;border-radius:50%;background:color-mix(in srgb,var(--accent) 22%,transparent);transform:scale(.62);transition-property:transform;transition-timing-function:ease-in-out;pointer-events:none}
 .breathc.big{transform:scale(1)}
-.swipehint{font-size:12.5px;color:var(--muted);text-align:center}
+.swipehint{font-size:12.5px;color:var(--muted);text-align:center}.swipehint .ph{display:none}.wrap.picmode .swipehint .ph{display:inline}
 @media (prefers-reduced-motion: reduce){.breathc{transition:none!important}#rings .rv{transition:none}}
 .helpq{position:absolute;top:-16px;right:0;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--sunk);color:var(--ink);font-weight:700;font-size:18px;line-height:1;padding:0}
 #helpBack{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45);animation:fadeIn .2s ease both}
@@ -331,7 +331,48 @@ html body .wrap.donemode{padding-bottom:calc(14px + env(safe-area-inset-bottom))
 #dayBack{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45);animation:fadeIn .2s ease both}
 #daySheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:84vh;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:22px 24px calc(20px + env(safe-area-inset-bottom));background:var(--surface);border-radius:26px 26px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);animation:sheetUp .28s ease-out both;font-size:calc(16px*var(--ts))}
 #daySheet h2{font-size:calc(22px*var(--ts));outline:none}#daySheet h3{font-size:calc(17px*var(--ts));margin-top:6px}#daySheet .dlist{margin-top:8px}#daySheet #dayB{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-@media (prefers-reduced-motion: reduce){.dcheck,.dcheck path,#daySheet,#dayBack{animation:none}.ring .xfill,.ring.xdone .xfill path{transition:none}.ring .xfill{transform:none}.wrap.focus #sessionCard,.wrap.tabfade>[data-t],#nowDone{animation:none}}
+@media (prefers-reduced-motion: reduce){.wrap.focus.picmode .pic,.wrap.focus.picmode #tCue{transition:none}.dcheck,.dcheck path,#daySheet,#dayBack{animation:none}.ring .xfill,.ring.xdone .xfill path{transition:none}.ring .xfill{transform:none}.wrap.focus #sessionCard,.wrap.tabfade>[data-t],#nowDone{animation:none}}
+/* exercise picture: sits where the big ring was; the ring shrinks beside the name. Swipe left on it to see through the skin. */
+.pic{display:none}
+.wrap.focus.picmode #sessionCard{min-height:0;gap:8px;padding-bottom:0;position:relative}
+.wrap.focus.picmode .stime{position:absolute;left:18px;top:0;margin:0;font-size:13px;line-height:23px}
+html body .wrap.focus.picmode{padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}
+.wrap.focus.picmode .timer{position:relative;grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;gap:0 14px;align-items:center}
+.wrap.focus.picmode .timer>.tcol{display:contents!important}
+.wrap.focus.picmode .pic{display:block;grid-column:1/-1;position:relative;width:100vw;max-width:none;margin:0 calc(50% - 50vw);height:var(--ph,330px);transition:height .35s ease;padding-bottom:11px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline-offset:-8px;cursor:ew-resize}
+.pic canvas{display:block;height:100%;aspect-ratio:640/590;margin:0 auto;opacity:0;transition:opacity .25s ease;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 96%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 96%,transparent)}
+.pic.on canvas{opacity:1}
+.pic.slim{-webkit-mask-image:linear-gradient(90deg,transparent var(--pm),#000 calc(var(--pm) + 26px),#000 calc(100% - var(--pm) - 26px),transparent calc(100% - var(--pm)));mask-image:linear-gradient(90deg,transparent var(--pm),#000 calc(var(--pm) + 26px),#000 calc(100% - var(--pm) - 26px),transparent calc(100% - var(--pm)))}
+.pdots{position:absolute;left:0;right:0;bottom:1px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.pdots i{display:block;height:7px;width:7px;border-radius:4px;background:var(--accent);opacity:.25}
+.wrap.focus.picmode .ring,.wrap.focus.picmode .ring>svg{width:104px;height:104px}
+.wrap.focus.picmode .ring{grid-row:span 2;margin-top:2px}
+.wrap.focus.picmode .ring .count{font-size:34px}
+.wrap.focus.picmode .ring .phase{font-size:0;letter-spacing:0;margin-top:1px}
+.wrap.focus.picmode .ring .phase::after{content:attr(data-s);font-size:10.5px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.wrap.focus.picmode .ring :is(.setdots,.breath){display:none}
+.wrap.focus.picmode .ring .cuff{font-size:9.5px;letter-spacing:.06em;padding:2px 7px;top:-9px;white-space:nowrap}
+.wrap.focus.picmode .ring .check svg,.wrap.focus.picmode .ring .xfill svg{width:44px;height:44px}
+.wrap.focus.picmode .undorow{align-self:end;justify-content:flex-start;min-height:18px}
+.wrap.focus.picmode #sStep{text-align:left;letter-spacing:0;text-transform:none;font-size:13px}
+.wrap.focus.picmode .undochip:not([hidden]){font-size:calc(13.5px*min(var(--ts),1.2));padding-left:12px;margin:0 0 3px}.wrap.focus.picmode .undochip button{min-height:40px;padding:0 10px}
+.wrap.focus.picmode #sName{align-self:start;text-align:left;font-size:calc(24px*min(var(--ts),1.3))!important;line-height:1.1}
+.wrap.focus.picmode #tCue,.wrap.focus.picmode #sNext,.wrap.focus.picmode .xtext{grid-column:1/-1;text-align:left;justify-self:stretch}
+.wrap.focus.picmode :is(#tCue,#cueM){font-size:calc(15px*min(var(--ts),1.5));margin-top:10px;min-height:var(--ch,0);transition:min-height .35s ease}
+.wrap.focus.picmode #sNext{margin-top:6px;min-height:20px}
+.wrap.focus.picmode .xtext{position:static;grid-row:4/6;align-items:flex-start;align-self:start;margin-top:10px;gap:2px}
+.wrap.focus.picmode .xtext b{margin-top:0;font-size:24px}
+.wrap.focus.picmode #tCue{grid-row:4}.wrap.focus.picmode #sNext{grid-row:5}
+.wrap.focus.picmode .timer>.tcol>:is(.resumecard,.sctl,.jumplist,.swipehint,.hipfig,.reps){grid-column:1/-1;justify-self:stretch}
+.wrap.focus.picmode #ctlRow{margin-top:10px}
+.wrap.focus.picmode:has(#jumpList:not([hidden])) .pic{height:0;padding:0;overflow:hidden;visibility:hidden}
+.wrap.focus.picmode #tHelp{top:-40px;right:0}
+.wrap.focus.picmode .swipehint{margin-top:6px}
+.wrap.set-mode>.credit{display:block!important;text-align:center;padding:0 24px 12px;line-height:1.45}.credit a{color:inherit}
+.cl{display:block}.cl+.cl{margin-top:5px}.cl.d{padding-left:20px;position:relative}.cl.d i{position:absolute;left:0;top:.32em;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.18)}
+.cl i.hold{background:#a9c2b6}.cl i.move{background:#2f7a69}.cl i.press{background:#e08a1e}
+#cueM{position:absolute;visibility:hidden;left:0;right:0;top:0;pointer-events:none;margin:0!important;min-height:0!important}
+.tcol:has(.undochip:not([hidden]))>#tHelp{visibility:hidden}.wrap.focus.picmode .tcol:has(.undochip:not([hidden]))>#tHelp{visibility:visible}
 /* tab switch */
 .wrap.tabfade>[data-t]{animation:fadeIn .22s ease both}
 
@@ -599,6 +640,7 @@ html:not(.native) .native-only{display:none}
           <div class="cm-rate" id="cmRate" hidden><div class="cm-q" id="cmQ">How clearly did you feel it on the left?</div>
             <div class="cm-btns"><button data-v="0">0<small>nothing</small></button><button data-v="1">1<small>faint</small></button><button data-v="2">2<small>clear</small></button><button data-v="3">3<small>strong</small></button></div></div>
         </div>
+        <div class="pic" id="pic" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" aria-valuetext="Skin"><canvas id="picC" width="640" height="590"></canvas><div class="pdots" aria-hidden="true"><i></i><i></i><i></i></div></div>
         <div class="ring">
         <div class="glow" aria-hidden="true"></div>
         <div class="burst" aria-hidden="true"></div>
@@ -614,13 +656,13 @@ html:not(.native) .native-only{display:none}
         <div class="cuff" id="cuffBadge" hidden>CUFF ON</div>
         <div class="check" aria-hidden="true"><svg viewBox="0 0 64 64" width="84" height="84"><path d="M14 34 L27 46 L50 20" fill="none" stroke="var(--ok)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
-      <div style="display:flex;flex-direction:column;gap:8px;min-width:0;position:relative">
+      <div class="tcol" style="display:flex;flex-direction:column;gap:8px;min-width:0;position:relative">
         <button id="tHelp" class="helpq" hidden aria-label="How to do this exercise">?</button>
         <div class="xtext" id="xText" aria-hidden="true"><b id="xName"></b><span id="xSub"></span><span class="muted" id="xNext"></span></div>
         <div class="undorow"><div class="eyebrow" id="sStep"></div><div class="undochip" id="undoChip" hidden><span id="undoT"></span><button id="undoB">Undo</button></div></div>
         <div class="hipfig" id="hipFig" aria-hidden="true"></div>
         <div style="font-family:var(--display);font-weight:700;font-size:22px" id="sName"></div>
-        <div class="cue" id="tCue"></div>
+        <div class="cue" id="tCue"></div><div class="cue" id="cueM" aria-hidden="true"></div>
         <div class="reps" id="reps" aria-label="Reps done"></div>
         <div class="muted" style="font-size:13px" id="sNext"></div>
         <div class="resumecard" id="resumeCard" hidden><div class="rc-t">Session paused</div><div class="rc-b" id="rcBody"></div><div class="rc-btns"><button id="rcResume" class="pill go">Resume</button><button id="rcRestart" class="pill">Restart this exercise</button><button id="rcEnd" class="pill">End session</button></div></div><div class="sctl" id="ctlRow">
@@ -733,6 +775,7 @@ html:not(.native) .native-only{display:none}
     </div>
   </section>
   <div class="ver" id="ver" data-t="settings">Achilló · web</div>
+  <div class="ver credit" data-t="settings">Anatomy in the exercise pictures, adapted: BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC Attribution 4.0 International</a></div>
 </div>
 <div id="sheetBack" hidden></div>
 <div id="helpBack" hidden></div>
@@ -1267,7 +1310,7 @@ function segLayout(){const steps=sess.steps,i=sess.i,s=steps[i],e=EX[s.ex]||{},o
   return lay;}
 function drawSegs(){if(!sess){segKey=null;return;}const ringE=ringEl;if(!ringE)return;ringE.classList.add('segs');
   const sk=sess.i+':'+sess.steps.length+':'+sess.mode;if(segKey!==sk){segKey=sk;segLay=segLayout();}
-  const pos=paused?segPos:(segPos=posSeconds());const L=segLay;try{drawStrip(pos);}catch(e){}try{drawMap(pos);}catch(e){}try{drawHip();}catch(e){}try{drawHelp();}catch(e){}const fr=(t0,t1)=>t1>t0?(pos-t0)/(t1-t0):pos>=t1?1:0;
+  const pos=paused?segPos:(segPos=posSeconds());const L=segLay;try{drawStrip(pos);}catch(e){}try{drawMap(pos);}catch(e){}try{drawHip();}catch(e){}try{drawHelp();}catch(e){}try{drawPic(pos);}catch(e){}const fr=(t0,t1)=>t1>t0?(pos-t0)/(t1-t0):pos>=t1?1:0;
   const so=$('segOut'),si=$('segIn');const cuffMode=sess.cuffOn!=null;ringE.classList.toggle('cuffdial',cuffMode);
   if(cuffMode){ // BFR: the outer ring is the 10-minute cuff dial, a notch a minute, last two minutes tinted
     const m=Math.max(0,pos-sess.cuffOn)/60;segBuild(so,72,10,5);segFill(so,Array.from({length:10},(_,k)=>m-k),-1,8);so.classList.toggle('over',m>=8);
@@ -1301,6 +1344,121 @@ document.querySelectorAll('.hapBtns button').forEach(b=>b.addEventListener('clic
     t=t.replace(/\s*·\s*set \d+ of \d+$/i,'').replace(/\s*\(\d+ of \d+\)$/,'');
     const x=$('pkX');if(x.textContent!==t){x.textContent=t;x.classList.add('fresh');clearTimeout(x.__t);x.__t=setTimeout(()=>x.classList.remove('fresh'),5000);}
     x.classList.toggle('between',between);},500);})();
+// ---- exercise pictures: a drawn loop that keeps time with the session clock. Swipe left on it to see muscles, then bones; right brings the skin back.
+// Sheets and layout live in src/pics (made by art/pics; PICS is injected at build). No picture, or a phone that can't open one: the big ring, as before.
+const PICS=window.PICS||{};
+const PIC_SAME={bfrA:'wcalf',bfrB:'standcalf',ecc:'standcalf'}; // exercises that share a picture
+// what VoiceOver reads, then the short lines while working. The dot colours match the sleeves: hold still, move, press.
+const PIC_TXT={
+ pump:['Lying down with the left leg straight up and a strap behind the lower calf. The foot points slowly, then comes back to flat.','Knee straight, strap behind the lower calf, never the ball of the foot.','Point slowly, then back to flat. No further.'],
+ dance:['Seated with the left foot on the floor, rolling slowly round it: heel up, outside edge, toes up, inside edge.','Roll slowly round the foot: heel up, outside edge, toes up, inside edge.','Stretch stays at 2 to 3 out of 10.'],
+ subtalar:['Left ankle resting on the right knee, seen from the sole. The left hand holds the leg still just above the ankle bones. The right hand cups the heel bone and rocks it in and out.','hold|Hold the leg still, just above the ankle.','move|Cup the heel bone and rock it side to side. Small and easy, no pain.'],
+ midfoot:['Left ankle resting on the right knee. The left hand keeps the heel bone still. The right hand wraps the middle of the foot, twists it in and out, then glides it up and down.','hold|Hold the heel and ankle still.','move|Twist the front of the foot in and out, then glide it up and down. Small, no pain.'],
+ cuboid:['The sole of the left foot, ankle on the right knee. The right thumb presses up under the cuboid as the foot points. The left hand steadies the leg.','move|Thumb on the sole, just behind the bony bump on the outer edge.','press|Press up while you gently point and relax the foot. No pain.'],
+ pfpa:['Left ankle resting on the right knee. The left hand holds the shin still. The right hand cups the back of the heel bone and eases it forward as the foot points.','hold|Hold the shin still.','move|Point the foot and ease the heel bone forward. Stay off the tendon. No pain.'],
+ kneewall:['Standing facing a wall, left foot forward and flat in a sneaker. The left knee eases toward the wall, holds, and eases back.','Hands on the wall, left heel flat. Knee toward the wall.','Gentle stretch, 2 to 3 out of 10. Never sharp at the repair.'],
+ balance:['Standing on the left foot. The right foot taps the front, side and back points of a clock on the floor, coming back to the middle each time.','Fingertips on the counter. Stay tall on the left foot.','Reach the right foot out, tap lightly, come back.'],
+ tib:['Sitting with the legs out, a roller under the knees and a light dumbbell held between the feet. The toes pull up until the feet are flat, then lower slowly.','Dumbbell between the feet, roller under the knees.','Toes up, stop at flat. Lower slowly.'],
+ wallcalf:['Lying down with both feet flat on a wall. The heels lift off the wall, then lower slowly.','Push through the balls of both feet so the heels lift.','Lower slowly.'],
+ ecc:['Standing in sneakers, seen from behind. Both heels rise, then take five seconds to lower.','By the wall. Up on both feet, then five full seconds down.'],
+ tiptoe:['Marching in place on tiptoe in sneakers, seen from behind.','Near the counter. Up on your toes, march in place.','Slow. Fight for height.'],
+ wcalf:['Seated, left knee bent. The heel rises onto the ball of the foot, holds, and lowers slowly.','Push at 5 to 6 out of 10, up onto the ball of the foot.','Hold three seconds, lower slowly.'],
+ standcalf:['Standing in sneakers, seen from behind. Both heels rise straight up and lower slowly.','Weight in one hand, the other on the wall. Rise evenly on both feet, heels straight up.','Lower slowly.'],
+ pfwall:['Sitting with the left leg out straight, a ball between the ball of the foot and the wall. The pointed foot eases into the ball and holds.','Foot pointed, never up past flat. Leg relaxed.','Ease into the ball. Two or three out of ten the whole way.'],
+ invwall:['Sitting beside a low wall with the left leg out straight, a ball between the inside edge of the foot and the wall. The foot eases into the ball and holds.','Ease the inside of the foot into the ball.','Hold gently. Leg relaxed, back tall.'],
+ stepdown:['Standing on a step on the left foot. The left knee bends and the hips sit back until the right heel taps the floor, then press back up.','Hand near the wall or rail. Sit back into the hip, knee over the second toe.','Tap the right heel, no weight on it.'],
+ stepheel:['Balls of both feet on the edge of a step, heels hanging off. The heels rise until the feet are level, hold, and lower slowly.','Hand on the rail. Rise only until the feet are level, and hold.','Even on both feet.']};
+PIC_TXT.bfrA=PIC_TXT.wcalf;PIC_TXT.bfrB=PIC_TXT.standcalf;
+const PIC_FREE={subtalar:3,midfoot:11.4,cuboid:2.4,pfpa:3,tiptoe:3.6}; // these run on their own clock, seconds a round
+const stillPlease=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+let pic={key:null,g:null,sig:''},picSheets={},see=0,seeRaf=0,seeWait=0,picDrag=null,picOK=null;
+// which picture belongs to a step; rests show the exercise they lead into
+function picFor(i){if(!sess||picOK===false||/^(map|hips|imagery|fin)$/.test(sess.mode))return null;
+  let j=i;while(j<sess.steps.length&&(sess.steps[j].kind==='mark'||REST_KEY.test(sess.steps[j].ex)))j++;const st=sess.steps[j];if(!st||/^circ_/.test(st.ex))return null;
+  const g=groupOf(st.ex),key=PIC_SAME[g]||g;return PICS[key]&&PIC_TXT[g]&&!(picSheets[key]&&picSheets[key].bad)?{key,g,j}:null;}
+// each sheet is opened once and kept as a ready bitmap while its exercise is on, so no frame waits for a file to be opened again
+function picSheet(key,part){const c=picSheets[key]=picSheets[key]||{};if(!c[part]){const o=c[part]={im:null,ok:false},im=new Image();
+    const no=()=>{if(picSheets[key]!==c)return;if(part==='s'||part==='f'){c.bad=true;lastShown=null;}dbg('picture: could not open',key,part);};
+    const yes=b=>{if(b!==im)im.src='data:,';if(picSheets[key]!==c){if(b.close)b.close();return;}o.im=b;o.ok=true;pic.sig='';if(part==='s')picCheck(key,b);};
+    const open=()=>window.createImageBitmap?createImageBitmap(im).catch(()=>im):im;
+    im.decoding='async';im.src='pics/'+key+'-'+part+'.avif';(im.decode?im.decode():new Promise((y,n)=>{im.onload=y;im.onerror=n;})).then(open).then(yes,no);}
+  return c[part];}
+// a picture that still hasn't opened after a few seconds on screen gives the ring back too
+function picLate(key){let n=0;const c=picSheets[key],t=()=>{if(pic.key!==key||picSheets[key]!==c||c.s.ok||c.bad)return;if(!document.hidden&&++n>=6){c.bad=true;lastShown=null;dbg('picture: too slow',key);return;}setTimeout(t,1000);};setTimeout(t,1000);}
+// looking under the skin: have the next exercise's layers ready too, so it opens on the same one
+function picAhead(){if(see>0&&pic.nx)['m','b','r'].forEach(x=>picSheet(pic.nx,x));}
+function picDrop(key){const c=picSheets[key];delete picSheets[key];for(const k in c)if(c[k]&&c[k].im&&c[k].im.close)c[k].im.close();}
+// a phone that opens the file but draws nothing gets the ring back
+function picCheck(key,im){try{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d'),b=PICS[key].s;x.drawImage(im,0,0,b[5],b[6],0,0,24,24);const d=x.getImageData(0,0,24,24).data;for(let i=3;i<d.length;i+=4)if(d[i]>40)return;picSheets[key].bad=true;lastShown=null;dbg('picture: opened blank',key);}catch(e){}}
+// where the drawing is, 0 to n-1. kind and ph: the phase and how far through it; el: seconds in; rep: which one
+function picAt(key,n,kind,ph,el,rep){const sway=(T,at)=>.5-.5*Math.cos(2*Math.PI*(el/T+(at||0)));
+  if(key==='subtalar')return Math.round(16*sway(3,.25));
+  if(key==='midfoot'){const t=el%11.4,s=(x,T)=>.5-.5*Math.cos(2*Math.PI*(x/T+.25));return t<6?Math.round(16*s(t,3)):17+Math.round(10*s(t-6,2.7));}
+  if(key==='cuboid')return Math.round((n-1)*sway(2.4));
+  if(key==='pfpa')return Math.round((n-1)*sway(3));
+  if(key==='tiptoe')return Math.floor((el%3.6)/3.6*n)%n;
+  if(key==='dance')return Math.floor(ph*n)%n;
+  const out=key==='stepdown'?'down':'up',back=key==='stepdown'?'up':'down',a=kind==='hold'?1:kind===out?ph:kind===back?1-ph:0;
+  if(key==='balance'){const j=Math.round(10*Math.pow(Math.sin(Math.PI/2*Math.min(1,a/.9)),2));return j?(rep%3)*10+j:0;}
+  return Math.round(a*(n-1));}
+function picFrame(key,st,ph){const n=PICS[key].n,e=EX[st.ex]||{};if(stillPlease.matches)return PICS[key].still||0;if(REST_KEY.test(st.ex))return PIC_FREE[key]&&key!=='tiptoe'?PICS[key].still||0:0;
+  if(st.kind!=='setup')return Math.max(0,Math.min(n-1,picAt(key,n,st.kind,ph,ph*st.secs,st.rep||0)));
+  // getting set: preview it, long holds cut short, landing on the start position as the first rep begins
+  const left=st.secs*(1-ph),free=PIC_FREE[key];if(free)return picAt(key,n,'',0,free-left%free,0);
+  const P=(e.phases||[]).map(p=>[p[0],Math.min(p[2],p[0]==='hold'?2.5:p[0]==='rest'?.8:9)]),T=P.reduce((a,p)=>a+p[1],0)||1;let t=T-left%T;const rep=299-Math.floor(left/T);
+  for(const p of P){if(t<=p[1])return picAt(key,n,p[0],t/p[1],t,rep);t-=p[1];}return 0;}
+// a box is [x, y, width, height in the picture, columns, cell width, cell height, room around each cell in the sheet]
+function picPart(x,key,part,b,i,dx,dy){const g=b[7]||0;x.drawImage(picSheets[key][part].im,(i%b[4])*(b[5]+2*g)+g,Math.floor(i/b[4])*(b[6]+2*g)+g,b[5],b[6],dx,dy,b[2],b[3]);}
+const picTmp=document.createElement('canvas');
+function drawPic(pos){if(!pic.key||!sess)return;const m=PICS[pic.key],st=sess.steps[sess.i],offs=stepOffsets(),ph=st.secs>0?Math.max(0,Math.min(1,(pos-offs[sess.i])/st.secs)):1;
+  const s=picSheet(pic.key,'s'),f=m.f?picSheet(pic.key,'f'):{ok:true};if(!s.ok||!f.ok)return;
+  let v=see;if(v>0||picDrag){const under=['m','b','r'].map(p=>picSheet(pic.key,p));if(!under.every(o=>o.ok))v=0;}
+  const i=picFrame(pic.key,st,ph),sig=pic.key+i+':'+v.toFixed(3);if(sig===pic.sig)return;pic.sig=sig;
+  const c=$('picC'),x=c.getContext('2d');x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,c.width,c.height);picPart(x,pic.key,'s',m.s,i,m.s[0],m.s[1]);
+  if(v>0){const a=Math.min(1,v),deep=Math.max(0,v-1),b=m.m,t=picTmp,y=t.getContext('2d');if(t.width!==b[2]||t.height!==b[3]){t.width=b[2];t.height=b[3];}
+    x.globalCompositeOperation='destination-out';x.globalAlpha=a;picPart(x,pic.key,'r',m.r,i,b[0],b[1]);
+    y.globalCompositeOperation='source-over';y.globalAlpha=1;y.clearRect(0,0,b[2],b[3]);if(deep<1){y.globalAlpha=1-deep;picPart(y,pic.key,'m',b,i,0,0);}if(deep>0){y.globalCompositeOperation='lighter';y.globalAlpha=deep;picPart(y,pic.key,'b',b,i,0,0);}
+    y.globalCompositeOperation='destination-in';y.globalAlpha=1;picPart(y,pic.key,'r',m.r,i,0,0);
+    x.globalCompositeOperation='lighter';x.globalAlpha=a;x.drawImage(t,b[0],b[1]);}
+  if(m.f){x.globalCompositeOperation='destination-over';x.globalAlpha=1;picPart(x,pic.key,'f',m.f,i,m.f[0],m.f[1]);}
+  $('pic').classList.add('on');}
+function picOff(){pic={key:null,g:null,sig:''};document.querySelector('.wrap').classList.remove('picmode');$('pic').classList.remove('on');seeStop();if(!sess)Object.keys(picSheets).forEach(k=>{if(!picSheets[k].bad)picDrop(k);});}
+// called with every step shown: picture or ring, its words, its size, and the next one loading quietly
+function syncPic(){const p=picFor(sess.i),w=document.querySelector('.wrap');if(!p){if(pic.key)picOff();return;}
+  if(p.key!==pic.key||p.g!==pic.g){const m=PICS[p.key],c=$('picC');pic={key:p.key,g:p.g,sig:''};$('pic').classList.remove('on');if(c.width!==m.w||c.height!==m.h){c.width=m.w;c.height=m.h;}
+    $('pic').setAttribute('aria-label',PIC_TXT[p.g][0]);w.classList.add('picmode');picSheet(p.key,'s');if(m.f)picSheet(p.key,'f');if(see>0)['m','b','r'].forEach(x=>picSheet(p.key,x));
+    let nx=null;for(let j=p.j;j<sess.steps.length&&!nx;j++){const q=picFor(j);if(q&&q.key!==p.key)nx=q.key;}
+    Object.keys(picSheets).forEach(k=>{if(k!==p.key&&k!==nx&&!picSheets[k].bad)picDrop(k);});pic.nx=nx;if(nx)setTimeout(()=>{if(pic.key===p.key){picSheet(nx,'s');if(PICS[nx].f)picSheet(nx,'f');picAhead();}},1500);
+    picLate(p.key);fitPic();seeShow();seeHint();}
+  else if(pic.up!==(sess.steps[sess.i].kind==='setup'))fitPic();}
+function picLines(g){return PIC_TXT[g].slice(1).map(t=>{const m=t.match(/^(hold|move|press)\|(.*)$/);return m?'<span class="cl d"><i class="'+m[1]+'"></i>'+m[2]+'</span>':'<span class="cl">'+t+'</span>';}).join('');}
+// the words under the picture: the app's own set-up text while getting set, the short lines while working
+function picCue(s){const extra=(s.cue||'').match(/More than two left in the tank\?.*$/);return s.kind==='setup'||REST_KEY.test(s.ex)?null:picLines(pic.g)+(extra?'<span class="cl">'+extra[0]+'</span>':'');}
+// The picture takes whatever height the words leave: a little less while the set-up text is up, then one steady size for the work and the rests.
+function fitPic(){if(!pic.key||!sess)return;const w=document.querySelector('.wrap'),el=$('pic'),m=$('cueM'),cue=$('tCue'),vw=document.documentElement.clientWidth,s=sess.steps[sess.i],own=x=>x.kind!=='mark'&&!REST_KEY.test(x.ex)&&groupOf(x.ex)===pic.g;pic.up=s.kind==='setup';
+  if(pic.up)m.textContent=cueText(s.cue);else m.innerHTML=picLines(pic.g)+(sess.steps.some(x=>own(x)&&/left in the tank/.test(x.cue||''))?'<span class="cl">More than two left in the tank? Keep going.</span>':'');
+  const ch=m.offsetHeight;m.textContent='';w.style.setProperty('--ch',ch+'px');
+  // everything else on the screen, measured without the picture, the words, or a list opened for a moment
+  const open=['jumpList','resumeCard'].reduce((a,id)=>a+($(id)&&!$(id).hidden?$(id).offsetHeight:0),0),rest=w.offsetHeight-el.offsetHeight-cue.offsetHeight-open+ch,full=vw*590/640+11;
+  const h=Math.floor(Math.max(Math.min(150,full),Math.min(full,window.innerHeight-rest-2)));el.style.setProperty('--ph',h+'px');const pm=Math.max(0,(vw-(h-11)*640/590)/2);el.classList.toggle('slim',pm>1);el.style.setProperty('--pm',pm.toFixed(1)+'px');}
+window.addEventListener('resize',()=>{try{fitPic();}catch(e){}});
+// ---- how far under the skin: 0 skin, 1 muscles, 2 bones
+function seeShow(){const el=$('pic'),n=Math.round(see);el.setAttribute('aria-valuenow',n);el.setAttribute('aria-valuetext',['Skin','Muscles','Bones'][n]);
+  el.querySelectorAll('.pdots i').forEach((d,j)=>{const k=Math.max(0,1-Math.abs(see-j));d.style.width=(7+13*k).toFixed(1)+'px';d.style.opacity=(.25+.75*k).toFixed(2);});}
+function seeStop(){cancelAnimationFrame(seeRaf);clearTimeout(seeWait);pic.hint=false;}
+function seeTo(to,ms,then){cancelAnimationFrame(seeRaf);const from=see,t0=performance.now();const f=()=>{const t=Math.min(1,(performance.now()-t0)/ms),e=t*t*(3-2*t);see=from+(to-from)*e;seeShow();if(t<1)seeRaf=requestAnimationFrame(f);else if(then)then();};seeRaf=requestAnimationFrame(f);}
+// the first picture ever fades out and back once, so the swipe is there to be found
+function seeHint(){if(see||pic.hint||stillPlease.matches||local.get('seeHint'))return;const st=sess.steps[sess.i];if(st.kind!=='setup'||st.secs<12)return;pic.hint=true;const g=pic.g,on=()=>pic.hint&&pic.g===g&&sess&&!paused;
+  const go=L=>{const [to,ms,rest]=L[0];if(!on())return;seeTo(to,ms,()=>{if(L.length===1){pic.hint=false;local.set('seeHint',1);return;}seeWait=setTimeout(()=>go(L.slice(1)),rest);});};['m','b','r'].forEach(p=>picSheet(pic.key,p));seeWait=setTimeout(()=>go([[1,2200,900],[2,1900,1000],[0,2000,0]]),1500);}
+(function(){const el=$('pic'),card=$('sessionCard');
+  el.addEventListener('pointerdown',e=>{if(e.isPrimary===false||!pic.key)return;const hinting=pic.hint;seeStop();if(hinting)local.set('seeHint',1);card.__moved=0;['m','b','r'].forEach(p=>picSheet(pic.key,p));picDrag={x:e.clientX,y:e.clientY,from:see,w:el.clientWidth||390,lx:e.clientX,lt:performance.now(),v:0,on:false};});
+  el.addEventListener('pointermove',e=>{const d=picDrag;if(!d)return;const n=performance.now(),dx=e.clientX-d.x;if(n>d.lt){d.v=.6*d.v+.4*(e.clientX-d.lx)/d.w/(n-d.lt)*1000;d.lx=e.clientX;d.lt=n;}
+    if(!d.on){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(e.clientY-d.y))return;d.on=true;d.x=e.clientX;try{el.setPointerCapture(e.pointerId);}catch(_){}return;}
+    see=Math.max(0,Math.min(2,d.from-dx/d.w*2.5));seeShow();});
+  const up=e=>{const d=picDrag;picDrag=null;if(!d||!d.on)return;card.__moved=99;local.set('seeHint',1);picAhead();const near=Math.round(see);
+    if(performance.now()-d.lt<140&&Math.abs(d.v)>.7)seeTo(d.v<0?Math.min(2,Math.floor(see+.02)+1):Math.max(0,Math.ceil(see-.02)-1),900);else if(Math.abs(see-near)<.1)seeTo(near,250);};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  el.addEventListener('keydown',e=>{const n=Math.round(see),k={ArrowRight:n+1,ArrowUp:n+1,ArrowLeft:n-1,ArrowDown:n-1}[e.key];if(k===undefined)return;e.preventDefault();seeStop();seeTo(Math.max(0,Math.min(2,k)),900);});})();
 // ---- whole-session strip: every exercise as a block, sized by its time, filling as you go
 let stripKey=null,stripParts=[];
 function drawStrip(pos){const el=$('sessStrip');if(!el||!sess)return;const k=sess.steps.length+':'+sess.mode+':'+sess.list.join(',');
@@ -1348,7 +1506,7 @@ function renderMapTrend(){const el=$('trendMap');if(!el)return;$('mapCard').hidd
     return '<div class="mb"><span>'+x.name+'</span><div class="bar"><i style="width:'+(avg==null?0:Math.round(avg/3*100))+'%"></i></div><span class="v">'+(avg==null?'—':avg.toFixed(1))+'</span></div>';}).join('');
   el.innerHTML='<div class="eyebrow">Calf map, left, 0–3</div><div class="mapbars">'+rows+'</div>';}
 renderMapTrend();
-window.__t={recs:()=>allRecs(),undo:()=>doUndo(),pause:()=>$('tPause').click(),day:()=>day(),gymBases:()=>ankBases().filter(isGym),start:(...a)=>startSession(...a),jump:i=>jumpTo(i),get sess(){return sess;},ex:k=>EX[k],recordDone:k=>recordDone(k),finish:c=>finish(c),renderNow:()=>renderNow(),allDays:()=>allDays(),mergeDay:(a,b)=>mergeDay(a,b),get today(){return TODAY;},queue:()=>queueSave(TODAY)};
+window.__t={recs:()=>allRecs(),pic:()=>pic.sig,undo:()=>doUndo(),pause:()=>$('tPause').click(),day:()=>day(),gymBases:()=>ankBases().filter(isGym),start:(...a)=>startSession(...a),jump:i=>jumpTo(i),get sess(){return sess;},ex:k=>EX[k],recordDone:k=>recordDone(k),finish:c=>finish(c),renderNow:()=>renderNow(),allDays:()=>allDays(),mergeDay:(a,b)=>mergeDay(a,b),get today(){return TODAY;},queue:()=>queueSave(TODAY)};
 (function loop(){try{if(sess&&document.visibilityState==='visible')drawSegs();}catch(e){}requestAnimationFrame(loop);})();
 function setRing(frac,snap){if(snap){arc.classList.add('snap');}arc.style.strokeDashoffset=String(C*(1-Math.max(0,Math.min(1,frac))));if(snap){void arc.offsetWidth;arc.classList.remove('snap');}}
 const ringEl=document.querySelector('.ring');
@@ -1371,7 +1529,7 @@ function build0(withPress,withRoutine,mode,forced){ if(withRoutine===undefined)w
   if(!steps.length)steps.push({ex:'deflate',ei:0,kind:'mark',rep:1});
   return {list,steps,i:0,left:steps[0].secs||0,withPress,withRoutine,mode:mode||'',doneEx:[]};
 }
-function show(){renderUndo();const s=sess.steps[sess.i]; const e=EX[s.ex];
+function show(){renderUndo();const s=sess.steps[sess.i]; const e=EX[s.ex];syncPic();
   const fresh=lastShown===null||!String(lastShown).startsWith(sess.i+':');
   const prevEx=$('sName').textContent;
   const swap=el=>{el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');};
@@ -1384,16 +1542,20 @@ function show(){renderUndo();const s=sess.steps[sess.i]; const e=EX[s.ex];
   let phaseTxt;
   if(e.rate)phaseTxt='Rate it';
   else if(s.kind==='setup')phaseTxt='Get set';
-  else if(isRestS){const L=segLayout();const nxt=L.sets.findIndex(([a])=>a>=posSeconds()-0.01);phaseTxt=s.kind==='rest'&&!REST_KEY.test(s.ex)?'Rep '+(s.rep+2)+' next':L.sets.length>1&&nxt>0?'Set '+(nxt+1)+' of '+L.sets.length+' next':s.label||'Rest';}
+  else if(isRestS){const L=segLayout();const nxt=L.sets.findIndex(([a])=>a>=posSeconds()-0.01);phaseTxt=s.kind==='rest'&&!REST_KEY.test(s.ex)?(s.rep+1<e.reps?'Rep '+(s.rep+2)+' next':s.label||'Rest'):L.sets.length>1&&nxt>0?'Set '+(nxt+1)+' of '+L.sets.length+' next':s.label||'Rest';}
   else if(e.speakCue)phaseTxt=s.label;
   else if(repMode)phaseTxt=s.label;
   else phaseTxt=s.label+(e.reps>1?' · rep '+(s.rep+1)+' of '+e.reps:'');
   if(fresh||$('tPhase').textContent!==phaseTxt){$('tPhase').textContent=phaseTxt;swap($('tPhase'));}
+  if(pic.key){ // the small ring has room for one word; which rep or set goes up beside the exercise number
+    const inhale=s.kind==='hold'&&s.secs>=20?((s.secs-sess.left)%10<4?'Breathe in':'Breathe out'):'';$('tPhase').dataset.s=inhale||(s.kind==='setup'?'Get set':PIC_FREE[pic.key]&&s.kind==='rest'&&!REST_KEY.test(s.ex)?'':isRestS?'Rest':s.label||'');
+    const more=s.kind==='setup'||repMode?'':isRestS?(/ next$/.test(phaseTxt)?phaseTxt:''):e.reps>1?'Rep '+(s.rep+1)+' of '+e.reps:'';if(more&&!$('sStep').textContent.includes(more))$('sStep').textContent=$('sStep').textContent.replace(/ · Set \d+ of \d+$/,isRestS?'':'$&')+' · '+more;}
   const cnt=$('tCount');const prevC=cnt.textContent;
   if(repMode)cnt.innerHTML=(s.rep+1)+'<span class="of">/'+e.reps+'</span>';
   else cnt.textContent=s.long||sess.left>=100?(Math.floor(sess.left/60)+':'+pad(sess.left%60)):sess.left;
   if(cnt.textContent!==prevC&&(repMode||s.kind!=='hold'&&!s.long)){cnt.classList.remove('tick');void cnt.offsetWidth;cnt.classList.add('tick');}
-  const cue=cueText(s.cue);if($('tCue').textContent!==(cue||'')){$('tCue').textContent=cue||'';swap($('tCue'));}
+  const lines=pic.key?picCue(s):null,cue=cueText(s.cue);if(lines){if($('tCue').innerHTML!==lines){const was=$('tCue').querySelector('.cl');$('tCue').innerHTML=lines;if(!was)swap($('tCue'));}}
+  else if($('tCue').textContent!==(cue||'')||$('tCue').querySelector('.cl')){$('tCue').textContent=cue||'';swap($('tCue'));}
   const doneReps=s.kind==='setup'?0:(s.rep+(s.kind==='rest'&&!s.long&&false?1:0));
   drawReps(e.reps,doneReps);
   { // outer ring: progress through this exercise group (all its sets), by time
@@ -1662,7 +1824,7 @@ function startSession(withPress,withRoutine,mode){dbg('session: start',mode||'')
   {const d=day();const L=homeLeft(d);if(mode==='home'&&(d.homeN||0)===1&&L.length&&L.every(k=>k==='calfman'||k==='pfwall')){d.ankleDone=(d.ankleDone||[]).filter(k=>!isHome(k));dbg('home: evening round, BFR-covered leftovers dropped');}}
   if(mode==='home'&&!bfrPending()&&((day().homeN||0)>=2&&!(day().ankleDone||[]).some(isHome)||!homeList().length)){const d=day();if((d.homeN||0)>=2){$('nowDone').hidden=false;$('nowDone').textContent='Both rounds done today.';return;}d.ankleDone=(d.ankleDone||[]).filter(k=>!isHome(k));dbg('home: fresh pass');}
   if(mode==='gym'&&!gymLeft(day()).length){const d=day();if((d.gymN||0)>=2){$('nowDone').hidden=false;$('nowDone').textContent='Boot-on PT done twice today.';return;}d.ankleDone=(d.ankleDone||[]).filter(k=>!isGym(k));dbg('gym: fresh pass');}
-  sess=build(withPress,withRoutine,mode); sess.t0=Date.now(); sess.before=before; sess.kind=kindId; sess.pausedMs=0; sess.undo=null; sess.credits=0; try{$('doneCard').hidden=true;document.querySelector('.wrap').classList.remove('donemode');}catch(e){} setPhoneTaps(true,'new session'); $('audRow').hidden=true; renderAudTog(); paused=false; pauseStart=0; lastShown=null;
+  sess=build(withPress,withRoutine,mode); sess.t0=Date.now(); sess.before=before; sess.kind=kindId; sess.pausedMs=0; sess.undo=null; sess.credits=0; see=0; try{$('doneCard').hidden=true;document.querySelector('.wrap').classList.remove('donemode');}catch(e){} setPhoneTaps(true,'new session'); $('audRow').hidden=true; renderAudTog(); paused=false; pauseStart=0; lastShown=null;
   enter(0,Date.now(),true); beep(780,150); sayStep(); beginRun(); persist(); startTrack(); watchSync();
 }
 function resumeSession(){
@@ -1709,7 +1871,7 @@ function finish(complete,opt){const fin=finSnap(complete,opt);clearFlash();try{d
   else if(footDone||ankRound)chain=null;
   if(wasMode==='home'&&complete)chain=gymLeft(d).length?'gymnext':null;
   sess=null; paused=false; persist(); ringEl.classList.remove('breathe'); $('tBreath').textContent='';
-  const wrapUp=()=>{ringEl.classList.remove('done','xdone');document.querySelector('.wrap').classList.remove('focus'); $('sRun').hidden=true;$('sPick').hidden=false;$('sPickNote').hidden=false;$('isoh').textContent='Start a session';
+  const wrapUp=()=>{ringEl.classList.remove('done','xdone');document.querySelector('.wrap').classList.remove('focus');picOff(); $('sRun').hidden=true;$('sPick').hidden=false;$('sPickNote').hidden=false;$('isoh').textContent='Start a session';
     $('nowDone').hidden=false; const nowCard=document.querySelector('.now'); nowCard.classList.add('celebrate'); setTimeout(()=>nowCard.classList.remove('celebrate'),4000); window.scrollTo(0,0);};
   const rec=saveFin(fin,d); const card=rec&&!(opt&&opt.quiet)&&!/^(snack|ankle|map|imagery)/.test(wasMode==='ankle'?'':wasMode);
   const after=()=>{wrapUp();if(card)showDone(rec,fin);else if(fin)doneLine(rec,fin,complete);};
@@ -1742,7 +1904,7 @@ $('sHips').onclick=()=>startSession(false,false,'hips');
 let pSrc='',tapPauseAt=0;
 function audSummary(){const on=[voice?'Voice':null,sound?'Cues':null,phoneTaps?'Taps':null].filter(Boolean);return on.length?on.join(' · '):'Silent';}
 function renderAudTog(){const b=$('tAudTog');if(!b)return;const open=!$('audRow').hidden;b.classList.toggle('open',open);$('tAudTogL').textContent=open?'Done':audSummary();}
-$('tAudTog').onclick=()=>{$('audRow').hidden=!$('audRow').hidden;renderAudTog();};
+$('tAudTog').onclick=()=>{$('audRow').hidden=!$('audRow').hidden;renderAudTog();fitPic();};
 ['tVoice','tCues','tHap','tVol'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',()=>setTimeout(renderAudTog,0));});
 function pausedUI(){setL('tPause',paused?'Resume':'Pause');$('ctlRow').classList.toggle('paused',paused);$('tStop').hidden=!paused;}
 $('tPause').onclick=e=>{if(!sess)return; if(!paused){const p0=posSeconds();tick();if(!sess)return;const p1=posSeconds();if(p1-p0>3)dbg('pause: caught up',p0.toFixed(1),'->',p1.toFixed(1),'first');} paused=!paused; dbg('pause:',paused?'on':'off','('+(pSrc||'button')+')');pSrc='';
@@ -2052,11 +2214,12 @@ function breathFor(st){const c=$('breathC');if(!c||!st)return;const k=st.kind;co
   c.style.transitionDuration=(k==='hold'?0.3:Math.max(.4,Math.min(st.secs,6)))+'s';c.classList.toggle('big',big);}
 function prevEx(){if(!sess)return;const g=groupOf(sess.steps[sess.i].ex);let j=sess.i;while(j>0&&(sess.steps[j].kind==='mark'||REST_KEY.test(sess.steps[j].ex)||groupOf(sess.steps[j].ex)===g))j--;const gg=groupOf(sess.steps[j].ex);while(j>0&&groupOf(sess.steps[j-1].ex)===gg&&sess.steps[j-1].kind!=='mark')j--;jumpTo(j);}
 (function(){const card=$('sessionCard');let x0=null,y0=null,t0=0;
-  card.addEventListener('touchstart',e=>{if(!document.querySelector('.wrap').classList.contains('focus'))return;const t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();},{passive:true});
+  card.addEventListener('touchstart',e=>{if(!document.querySelector('.wrap').classList.contains('focus'))return;if(e.target.closest&&e.target.closest('#pic')){x0=null;return;} // the picture has its own swipe
+    const t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();},{passive:true});
   card.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0];const dx=t.clientX-x0,dy=t.clientY-y0;x0=null;card.__moved=Math.max(Math.abs(dx),Math.abs(dy));
     if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-t0<700){if(dx<0)$('tSkip').click();else prevEx();e.preventDefault();}},{passive:false});
   card.addEventListener('click',e=>{if(!document.querySelector('.wrap').classList.contains('focus')||!sess)return;if(e.target.closest('button,a,summary,details,input,select,textarea,.jumplist'))return;if((card.__moved||0)>12){card.__moved=0;return;}if(!paused)tapPauseAt=Date.now();pSrc='tap';$('tPause').click();});
-  const h=document.createElement('div');h.className='swipehint';h.textContent='Tap to pause · swipe ← to skip';if(Object.values(allDays()).filter(didPT).length<3)$('ctlRow').after(h);})();
+  const h=document.createElement('div');h.className='swipehint';h.innerHTML='Tap to pause · swipe ← <span class="ph">here </span>to skip';if(Object.values(allDays()).filter(didPT).length<3)$('ctlRow').after(h);})();
 // sheet for the quick-one picker
 const _renderSnackPick=renderSnackPick;renderSnackPick=function(){_renderSnackPick();const el=$('snackPick');if(!el)return;
   if(el.parentElement!==document.body)document.body.appendChild(el);el.classList.add('sheet');$('sheetBack').hidden=el.hidden;
@@ -2214,7 +2377,7 @@ function closeDay(){$('daySheet').hidden=true;$('dayBack').hidden=true;try{if(da
 $('dayOk').onclick=closeDay;$('dayBack').onclick=closeDay;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('daySheet').hidden)closeDay();});
 // ---- text size: iOS reports the reader's Dynamic Type size through this system font (17px is the default)
 function textSize(){try{const p=document.createElement('span');p.style.cssText='position:absolute;visibility:hidden;font:-apple-system-body';p.textContent='x';document.body.appendChild(p);const ok=p.style.font||p.style.fontSize||CSS.supports('font','-apple-system-body');let px=ok?parseFloat(getComputedStyle(p).fontSize):17;p.remove();if(window.__textPx)px=window.__textPx;
-  const ts=Math.max(.9,Math.min(2,(px||17)/17));document.documentElement.style.setProperty('--ts',ts.toFixed(3));document.documentElement.classList.toggle('bigtype',ts>=1.35);}catch(e){}}
+  const ts=Math.max(.9,Math.min(2,(px||17)/17));document.documentElement.style.setProperty('--ts',ts.toFixed(3));document.documentElement.classList.toggle('bigtype',ts>=1.35);fitPic();}catch(e){}}
 textSize();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')textSize();});
 
 function renderAll(){envCheck();renderRings();renderProgress();renderNow();renderGym();renderHeader();renderTasks();renderMorning();renderLog();renderHealth();renderAnkle();}

@@ -9,6 +9,7 @@ await p.evaluate(()=>__t.start(false,false,'snack:balance'));await p.clock.runFo
 await p.evaluate(()=>{__t.sess.steps.forEach(s=>{if(s.kind==='mark')__t.sess.doneEx.push(s.ex);});__t.finish(true);});
 const b2=(await p.evaluate(()=>(__t.day().snacks||[]).length));
 // 3: bfrCounted survives persist/resume
+await p.clock.runFor(4000);await p.waitForTimeout(300); // let the last finish wrap up first, or it hides the next session mid-tap
 await p.evaluate(()=>{__t.start(false,false,'home');__t.sess.bfrCounted=true;});await p.clock.runFor(300);await p.click('#tPause');
 const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('ach:sess')).bfrCounted);
 await p.evaluate(()=>__t.finish(false));
