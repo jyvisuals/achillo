@@ -54,6 +54,8 @@ Default prescription shown. Override it in `dose`.
 | `kbhand` | Balance · kettlebell hand-offs, left leg | 3 × 1 |
 | `midfoot` | Midfoot mobilization | 1 × 1 |
 | `cuboid` | Cuboid self-mobilization | 1 × 1 |
+| `ankle3` | Standing ankle · 3-way | 1 × 10 |
+| `strap` | Calf stretch · with strap | 1 × 6 |
 | `dfglide` | Ankle dorsiflexion · lateral glide | 1 × 12 |
 | `pfpa` | Ankle plantarflexion · P>A mobilization | 1 × 1 |
 | `cshift` | Calf raise weight shift · knees straight | 3 × 8 |

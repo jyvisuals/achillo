@@ -85,8 +85,12 @@ The version is frozen at `1.2.119` in `ci_post_clone.sh`, so external testers on
 - Jon asked for these on Dec 25-26, 2026. The picture sits where the big ring was; the ring shrinks beside the name. It follows the session clock (`picAt`), except the moves in `PIC_FREE`, which loop on their own.
 - **Swipe left on the picture** to see muscles, then bones; right brings the skin back. The layer stays for the next exercise. A swipe anywhere below the picture still skips. The first picture ever fades once by itself (`ach:seeHint`).
 - **Words:** `PIC_TXT` holds what VoiceOver reads and the short lines shown while working. The full cue from `ANK_DEF` shows while getting set. If you change a cue, check the short lines still carry its limits (never past flat, hands on the wall, no pain).
-- **No picture → the big ring, as before.** That covers exercises without one (scar massage, dorsiflexion glide, RDL to box, kettlebell hand-offs, ankle circles) and phones that can't open AVIF (before iOS 16).
+- **No picture → the big ring, as before.** That covers exercises without one (scar massage, standing ankle 3-way, strap calf stretch, dorsiflexion glide, RDL to box, kettlebell hand-offs, ankle circles) and phones that can't open AVIF (before iOS 16).
 - `PIC_SAME` lists exercises that share a picture. A changed exercise needs its picture checked or its key taken out of `PIC_TXT`.
 - The sleeves mean something: pale holds still, deep green moves, amber is where to press.
 - Keep the anatomy credit in Settings; the license requires it.
 - `node test/pics.js` covers it on fake data; shots land in `test/out/pic/`. Not yet checked with Chris: the midfoot and cuboid grips, and where the holding hand sits for the heel rock.
+
+## Program changes
+
+- Dec 30, 2026: the morning is Chris's daily mobility list, plus David's clock reach at the end. Ankle pumps, ankle dance and knee-to-wall left the morning; their rows and pictures stay in the code. Strength exercises and doses didn't change; cues now carry Chris's form notes.
